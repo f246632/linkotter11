@@ -1,0 +1,351 @@
+# Product: SEO Audit Toolkit - RICH PRODUCT PAGE
+product_id: seo-audit-toolkit
+category_id: software
+date_published: "2025-12-01"
+
+# Product details
+sku: "TEJL-SEO-001"
+brand: "TEJL Digital"
+product_type: digital
+
+hr:
+  slug: seo-audit-toolkit
+  title: "SEO Audit Toolkit"
+  excerpt: "Profesionalni SEO alati za analizu i optimizaciju web stranica."
+
+  # Rich description with markdown
+  description: |
+    Kompletan set alata za profesionalnu SEO analizu vaše web stranice.
+
+    **Što je uključeno:**
+    - Tehnički SEO checker
+    - Analiza brzine stranice
+    - Provjera mobilne optimizacije
+    - Analiza backlink profila
+    - Konkurentska analiza
+    - Izvještaji u PDF formatu
+
+    **Prednosti:**
+    - Jednom kupite, zauvijek koristite
+    - Besplatna ažuriranja 1 godinu
+    - Podrška putem emaila
+
+  # Extended content for the product page
+  content: |
+    ## Zašto odabrati SEO Audit Toolkit?
+
+    U današnjem digitalnom svijetu, SEO nije luksuz - to je nužnost. Naš SEO Audit Toolkit
+    pruža vam sve alate potrebne za profesionalnu analizu i optimizaciju vaše web stranice.
+
+    ### Što dobivate
+
+    **1. Tehnički SEO Checker**
+    Automatski analizira preko 50 tehničkih faktora uključujući:
+    - Meta tagove i strukturu headera
+    - Brzinu učitavanja stranica
+    - Mobile-friendliness
+    - Core Web Vitals metriku
+    - Strukturirane podatke (Schema.org)
+    - Sitemap i robots.txt provjeru
+
+    **2. Backlink Analyzer**
+    Kompletna analiza vašeg backlink profila:
+    - Kvaliteta linkova (DA/PA metriku)
+    - Toxic link detekcija
+    - Konkurentska usporedba
+    - Prilike za link building
+
+    **3. Konkurentska Analiza**
+    Saznajte što rade vaši konkurenti:
+    - Keyword gap analiza
+    - Content gap analiza
+    - Usporedba backlink profila
+    - SERP pozicije
+
+    **4. PDF Izvještaji**
+    Profesionalni izvještaji za klijente:
+    - White-label opcija (vaš logo)
+    - Izvoz u PDF, Excel i CSV
+    - Automatske preporuke
+    - Action item liste
+
+    ## Tko koristi naše alate?
+
+    - **SEO agencije** - za audit klijenata
+    - **In-house marketing timovi** - za internu optimizaciju
+    - **Freelanceri** - za profesionalne izvještaje
+    - **Web developeri** - za tehničku provjeru
+
+    ## Garancija zadovoljstva
+
+    Nudimo 30 dana garancije povrata novca bez pitanja. Ako niste zadovoljni,
+    jednostavno nas kontaktirajte za potpuni povrat.
+
+  featured_image: /images/products/seo-toolkit.jpg
+  featured_image_alt: "SEO Audit Toolkit dashboard"
+
+  # Pricing
+  price: 149.00
+  currency: "EUR"
+  sale_price: 99.00
+  sale_ends: "2026-02-28T23:59:59+01:00"
+
+  # Availability
+  availability: InStock
+
+  # Delivery
+  delivery_info: "Instant download nakon kupnje"
+
+  # Gallery
+  gallery:
+    - image: /images/products/seo-toolkit-1.jpg
+      alt: "Dashboard SEO alata"
+    - image: /images/products/seo-toolkit-2.jpg
+      alt: "Primjer tehničkog audita"
+    - image: /images/products/seo-toolkit-3.jpg
+      alt: "Backlink analiza"
+    - image: /images/products/seo-toolkit-4.jpg
+      alt: "PDF izvještaj"
+
+  # Features list (for structured display)
+  features:
+    - title: "50+ Tehničkih Provjera"
+      description: "Kompletna tehnička analiza vaše stranice"
+      icon: "check-circle"
+    - title: "Backlink Analiza"
+      description: "Detaljna analiza vašeg link profila"
+      icon: "link"
+    - title: "Konkurentska Analiza"
+      description: "Usporedite se s konkurencijom"
+      icon: "users"
+    - title: "PDF Izvještaji"
+      description: "White-label izvještaji za klijente"
+      icon: "file-text"
+    - title: "Besplatna Ažuriranja"
+      description: "12 mjeseci besplatnih ažuriranja"
+      icon: "refresh-cw"
+    - title: "Email Podrška"
+      description: "Odgovaramo unutar 24 sata"
+      icon: "mail"
+
+  # Reviews/ratings
+  aggregate_rating:
+    rating_value: 4.8
+    review_count: 127
+    best_rating: 5
+
+  # Customer reviews for display
+  reviews:
+    - author: "Marko K."
+      role: "SEO Manager, WebDizajn d.o.o."
+      rating: 5
+      text: "Ovaj toolkit mi je uštedio sate rada. Izvještaji su profesionalni i klijenti su oduševljeni."
+      date: "2025-12-15"
+    - author: "Ana M."
+      role: "Freelance SEO Specialist"
+      rating: 5
+      text: "Najbolja investicija za moj posao. White-label opcija je super za klijentske prezentacije."
+      date: "2025-12-10"
+    - author: "Ivan P."
+      role: "Marketing Director"
+      rating: 4
+      text: "Odličan alat, jedino bih volio više integracija. No za cijenu - definitivno preporučujem."
+      date: "2025-12-01"
+
+  # FAQ for this product
+  faq:
+    - question: "Kako dobivam pristup nakon kupnje?"
+      answer: "Odmah nakon uspješne kupnje dobivate email s linkovima za preuzimanje. Linkovi vrijede 30 dana."
+    - question: "Koliko dugo vrijede ažuriranja?"
+      answer: "Besplatna ažuriranja dobivate 12 mjeseci od kupnje. Nakon toga možete obnoviti licencu uz popust."
+    - question: "Mogu li koristiti na više računala?"
+      answer: "Da, licenca vrijedi za jednog korisnika ali na neograničenom broju uređaja."
+    - question: "Postoji li timska licenca?"
+      answer: "Da! Za timove od 3+ osoba nudimo 30% popusta. Kontaktirajte nas za ponudu."
+
+  # Related products
+  related_products:
+    - content-calendar-template
+    - website-speed-optimizer
+    - tejl-hoodie
+
+  # CTA section
+  cta:
+    title: "Spremni za bolji SEO?"
+    description: "Nabavite SEO Audit Toolkit danas i počnite optimizirati svoju stranicu."
+    button_text: "Kupi sada za 99 €"
+    button_url: "#buy"
+
+  # SEO
+  seo_title: "SEO Audit Toolkit - Profesionalni SEO Alati | TEJL Digital"
+  seo_description: "Nabavite kompletan SEO audit toolkit za analizu web stranica. 50+ tehničkih provjera, izvještaji, optimizacija. Samo 99€."
+
+  tags:
+    - seo
+    - alati
+    - digitalni-proizvod
+    - audit
+
+en:
+  slug: seo-audit-toolkit
+  title: "SEO Audit Toolkit"
+  excerpt: "Professional SEO tools for website analysis and optimization."
+
+  description: |
+    Complete set of tools for professional SEO analysis of your website.
+
+    **What's included:**
+    - Technical SEO checker
+    - Page speed analysis
+    - Mobile optimization check
+    - Backlink profile analysis
+    - Competitor analysis
+    - PDF reports
+
+    **Benefits:**
+    - Buy once, use forever
+    - Free updates for 1 year
+    - Email support included
+
+  content: |
+    ## Why Choose SEO Audit Toolkit?
+
+    In today's digital world, SEO isn't a luxury - it's a necessity. Our SEO Audit Toolkit
+    provides you with all the tools needed for professional analysis and optimization of your website.
+
+    ### What You Get
+
+    **1. Technical SEO Checker**
+    Automatically analyzes over 50 technical factors including:
+    - Meta tags and header structure
+    - Page loading speed
+    - Mobile-friendliness
+    - Core Web Vitals metrics
+    - Structured data (Schema.org)
+    - Sitemap and robots.txt check
+
+    **2. Backlink Analyzer**
+    Complete analysis of your backlink profile:
+    - Link quality (DA/PA metrics)
+    - Toxic link detection
+    - Competitor comparison
+    - Link building opportunities
+
+    **3. Competitor Analysis**
+    Learn what your competitors are doing:
+    - Keyword gap analysis
+    - Content gap analysis
+    - Backlink profile comparison
+    - SERP positions
+
+    **4. PDF Reports**
+    Professional reports for clients:
+    - White-label option (your logo)
+    - Export to PDF, Excel and CSV
+    - Automatic recommendations
+    - Action item lists
+
+    ## Who Uses Our Tools?
+
+    - **SEO agencies** - for client audits
+    - **In-house marketing teams** - for internal optimization
+    - **Freelancers** - for professional reports
+    - **Web developers** - for technical checks
+
+    ## Satisfaction Guarantee
+
+    We offer a 30-day money-back guarantee, no questions asked. If you're not satisfied,
+    simply contact us for a full refund.
+
+  featured_image: /images/products/seo-toolkit.jpg
+  featured_image_alt: "SEO Audit Toolkit dashboard"
+
+  price: 149.00
+  currency: "EUR"
+  sale_price: 99.00
+  sale_ends: "2026-02-28T23:59:59+01:00"
+
+  availability: InStock
+  delivery_info: "Instant download after purchase"
+
+  gallery:
+    - image: /images/products/seo-toolkit-1.jpg
+      alt: "SEO tools dashboard"
+    - image: /images/products/seo-toolkit-2.jpg
+      alt: "Technical audit example"
+    - image: /images/products/seo-toolkit-3.jpg
+      alt: "Backlink analysis"
+    - image: /images/products/seo-toolkit-4.jpg
+      alt: "PDF report"
+
+  features:
+    - title: "50+ Technical Checks"
+      description: "Complete technical analysis of your website"
+      icon: "check-circle"
+    - title: "Backlink Analysis"
+      description: "Detailed analysis of your link profile"
+      icon: "link"
+    - title: "Competitor Analysis"
+      description: "Compare yourself with competition"
+      icon: "users"
+    - title: "PDF Reports"
+      description: "White-label reports for clients"
+      icon: "file-text"
+    - title: "Free Updates"
+      description: "12 months of free updates"
+      icon: "refresh-cw"
+    - title: "Email Support"
+      description: "We respond within 24 hours"
+      icon: "mail"
+
+  aggregate_rating:
+    rating_value: 4.8
+    review_count: 127
+    best_rating: 5
+
+  reviews:
+    - author: "Mark K."
+      role: "SEO Manager, WebDesign Ltd."
+      rating: 5
+      text: "This toolkit saved me hours of work. Reports are professional and clients love them."
+      date: "2025-12-15"
+    - author: "Anna M."
+      role: "Freelance SEO Specialist"
+      rating: 5
+      text: "Best investment for my business. White-label option is great for client presentations."
+      date: "2025-12-10"
+    - author: "John P."
+      role: "Marketing Director"
+      rating: 4
+      text: "Excellent tool, I'd just like more integrations. But for the price - definitely recommend."
+      date: "2025-12-01"
+
+  faq:
+    - question: "How do I get access after purchase?"
+      answer: "Immediately after successful purchase, you receive an email with download links. Links are valid for 30 days."
+    - question: "How long do updates last?"
+      answer: "You get free updates for 12 months from purchase. After that, you can renew the license at a discount."
+    - question: "Can I use it on multiple computers?"
+      answer: "Yes, the license is valid for one user but on unlimited devices."
+    - question: "Is there a team license?"
+      answer: "Yes! For teams of 3+ people, we offer a 30% discount. Contact us for a quote."
+
+  related_products:
+    - content-calendar-template
+    - website-speed-optimizer
+    - tejl-hoodie
+
+  cta:
+    title: "Ready for better SEO?"
+    description: "Get SEO Audit Toolkit today and start optimizing your website."
+    button_text: "Buy now for €99"
+    button_url: "#buy"
+
+  seo_title: "SEO Audit Toolkit - Professional SEO Tools | TEJL Digital"
+  seo_description: "Get the complete SEO audit toolkit for website analysis. 50+ technical checks, reports, optimization. Only €99."
+
+  tags:
+    - seo
+    - tools
+    - digital-product
+    - audit

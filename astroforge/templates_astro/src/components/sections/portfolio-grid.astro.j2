@@ -1,0 +1,116 @@
+---
+import { ArrowRight } from '@lucide/astro';
+
+const { id, title, subtitle, categories, projects, show_filter, variant } = Astro.props;
+
+// Get unique categories from projects if not provided
+const allCategories = categories && categories.length > 0
+  ? categories
+  : [...new Set(projects?.map((p: any) => p.category) || [])];
+---
+<section id={id} class="portfolio-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    {(title || subtitle) && (
+      <div class="portfolio-header">
+        {title && <h2 class="portfolio-title">{title}</h2>}
+        {subtitle && <p class="portfolio-subtitle">{subtitle}</p>}
+      </div>
+    )}
+
+    {show_filter !== false && allCategories.length > 0 && (
+      <div class="portfolio-filter">
+        <button class="filter-btn active" data-filter="all">All</button>
+        {allCategories.map((category: string) => (
+          <button
+            class="filter-btn"
+            data-filter={category.toLowerCase().replace(/\s+/g, '-')}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+    )}
+
+    <div class="portfolio-grid">
+      {projects && projects.map((project: any) => (
+        <article
+          class="portfolio-card"
+          data-project={project.slug}
+          data-category={project.category.toLowerCase().replace(/\s+/g, '-')}
+        >
+          <div class="portfolio-card-image">
+            <img
+              src={project.thumbnail_src}
+              alt={project.thumbnail_alt}
+              loading="lazy"
+            />
+            <div class="portfolio-card-overlay">
+              <span class="portfolio-category">{project.category}</span>
+              {project.url && (
+                <a href={project.url} class="portfolio-link" aria-label={`View ${project.title}`}>
+                  <span class="portfolio-link-icon">
+                    <ArrowRight size={20} />
+                  </span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div class="portfolio-card-content">
+            <h3 class="portfolio-card-title">
+              {project.url ? (
+                <a href={project.url}>{project.title}</a>
+              ) : (
+                project.title
+              )}
+            </h3>
+
+            {project.description && (
+              <p class="portfolio-card-desc">{project.description}</p>
+            )}
+
+            <div class="portfolio-card-meta">
+              {project.client && (
+                <span class="portfolio-client">Client: {project.client}</span>
+              )}
+              {project.date && (
+                <span class="portfolio-date">{project.date}</span>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+{% raw %}<script define:vars={{ sectionId: id }}>{% endraw %}
+  // Filter functionality
+  const section = document.getElementById(sectionId);
+  if (section) {
+    const filterBtns = section.querySelectorAll('.filter-btn');
+    const cards = section.querySelectorAll('.portfolio-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        // Update active state
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Filter cards
+        cards.forEach((card) => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = '';
+            card.classList.remove('hidden');
+          } else {
+            card.style.display = 'none';
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  }
+</script>
+

@@ -1,0 +1,155 @@
+---
+// templates_astro/src/pages/blog-listing.astro.j2
+// This template is used to generate paginated blog listing pages
+
+import BaseLayout from '@/layouts/base-layout.astro';
+import BlogPagination from '@/components/sections/blog-pagination.astro';
+import Breadcrumbs from '@/components/sections/breadcrumbs.astro';
+
+// Page data injected by generator
+const lang = "{{ lang }}" as string;
+const posts = {{ posts | tojson | safe if posts else '[]' }} as any[];
+const pagination = {{ pagination | tojson | safe }} as any;
+const jsonLd = {{ json_ld | tojson | safe if json_ld else 'null' }} as string | null;
+const pageTitle = "{{ page_title }}" as string;
+const pageDescription = "{{ page_description }}" as string;
+const blogPrefix = "{{ blog_prefix }}" as string;
+const breadcrumbs = {{ breadcrumbs | tojson | safe if breadcrumbs else '[]' }} as any[];
+const breadcrumbJsonLd = {{ breadcrumb_json_ld | tojson | safe if breadcrumb_json_ld else 'null' }} as string | null;
+
+// SEO: Pre-computed alternate URLs for hreflang tags and language switcher
+const alternateUrls = {{ alternate_urls | tojson | safe if alternate_urls else '[]' }} as Array<{lang: string; href: string; path: string}>;
+const canonicalUrl = "{{ canonical_url }}" as string;
+const xDefaultHref = "{{ x_default_href }}" as string;
+
+// Language handling for URL generation
+const siteConfig = {{ site_config | tojson | safe }} as any;
+const defaultLangCode = siteConfig.languages[0].code;
+const isDefaultLang = lang === defaultLangCode;
+
+// Build category URL with proper language prefix
+function getCategoryUrl(categorySlug: string): string {
+  if (!categorySlug) return '#';
+  if (isDefaultLang) {
+    return `/${blogPrefix}/${categorySlug}/`;
+  }
+  return `/${lang}/${blogPrefix}/${categorySlug}/`;
+}
+
+// Translations
+const translations = {
+  en: {
+    title: 'Blog',
+    subtitle: 'Latest articles and insights',
+    noPostsTitle: 'No articles yet',
+    noPostsText: 'Check back soon for new content.',
+    readMore: 'Read More',
+  },
+  hr: {
+    title: 'Blog',
+    subtitle: 'Najnoviji članci i uvidi',
+    noPostsTitle: 'Još nema članaka',
+    noPostsText: 'Vratite se uskoro za novi sadržaj.',
+    readMore: 'Pročitaj više',
+  }
+};
+
+const t = translations[lang as keyof typeof translations] || translations.en;
+
+// Format date helper
+function formatDate(dateStr: string): string {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString(lang, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  });
+}
+---
+
+<BaseLayout
+  title={pageTitle || t.title}
+  description={pageDescription || t.subtitle}
+  page_id="blog"
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+  canonicalUrl={canonicalUrl}
+  xDefaultHref={xDefaultHref}
+>
+  <section class="blog-listing-section">
+    <div class="container-global">
+      <!-- Breadcrumbs -->
+      {breadcrumbs && breadcrumbs.length > 0 && (
+        <Breadcrumbs breadcrumbs={breadcrumbs} jsonLd={breadcrumbJsonLd} />
+      )}
+
+      <!-- Header -->
+      <header class="blog-listing-header">
+        <h1 class="blog-listing-title">{t.title}</h1>
+        <p class="blog-listing-subtitle">{t.subtitle}</p>
+      </header>
+
+      {/* Posts Grid */}
+      {posts.length > 0 ? (
+        <div class="blog-listing-grid">
+          {posts.map((post: any, index: number) => {
+            // Use pre-computed URL from generator (handles default language routing)
+            const postUrl = post.url;
+            const categoryUrl = post.category_slug ? getCategoryUrl(post.category_slug) : null;
+            return (
+            <article
+              class={`blog-card ${post.is_featured && index === 0 ? 'blog-card-featured' : ''}`}
+            >
+              {post.featured_image && (
+                <div class="blog-card-image">
+                  <a href={postUrl} class="blog-image-link">
+                    <img
+                      src={post.featured_image}
+                      alt={post.title}
+                      loading={index < 3 ? 'eager' : 'lazy'}
+                    />
+                  </a>
+                </div>
+              )}
+              <div class="blog-card-content">
+                {post.categories && post.categories.length > 0 && categoryUrl && (
+                  <a href={categoryUrl} class="blog-card-category">{post.categories[0]}</a>
+                )}
+                {post.categories && post.categories.length > 0 && !categoryUrl && (
+                  <span class="blog-card-category">{post.categories[0]}</span>
+                )}
+                <h2 class="blog-card-title">
+                  <a href={postUrl}>{post.title}</a>
+                </h2>
+                <p class="blog-card-excerpt">{post.excerpt}</p>
+                <div class="blog-card-meta">
+                  <time datetime={post.date_published}>{formatDate(post.date_published)}</time>
+                  {post.reading_time && (
+                    <span class="blog-card-reading-time">
+                      • {post.reading_time} min
+                    </span>
+                  )}
+                </div>
+                <a href={postUrl} class="blog-card-read-more">{t.readMore} →</a>
+              </div>
+            </article>
+          );
+          })}
+        </div>
+      ) : (
+        <div class="empty-state text-center">
+          <h2>{t.noPostsTitle}</h2>
+          <p>{t.noPostsText}</p>
+        </div>
+      )}
+
+      {/* Pagination */}
+      <BlogPagination
+        current_page={pagination.current_page}
+        total_pages={pagination.total_pages}
+        base_url={pagination.base_url}
+        lang={lang}
+      />
+    </div>
+  </section>
+</BaseLayout>

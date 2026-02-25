@@ -1,0 +1,148 @@
+# Portfolio: Adriatic Adventures - Travel Agency
+portfolio_id: adriatic-adventures
+category_id: ecommerce
+completion_date: "2025-04-20"
+
+hr:
+  slug: adriatic-adventures
+  title: "Adriatic Adventures - Web Platforma za Pustolovni Turizam"
+  short_description: "Booking platforma za pustolovne ture po Hrvatskoj s real-time dostupnošću, online plaćanjem i višejezičnom podrškom."
+  client: "Adriatic Adventures d.o.o."
+  industry: "Turizam"
+  featured_image: /images/portfolio/adriatic-hero.jpg
+  featured_image_alt: "Adriatic Adventures booking platforma"
+  services:
+    - "Web dizajn"
+    - "Web razvoj"
+    - "Booking sustav"
+    - "Višejezična SEO"
+  technologies:
+    - "Astro"
+    - "React"
+    - "Stripe"
+    - "Google Maps API"
+    - "i18n"
+  results:
+    - metric: "Online bookings"
+      value: "+380%"
+    - metric: "Međunarodni gosti"
+      value: "65%"
+    - metric: "Prosječna vrijednost"
+      value: "€185"
+  content: |
+    ## O projektu
+
+    Adriatic Adventures organizira pustolovne ture - rafting, kayaking, zipline, planinarenje - duž hrvatske obale i nacionalnih parkova. Trebali su modernu booking platformu za strane turiste.
+
+    ## Izazov
+
+    - Postojeći web samo na hrvatskom jeziku
+    - Booking putem emaila - spor odgovor, gubili goste
+    - Nema prikaza dostupnosti u realnom vremenu
+    - Konkurencija dominira na TripAdvisoru
+
+    ## Rješenje
+
+    Razvili smo custom booking platformu:
+
+    **Višejezičnost:**
+    - 5 jezika: HR, EN, DE, IT, FR
+    - SEO optimizirano za svaki jezik
+    - Lokalizirane cijene (EUR, USD, GBP)
+
+    **Smart Booking:**
+    - Kalendar s real-time dostupnošću
+    - Grupne rezervacije s popustima
+    - Private ture na zahtjev
+    - Instant potvrda i voucher
+
+    **Integracije:**
+    - Google Maps za lokacije tura
+    - Stripe za sigurno plaćanje
+    - WhatsApp za brzu komunikaciju
+    - TripAdvisor widget za recenzije
+
+    ## Rezultati
+
+    Prva turistička sezona s novim webom:
+    - Online rezervacije porasle za 380%
+    - 65% gostiju iz inozemstva (prije: 20%)
+    - Prosječna vrijednost rezervacije €185
+    - 4.9/5 ocjena na TripAdvisoru
+
+    Adriatic Adventures sada planira širenje na Sloveniju i Crnu Goru.
+  live_url: "https://adriatic-adventures.hr"
+  seo_title: "Adriatic Adventures - Travel Booking Platform Case Study | TEJL"
+  seo_description: "Kako smo razvili booking platformu za pustolovni turizam. 380% više online rezervacija i 65% stranih gostiju."
+
+en:
+  slug: adriatic-adventures
+  title: "Adriatic Adventures - Adventure Tourism Web Platform"
+  short_description: "Booking platform for adventure tours in Croatia with real-time availability, online payments, and multilingual support."
+  client: "Adriatic Adventures d.o.o."
+  industry: "Tourism"
+  featured_image: /images/portfolio/adriatic-hero.jpg
+  featured_image_alt: "Adriatic Adventures booking platform"
+  services:
+    - "Web design"
+    - "Web development"
+    - "Booking system"
+    - "Multilingual SEO"
+  technologies:
+    - "Astro"
+    - "React"
+    - "Stripe"
+    - "Google Maps API"
+    - "i18n"
+  results:
+    - metric: "Online bookings"
+      value: "+380%"
+    - metric: "International guests"
+      value: "65%"
+    - metric: "Average value"
+      value: "€185"
+  content: |
+    ## About the Project
+
+    Adriatic Adventures organizes adventure tours - rafting, kayaking, zipline, hiking - along the Croatian coast and national parks. They needed a modern booking platform for foreign tourists.
+
+    ## Challenge
+
+    - Existing website only in Croatian
+    - Email booking - slow response, losing guests
+    - No real-time availability display
+    - Competition dominates on TripAdvisor
+
+    ## Solution
+
+    We developed a custom booking platform:
+
+    **Multilingual:**
+    - 5 languages: HR, EN, DE, IT, FR
+    - SEO optimized for each language
+    - Localized prices (EUR, USD, GBP)
+
+    **Smart Booking:**
+    - Calendar with real-time availability
+    - Group reservations with discounts
+    - Private tours on request
+    - Instant confirmation and voucher
+
+    **Integrations:**
+    - Google Maps for tour locations
+    - Stripe for secure payments
+    - WhatsApp for quick communication
+    - TripAdvisor widget for reviews
+
+    ## Results
+
+    First tourist season with new website:
+    - Online bookings increased by 380%
+    - 65% of guests from abroad (before: 20%)
+    - Average booking value €185
+    - 4.9/5 rating on TripAdvisor
+
+    Adriatic Adventures now plans expansion to Slovenia and Montenegro.
+  live_url: "https://adriatic-adventures.hr"
+  seo_title: "Adriatic Adventures - Travel Booking Platform Case Study | TEJL"
+  seo_description: "How we developed a booking platform for adventure tourism. 380% more online bookings and 65% foreign guests."

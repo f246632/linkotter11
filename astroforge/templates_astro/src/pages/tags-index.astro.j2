@@ -1,0 +1,95 @@
+---
+// templates_astro/src/pages/tags-index.astro.j2
+// This template is used to generate the tags index page
+
+import BaseLayout from '@/layouts/base-layout.astro';
+import Breadcrumbs from '@/components/sections/breadcrumbs.astro';
+
+// Tags data injected by generator
+const lang = "{{ lang }}" as string;
+const tags = {{ tags | tojson | safe if tags else '[]' }} as any[];
+const jsonLd = {{ json_ld | tojson | safe if json_ld else 'null' }} as string | null;
+const tagsPrefix = "{{ tags_prefix }}" as string;
+const breadcrumbs = {{ breadcrumbs | tojson | safe if breadcrumbs else '[]' }} as any[];
+const breadcrumbJsonLd = {{ breadcrumb_json_ld | tojson | safe if breadcrumb_json_ld else 'null' }} as string | null;
+
+// SEO: Pre-computed alternate URLs for hreflang and language switcher
+const alternateUrls = {{ alternate_urls | tojson | safe if alternate_urls else '[]' }} as Array<{lang: string; href: string; path: string}>;
+const canonicalUrl = "{{ canonical_url }}" as string;
+const xDefaultHref = "{{ x_default_href }}" as string;
+
+// Get default language code from site config
+const siteConfig = {{ site_config | tojson | safe }} as any;
+const defaultLangCode = siteConfig.languages[0].code;
+const isDefaultLang = lang === defaultLangCode;
+
+// Translations
+const translations = {
+  en: {
+    title: 'Browse by Tag',
+    description: 'Explore all topics and tags on our blog',
+    subtitle: 'Discover content by topic',
+  },
+  hr: {
+    title: 'Pregledaj po oznakama',
+    description: 'Istražite sve teme i oznake na našem blogu',
+    subtitle: 'Otkrijte sadržaj po temama',
+  }
+};
+
+const t = translations[lang as keyof typeof translations] || translations.en;
+
+// Format tag for display (replace hyphens with spaces, capitalize)
+function formatTagDisplay(tag: string): string {
+  return tag.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+}
+
+// Build correct tag URL (no language prefix for default language)
+function getTagUrl(tag: string): string {
+  if (isDefaultLang) {
+    return `/${tagsPrefix}/${tag}/`;
+  }
+  return `/${lang}/${tagsPrefix}/${tag}/`;
+}
+---
+
+<BaseLayout
+  title={t.title}
+  description={t.description}
+  page_id="tags-index"
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+  canonicalUrl={canonicalUrl}
+  xDefaultHref={xDefaultHref}
+>
+  <section class="tags-index-page">
+    <div class="container-global">
+      <!-- Breadcrumbs -->
+      {breadcrumbs && breadcrumbs.length > 0 && (
+        <Breadcrumbs breadcrumbs={breadcrumbs} jsonLd={breadcrumbJsonLd} />
+      )}
+
+      <!-- Header -->
+      <header class="tags-index-header">
+        <h1 class="tags-index-title">{t.title}</h1>
+        <p class="tags-index-subtitle">{t.subtitle}</p>
+      </header>
+
+      {/* Tags Cloud */}
+      <div class="tags-cloud">
+        {tags.map((tagData: { tag: string; count: number }) => (
+          <a href={getTagUrl(tagData.tag)} class="tags-cloud-item">
+            <span>#{formatTagDisplay(tagData.tag)}</span>
+            <span class="tags-cloud-count">{tagData.count}</span>
+          </a>
+        ))}
+      </div>
+
+      {tags.length === 0 && (
+        <div class="empty-state text-center">
+          <p>{lang === 'hr' ? 'Još nema oznaka.' : 'No tags yet.'}</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

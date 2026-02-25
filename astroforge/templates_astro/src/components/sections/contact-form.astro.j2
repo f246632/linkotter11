@@ -1,0 +1,37 @@
+---
+const { id, form_title, submit_button_text, success_message, error_message, variant } = Astro.props;
+---
+<section id={id} class="contact-form-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    <div class="contact-form-container">
+      {form_title && <h2 class="contact-form-title">{form_title}</h2>}
+      
+      <form class="contact-form-element">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label sr-only">Name</label>
+            <input type="text" placeholder="Name" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label sr-only">Email</label>
+            <input type="email" placeholder="Email" class="form-input" required />
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label sr-only">Message</label>
+            <textarea placeholder="Message" rows="5" class="form-textarea" required></textarea>
+          </div>
+        </div>
+        
+        <div class="form-actions">
+          <button type="submit" class="form-submit-btn btn btn-primary">
+            {submit_button_text || "Send Message"}
+          </button>
+        </div>
+
+        <div class="form-response success hidden">{success_message}</div>
+        <div class="form-response error hidden">{error_message}</div>
+      </form>
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,31 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+import { fileURLToPath } from 'url';
+import path from 'path';
+
+// https://astro.build/config
+export default defineConfig({
+  site: '{{ site_config.site_domain }}',
+  base: '{{ site_config.astro_config_defaults.base_path | default("/") }}',
+  output: '{{ site_config.astro_config_defaults.output_mode | default("static") }}',
+  trailingSlash: 'always',
+  build: {
+    format: 'directory',
+  },
+  i18n: {
+    defaultLocale: '{{ site_config.languages[0].code }}',
+    locales: [ {% for lang in site_config.languages %}'{{ lang.code }}'{% if not loop.last %}, {% endif %}{% endfor %} ],
+    routing: {
+      prefixDefaultLocale: false,
+    }
+  },
+  vite: {
+    plugins: [tailwindcss()],
+    resolve: {
+      alias: {
+        '@': path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'src'),
+      },
+    },
+  },
+});

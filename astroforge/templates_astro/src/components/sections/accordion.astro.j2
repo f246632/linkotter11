@@ -1,0 +1,81 @@
+---
+import { parseMarkdown } from '../../utils/markdown';
+
+const { id, title, subtitle, items = [], allow_multiple, variant } = Astro.props;
+---
+<section id={id} class="accordion-section" data-variant={variant || "default"} data-allow-multiple={allow_multiple || false}>
+  <div class="container-global">
+    {(title || subtitle) && (
+      <div class="accordion-header">
+        {title && <h2 class="accordion-title">{title}</h2>}
+        {subtitle && <p class="accordion-subtitle">{subtitle}</p>}
+      </div>
+    )}
+
+    <div class="accordion-container">
+      {items && items.map((item: any, index: number) => {
+        const contentHtml = parseMarkdown(item.content);
+        return (
+          <div class={`accordion-item ${item.is_open ? 'is-open' : ''}`} data-index={index}>
+            <button
+              class="accordion-trigger"
+              aria-expanded={item.is_open ? 'true' : 'false'}
+              aria-controls={`accordion-panel-${index}`}
+            >
+              <span class="accordion-trigger-text">{item.title}</span>
+              <span class="accordion-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div
+              id={`accordion-panel-${index}`}
+              class="accordion-panel"
+              role="region"
+              aria-labelledby={`accordion-trigger-${index}`}
+              hidden={!item.is_open}
+            >
+              <div class="accordion-content" set:html={contentHtml} />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.accordion-section').forEach(section => {
+    const allowMultiple = section.getAttribute('data-allow-multiple') === 'true';
+
+    section.querySelectorAll('.accordion-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion-item');
+        const panel = item?.querySelector('.accordion-panel');
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+        // Close others if not allowing multiple
+        if (!allowMultiple && !isOpen) {
+          section.querySelectorAll('.accordion-item.is-open').forEach(openItem => {
+            if (openItem !== item) {
+              openItem.classList.remove('is-open');
+              openItem.querySelector('.accordion-trigger')?.setAttribute('aria-expanded', 'false');
+              openItem.querySelector('.accordion-panel')?.setAttribute('hidden', '');
+            }
+          });
+        }
+
+        // Toggle current
+        trigger.setAttribute('aria-expanded', (!isOpen).toString());
+        item?.classList.toggle('is-open');
+        if (isOpen) {
+          panel?.setAttribute('hidden', '');
+        } else {
+          panel?.removeAttribute('hidden');
+        }
+      });
+    });
+  });
+</script>
+

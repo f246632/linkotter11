@@ -1,0 +1,700 @@
+# =============================================================================
+# TEJL DIGITAL AGENCY - Home Page
+# =============================================================================
+page_id: "home"
+is_home: true
+
+# Page-level tags for cross-page recommendations (hidden, used by precompiler)
+tags:
+  - digital-marketing
+  - seo
+  - web-development
+  - branding
+
+# --- CROATIAN VERSION (Primary) ---
+hr:
+  slug: ""
+  seo:
+    title: "TEJL Digital - Digitalna Agencija za SEO, Web i Brendiranje"
+    meta_description: "Vodeća hrvatska digitalna agencija. Specijalizirani za SEO optimizaciju, web razvoj i brendiranje. Ostvarite mjerljive rezultate s TEJL timom."
+
+  # Navigation
+  navigation:
+    home: Početna
+    services:
+      text: Usluge
+      page_id: services
+    portfolio:
+      text: Portfolio
+      page_id: portfolio
+    pricing:
+      text: Cijene
+      page_id: pricing
+    store:
+      text: Trgovina
+      page_id: store
+    about:
+      text: O nama
+      page_id: about
+    blog:
+      text: Blog
+      page_id: blog
+    faq:
+      text: FAQ
+      page_id: faq
+    contact:
+      text: Kontakt
+      page_id: contact
+
+  sections:
+    - type: "hero"
+      id: "hero-hr"
+      content:
+        variant: "centered"
+        headline: "Gradimo digitalnu budućnost hrvatskih tvrtki"
+        subheadline: "SEO optimizacija, web razvoj i brendiranje koji donose mjerljive rezultate"
+        buttons:
+          - type: "primary"
+            text: "Besplatna konzultacija"
+            url: "/kontakt/"
+          - type: "secondary"
+            text: "Pogledaj portfolio"
+            url: "/portfolio/"
+
+    - type: "stats_counter"
+      id: "stats-hr"
+      content:
+        variant: "inline"
+        stats:
+          - value: 150
+            label: "Završenih projekata"
+            suffix: "+"
+          - value: 47
+            label: "Zadovoljnih klijenata"
+          - value: 300
+            label: "Prosječan rast prometa"
+            suffix: "%"
+          - value: 4.9
+            label: "Prosječna ocjena"
+            suffix: "/5"
+
+    - type: "feature_grid"
+      id: "services-hr"
+      # Sales Funnel: L3 (Awareness) - Homepage features introduce services
+      salesFunnelLevel: 3
+      content:
+        variant: "cards"
+        title: "Sve što trebate za digitalni uspjeh"
+        super_title: "Naše usluge"
+        # Section-level tags apply to the entire services section
+        tags:
+          - digital-services
+          - agency-services
+        features:
+          - name: "SEO Optimizacija"
+            description: "Povećajte organsku vidljivost i privucite kvalitetne posjetitelje na vašu web stranicu"
+            icon: "search"
+            url: "/usluge/#seo"
+            # Sales Funnel ID links this to L2/L1 with same ID
+            salesFunnelId: "seo"
+            # Feature-level tags for opportunity detection
+            tags:
+              - seo
+              - organic-traffic
+              - search-engine-optimization
+          - name: "Web Razvoj"
+            description: "Moderni, brzi i responzivni webovi izgrađeni s najboljim praksama"
+            icon: "code"
+            url: "/usluge/#web"
+            salesFunnelId: "web"
+            tags:
+              - web-development
+              - frontend
+              - responsive-design
+          - name: "Brendiranje"
+            description: "Izgradite prepoznatljiv vizualni identitet koji odražava vrijednosti vaše tvrtke"
+            icon: "palette"
+            url: "/usluge/#branding"
+            salesFunnelId: "branding"
+            tags:
+              - branding
+              - visual-identity
+              - logo-design
+          - name: "Digitalni Marketing"
+            description: "Strategije digitalnog marketinga koje donose mjerljive rezultate"
+            icon: "chart"
+            url: "/usluge/#marketing"
+            salesFunnelId: "marketing"
+            tags:
+              - digital-marketing
+              - ppc
+              - social-media
+
+    - type: "intro_section"
+      id: "about-preview-hr"
+      content:
+        variant: "split"
+        title: "Digitalna agencija s rezultatima"
+        subtitle: "O nama"
+        text: |
+          TEJL Digital je vodeća hrvatska digitalna agencija osnovana 2020. godine. Specijalizirani smo za SEO optimizaciju, web razvoj i brendiranje.
+
+          Naš tim stručnjaka pomaže tvrtkama svih veličina ostvariti digitalni rast kroz mjerljive strategije i inovativna rješenja.
+        image_src: "/images/about/team.jpg"
+        image_alt: "TEJL tim"
+        cta:
+          type: "primary"
+          text: "Saznaj više o nama"
+          url: "/o-nama/"
+
+    - type: "service_grid"
+      id: "services-detail-hr"
+      content:
+        variant: "cards"
+        title: "Naše usluge u detalje"
+        subtitle: "Sve što nudimo"
+        # Section-level tags
+        tags:
+          - services-overview
+          - pricing-related
+        services:
+          - name: "SEO Optimizacija"
+            slug: "seo"
+            description: "Sveobuhvatna SEO strategija koja uključuje tehničku optimizaciju, sadržaj i link building."
+            icon: "search"
+            features:
+              - "Tehnički SEO audit"
+              - "Keyword istraživanje"
+              - "On-page optimizacija"
+              - "Link building"
+            cta_text: "Saznaj više"
+            cta_url: "/usluge/#seo"
+            # Service-level tags for opportunity detection
+            tags:
+              - seo
+              - technical-seo
+              - link-building
+              - keyword-research
+          - name: "Web Dizajn i Razvoj"
+            slug: "web"
+            description: "Moderni, brzi i SEO-optimizirani webovi s fokusom na konverzije."
+            icon: "code"
+            features:
+              - "Responzivni dizajn"
+              - "Astro/React/Next.js"
+              - "CMS integracija"
+              - "E-commerce"
+            cta_text: "Saznaj više"
+            cta_url: "/usluge/#web"
+            tags:
+              - web-development
+              - web-design
+              - ecommerce
+              - cms
+          - name: "Digitalni Marketing"
+            slug: "marketing"
+            description: "Strategije koje donose mjerljive rezultate kroz sve digitalne kanale."
+            icon: "megaphone"
+            features:
+              - "Google Ads"
+              - "Social Media"
+              - "Email Marketing"
+              - "Content Marketing"
+            cta_text: "Saznaj više"
+            cta_url: "/usluge/#marketing"
+            tags:
+              - digital-marketing
+              - google-ads
+              - social-media-marketing
+              - email-marketing
+
+    - type: "portfolio_grid"
+      id: "portfolio-preview-hr"
+      content:
+        variant: "featured"
+        title: "Naši projekti"
+        subtitle: "Pogledajte naš rad"
+        show_filter: false
+        categories:
+          - "Web Dizajn"
+          - "E-commerce"
+          - "Brendiranje"
+          - "SaaS"
+          - "Zdravstvo"
+        projects:
+          - title: "MediPlus Poliklinika"
+            slug: "mediplus-clinic"
+            description: "Medicinska platforma s online naručivanjem i telemedicinom"
+            category: "Zdravstvo"
+            thumbnail_src: "/images/portfolio/mediplus-thumb.jpg"
+            thumbnail_alt: "MediPlus poliklinika web platforma"
+            client: "MediPlus Poliklinika"
+            date: "2025-05-15"
+            url: "/mediplus-poliklinika/"
+          - title: "TechStart Hub"
+            slug: "techstart"
+            description: "Web platforma za startup inkubator s mentor matchingom"
+            category: "SaaS"
+            thumbnail_src: "/images/portfolio/techstart-thumb.jpg"
+            thumbnail_alt: "TechStart startup inkubator"
+            client: "TechStart Hub d.o.o."
+            date: "2025-09-15"
+            url: "/techstart/"
+          - title: "GreenLeaf Organic"
+            slug: "greenleaf-organic"
+            description: "E-commerce za organsku hranu s pretplatničkim modelom"
+            category: "E-commerce"
+            thumbnail_src: "/images/portfolio/greenleaf-thumb.jpg"
+            thumbnail_alt: "GreenLeaf organic e-commerce"
+            client: "GreenLeaf Organic d.o.o."
+            date: "2025-08-20"
+            url: "/greenleaf-organic/"
+          - title: "Odvjetnički Ured Kovač"
+            slug: "lawfirm-kovac"
+            description: "Digitalna transformacija za uglednu odvjetničku firmu"
+            category: "Brendiranje"
+            thumbnail_src: "/images/portfolio/lawfirm-thumb.jpg"
+            thumbnail_alt: "Odvjetnički ured Kovač web"
+            client: "Kovač & Partneri"
+            date: "2025-06-01"
+            url: "/odvjetnicki-ured-kovac/"
+          - title: "Prime Nekretnine"
+            slug: "prime-nekretnine"
+            description: "Platforma za luksuzne nekretnine s virtualnim turama"
+            category: "Web Dizajn"
+            thumbnail_src: "/images/portfolio/prime-thumb.jpg"
+            thumbnail_alt: "Prime Nekretnine platforma"
+            client: "Prime Nekretnine d.o.o."
+            date: "2025-02-15"
+            url: "/prime-nekretnine/"
+          - title: "Adriatic Adventures"
+            slug: "adriatic-adventures"
+            description: "Booking platforma za pustolovni turizam"
+            category: "E-commerce"
+            thumbnail_src: "/images/portfolio/adriatic-thumb.jpg"
+            thumbnail_alt: "Adriatic Adventures booking"
+            client: "Adriatic Adventures d.o.o."
+            date: "2025-04-20"
+            url: "/adriatic-adventures/"
+
+    - type: "testimonial_slider"
+      id: "testimonials-hr"
+      content:
+        variant: "carousel"
+        title: "Povjerenje naših partnera"
+        testimonials:
+          - quote: "TEJL tim je transformirao našu online prisutnost. Organski promet porastao nam je za 450% u samo 6 mjeseci."
+            author_name: "Ana Horvat"
+            author_title: "Direktorica marketinga, TechStart d.o.o."
+          - quote: "Profesionalan pristup, odlična komunikacija i izvrsni rezultati. Preporučujem svima!"
+            author_name: "Marko Novak"
+            author_title: "Vlasnik, Gusto Bistro"
+          - quote: "Nova web stranica donijela nam je 3x više upita za rezervacije. Hvala TEJL timu!"
+            author_name: "Ivana Jurić"
+            author_title: "Vlasnica, Zen Yoga Studio"
+
+    - type: "logo_cloud"
+      id: "clients-hr"
+      content:
+        title: "Naši klijenti"
+        subtitle: "Tvrtke koje nam vjeruju"
+        logos:
+          - name: "MediPlus"
+            src: "/images/logos/clients/mediplus.svg"
+            alt: "MediPlus logo"
+          - name: "TechStart Hub"
+            src: "/images/logos/clients/techstart.svg"
+            alt: "TechStart logo"
+          - name: "GreenLeaf Organic"
+            src: "/images/logos/clients/greenleaf.svg"
+            alt: "GreenLeaf Organic logo"
+          - name: "Prime Nekretnine"
+            src: "/images/logos/clients/prime.svg"
+            alt: "Prime Nekretnine logo"
+          - name: "EduPro Academy"
+            src: "/images/logos/clients/edupro.svg"
+            alt: "EduPro Academy logo"
+          - name: "Adriatic Adventures"
+            src: "/images/logos/clients/adriatic.svg"
+            alt: "Adriatic Adventures logo"
+
+    - type: "blog_listing"
+      id: "blog-preview-hr"
+      content:
+        variant: "featured"
+        title: "Najnovije s bloga"
+        subtitle: "Savjeti i trendovi iz digitalnog svijeta"
+        posts:
+          - title: "Astro vs Next.js: Koji framework odabrati u 2026?"
+            slug: "astro-vs-nextjs-2026"
+            excerpt: "Usporedba dva popularna frameworka za moderne web stranice."
+            featured_image_src: "/images/blog/astro-nextjs.jpg"
+            featured_image_alt: "Astro vs Next.js"
+            author:
+              name: "Nikola Milović"
+              slug: "nikola-milovic"
+              url: "/autor/nikola-milovic/"
+            date_published: "2026-01-10"
+            categories:
+              - "Web Razvoj"
+            category_url: "/blog/web-razvoj/"
+            url: "/blog/web-razvoj/astro-vs-nextjs-2026/"
+          - title: "Core Web Vitals u 2026: Što se promijenilo"
+            slug: "vodic-core-web-vitals"
+            excerpt: "Google je ažurirao metrike. Saznajte što trebate optimizirati."
+            featured_image_src: "/images/blog/cwv-2026.jpg"
+            featured_image_alt: "Core Web Vitals"
+            author:
+              name: "Eris Margeta"
+              slug: "eris-margeta"
+              url: "/autor/eris-margeta/"
+            date_published: "2026-01-05"
+            categories:
+              - "SEO"
+            category_url: "/blog/seo/"
+            url: "/blog/seo/vodic-core-web-vitals/"
+        posts_per_page: 3
+        show_pagination: false
+
+    - type: "faq"
+      id: "faq-preview-hr"
+      content:
+        variant: "accordion"
+        title: "Česta pitanja"
+        questions:
+          - question: "Koliko košta izrada web stranice?"
+            answer: "Cijena ovisi o kompleksnosti projekta. Jednostavna prezentacijska stranica kreće od 1.500€, dok složeniji projekti s e-commerce funkcionalnostima mogu koštati 5.000€ ili više. Kontaktirajte nas za besplatnu procjenu."
+          - question: "Koliko dugo traje SEO da pokaže rezultate?"
+            answer: "SEO je dugoročna strategija. Prve pomake možete očekivati nakon 3-4 mjeseca, dok značajni rezultati obično dolaze nakon 6-12 mjeseci kontinuiranog rada."
+          - question: "Radite li s klijentima izvan Hrvatske?"
+            answer: "Da! Radimo s klijentima iz cijele regije - Slovenija, Srbija, BiH, te s hrvatskim tvrtkama koje ciljaju međunarodno tržište."
+
+    - type: "call_to_action_banner"
+      id: "cta-hr"
+      content:
+        variant: "gradient"
+        title: "Spremni za digitalni rast? Zakažite besplatnu konzultaciju!"
+        button:
+          type: "primary"
+          text: "Kontaktirajte nas"
+          url: "/kontakt/"
+
+# --- ENGLISH VERSION ---
+en:
+  slug: ""
+  seo:
+    title: "TEJL Digital - Digital Agency for SEO, Web & Branding"
+    meta_description: "Leading Croatian digital agency. Specialized in SEO optimization, web development, and branding. Achieve measurable results with the TEJL team."
+
+  # Navigation
+  navigation:
+    home: Home
+    services:
+      text: Services
+      page_id: services
+    portfolio:
+      text: Portfolio
+      page_id: portfolio
+    pricing:
+      text: Pricing
+      page_id: pricing
+    store:
+      text: Store
+      page_id: store
+    about:
+      text: About
+      page_id: about
+    blog:
+      text: Blog
+      page_id: blog
+    faq:
+      text: FAQ
+      page_id: faq
+    contact:
+      text: Contact
+      page_id: contact
+
+  sections:
+    - type: "hero"
+      id: "hero-en"
+      content:
+        variant: "centered"
+        headline: "Building the digital future of Croatian businesses"
+        subheadline: "SEO optimization, web development, and branding that delivers measurable results"
+        buttons:
+          - type: "primary"
+            text: "Free consultation"
+            url: "/en/contact/"
+          - type: "secondary"
+            text: "View portfolio"
+            url: "/en/portfolio/"
+
+    - type: "stats_counter"
+      id: "stats-en"
+      content:
+        variant: "inline"
+        stats:
+          - value: 150
+            label: "Completed projects"
+            suffix: "+"
+          - value: 47
+            label: "Satisfied clients"
+          - value: 300
+            label: "Average traffic growth"
+            suffix: "%"
+          - value: 4.9
+            label: "Average rating"
+            suffix: "/5"
+
+    - type: "feature_grid"
+      id: "services-en"
+      content:
+        variant: "cards"
+        title: "Everything you need for digital success"
+        super_title: "Our Services"
+        features:
+          - name: "SEO Optimization"
+            description: "Increase organic visibility and attract quality visitors to your website"
+            icon: "search"
+            url: "/en/services/#seo"
+          - name: "Web Development"
+            description: "Modern, fast, and responsive websites built with best practices"
+            icon: "code"
+            url: "/en/services/#web"
+          - name: "Branding"
+            description: "Build a recognizable visual identity that reflects your company's values"
+            icon: "palette"
+            url: "/en/services/#branding"
+          - name: "Digital Marketing"
+            description: "Digital marketing strategies that deliver measurable results"
+            icon: "chart"
+            url: "/en/services/#marketing"
+
+    - type: "intro_section"
+      id: "about-preview-en"
+      content:
+        variant: "split"
+        title: "A digital agency with results"
+        subtitle: "About us"
+        text: |
+          TEJL Digital is a leading Croatian digital agency founded in 2020. We specialize in SEO optimization, web development, and branding.
+
+          Our team of experts helps businesses of all sizes achieve digital growth through measurable strategies and innovative solutions.
+        image_src: "/images/about/team.jpg"
+        image_alt: "TEJL team"
+        cta:
+          type: "primary"
+          text: "Learn more about us"
+          url: "/en/about/"
+
+    - type: "service_grid"
+      id: "services-detail-en"
+      content:
+        variant: "cards"
+        title: "Our services in detail"
+        subtitle: "What we offer"
+        services:
+          - name: "SEO Optimization"
+            slug: "seo"
+            description: "Comprehensive SEO strategy including technical optimization, content, and link building."
+            icon: "search"
+            features:
+              - "Technical SEO audit"
+              - "Keyword research"
+              - "On-page optimization"
+              - "Link building"
+            cta_text: "Learn more"
+            cta_url: "/en/services/#seo"
+          - name: "Web Design & Development"
+            slug: "web"
+            description: "Modern, fast, and SEO-optimized websites focused on conversions."
+            icon: "code"
+            features:
+              - "Responsive design"
+              - "Astro/React/Next.js"
+              - "CMS integration"
+              - "E-commerce"
+            cta_text: "Learn more"
+            cta_url: "/en/services/#web"
+          - name: "Digital Marketing"
+            slug: "marketing"
+            description: "Strategies that deliver measurable results across all digital channels."
+            icon: "megaphone"
+            features:
+              - "Google Ads"
+              - "Social Media"
+              - "Email Marketing"
+              - "Content Marketing"
+            cta_text: "Learn more"
+            cta_url: "/en/services/#marketing"
+
+    - type: "portfolio_grid"
+      id: "portfolio-preview-en"
+      content:
+        variant: "featured"
+        title: "Our projects"
+        subtitle: "See our work"
+        show_filter: false
+        categories:
+          - "Web Design"
+          - "E-commerce"
+          - "Branding"
+          - "SaaS"
+          - "Healthcare"
+        projects:
+          - title: "MediPlus Clinic"
+            slug: "mediplus-clinic"
+            description: "Medical platform with online scheduling and telemedicine"
+            category: "Healthcare"
+            thumbnail_src: "/images/portfolio/mediplus-thumb.jpg"
+            thumbnail_alt: "MediPlus clinic web platform"
+            client: "MediPlus Polyclinic"
+            date: "2025-05-15"
+            url: "/en/portfolio/web/mediplus-clinic/"
+          - title: "TechStart Hub"
+            slug: "techstart"
+            description: "Web platform for startup incubator with mentor matching"
+            category: "SaaS"
+            thumbnail_src: "/images/portfolio/techstart-thumb.jpg"
+            thumbnail_alt: "TechStart startup incubator"
+            client: "TechStart Hub d.o.o."
+            date: "2025-09-15"
+            url: "/en/portfolio/web/techstart/"
+          - title: "GreenLeaf Organic"
+            slug: "greenleaf-organic"
+            description: "E-commerce for organic food with subscription model"
+            category: "E-commerce"
+            thumbnail_src: "/images/portfolio/greenleaf-thumb.jpg"
+            thumbnail_alt: "GreenLeaf organic e-commerce"
+            client: "GreenLeaf Organic d.o.o."
+            date: "2025-08-20"
+            url: "/en/portfolio/ecommerce/greenleaf-organic/"
+          - title: "Kovač & Partners Law Firm"
+            slug: "lawfirm-kovac"
+            description: "Digital transformation for prestigious law firm"
+            category: "Branding"
+            thumbnail_src: "/images/portfolio/lawfirm-thumb.jpg"
+            thumbnail_alt: "Kovač & Partners law firm website"
+            client: "Kovač & Partners"
+            date: "2025-06-01"
+            url: "/en/portfolio/branding/lawfirm-kovac-partners/"
+          - title: "Prime Real Estate"
+            slug: "prime-realestate"
+            description: "Platform for luxury real estate with virtual tours"
+            category: "Web Design"
+            thumbnail_src: "/images/portfolio/prime-thumb.jpg"
+            thumbnail_alt: "Prime Real Estate platform"
+            client: "Prime Nekretnine d.o.o."
+            date: "2025-02-15"
+            url: "/en/portfolio/web/prime-realestate/"
+          - title: "Adriatic Adventures"
+            slug: "adriatic-adventures"
+            description: "Booking platform for adventure tourism"
+            category: "E-commerce"
+            thumbnail_src: "/images/portfolio/adriatic-thumb.jpg"
+            thumbnail_alt: "Adriatic Adventures booking"
+            client: "Adriatic Adventures d.o.o."
+            date: "2025-04-20"
+            url: "/en/portfolio/ecommerce/adriatic-adventures/"
+
+    - type: "testimonial_slider"
+      id: "testimonials-en"
+      content:
+        variant: "carousel"
+        title: "Trust from our partners"
+        testimonials:
+          - quote: "The TEJL team transformed our online presence. Our organic traffic increased by 450% in just 6 months."
+            author_name: "Ana Horvat"
+            author_title: "Marketing Director, TechStart d.o.o."
+          - quote: "Professional approach, excellent communication, and outstanding results. I recommend them to everyone!"
+            author_name: "Marko Novak"
+            author_title: "Owner, Gusto Bistro"
+          - quote: "The new website brought us 3x more reservation inquiries. Thanks to the TEJL team!"
+            author_name: "Ivana Jurić"
+            author_title: "Owner, Zen Yoga Studio"
+
+    - type: "logo_cloud"
+      id: "clients-en"
+      content:
+        title: "Our clients"
+        subtitle: "Companies that trust us"
+        logos:
+          - name: "MediPlus"
+            src: "/images/logos/clients/mediplus.svg"
+            alt: "MediPlus logo"
+          - name: "TechStart Hub"
+            src: "/images/logos/clients/techstart.svg"
+            alt: "TechStart logo"
+          - name: "GreenLeaf Organic"
+            src: "/images/logos/clients/greenleaf.svg"
+            alt: "GreenLeaf Organic logo"
+          - name: "Prime Real Estate"
+            src: "/images/logos/clients/prime.svg"
+            alt: "Prime Real Estate logo"
+          - name: "EduPro Academy"
+            src: "/images/logos/clients/edupro.svg"
+            alt: "EduPro Academy logo"
+          - name: "Adriatic Adventures"
+            src: "/images/logos/clients/adriatic.svg"
+            alt: "Adriatic Adventures logo"
+
+    - type: "blog_listing"
+      id: "blog-preview-en"
+      content:
+        variant: "featured"
+        title: "Latest from the blog"
+        subtitle: "Tips and trends from the digital world"
+        posts:
+          - title: "Astro vs Next.js: Which framework to choose in 2026?"
+            slug: "astro-vs-nextjs-2026"
+            excerpt: "Comparison of two popular frameworks for modern websites."
+            featured_image_src: "/images/blog/astro-nextjs.jpg"
+            featured_image_alt: "Astro vs Next.js"
+            author:
+              name: "Nikola Milović"
+              slug: "nikola-milovic"
+              url: "/en/author/nikola-milovic/"
+            date_published: "2026-01-10"
+            categories:
+              - "Web Development"
+            category_url: "/en/blog/web-development/"
+            url: "/en/blog/web-development/astro-vs-nextjs-2026/"
+          - title: "Core Web Vitals in 2026: What's changed"
+            slug: "core-web-vitals-guide"
+            excerpt: "Google has updated the metrics. Learn what you need to optimize."
+            featured_image_src: "/images/blog/cwv-2026.jpg"
+            featured_image_alt: "Core Web Vitals"
+            author:
+              name: "Eris Margeta"
+              slug: "eris-margeta"
+              url: "/en/author/eris-margeta/"
+            date_published: "2026-01-05"
+            categories:
+              - "SEO"
+            category_url: "/en/blog/seo/"
+            url: "/en/blog/seo/core-web-vitals-guide/"
+        posts_per_page: 3
+        show_pagination: false
+
+    - type: "faq"
+      id: "faq-preview-en"
+      content:
+        variant: "accordion"
+        title: "Frequently asked questions"
+        questions:
+          - question: "How much does a website cost?"
+            answer: "The price depends on the project complexity. A simple presentation website starts from €1,500, while more complex projects with e-commerce functionality can cost €5,000 or more. Contact us for a free quote."
+          - question: "How long does SEO take to show results?"
+            answer: "SEO is a long-term strategy. You can expect first improvements after 3-4 months, while significant results usually come after 6-12 months of continuous work."
+          - question: "Do you work with clients outside Croatia?"
+            answer: "Yes! We work with clients from the entire region - Slovenia, Serbia, Bosnia, and Croatian companies targeting international markets."
+
+    - type: "call_to_action_banner"
+      id: "cta-en"
+      content:
+        variant: "gradient"
+        title: "Ready for digital growth? Schedule a free consultation!"
+        button:
+          type: "primary"
+          text: "Contact us"
+          url: "/en/contact/"

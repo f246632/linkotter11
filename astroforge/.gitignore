@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+.venv/
+venv/
+ENV/
+env/
+.eggs/
+*.egg-info/
+*.egg
+
+# ASTROFORGE
+.astroforge/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+
+# Project specific
+output/
+generated_astro_project/
+.astro_src_temp/
+node_modules/
+dist/
+_astro/
+.astro/
+
+# pnpm
+.pnpm-store/
+pnpm-debug.log
+
+# Coverage and testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Backup files
+*.bak
+config_backups/
+old_core/
+
+# MCP generated data (auto-regenerated via `just mcp-sync`)
+.mcp/
+
+docs/_build/
+
+# Generated test data (can be regenerated via scripts/generate_synthetic_site.py)
+tests/fixtures/synthetic/*.json

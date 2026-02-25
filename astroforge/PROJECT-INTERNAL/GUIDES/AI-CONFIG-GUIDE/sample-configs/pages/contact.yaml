@@ -1,0 +1,167 @@
+# ============================================================================
+# SAMPLE CONTACT PAGE CONFIGURATION
+# ============================================================================
+# Complete example of a contact page with form, details, and map.
+# ============================================================================
+
+page_id: "contact"
+is_conversion_page: true
+tags: ["contact", "conversion"]
+
+# --- ENGLISH VERSION ---
+en:
+  slug: "contact"
+  seo:
+    title: "Contact Us | Sample Agency"
+    meta_description: "Get in touch with our team. We'd love to hear about your project and how we can help."
+
+  sections:
+    # --- BREADCRUMBS ---
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      variant: "default"
+      content:
+        items:
+          - label: "Home"
+            url: "/"
+          - label: "Contact"
+
+    # --- PAGE HEADER ---
+    - type: "page_header"
+      id: "header-en"
+      variant: "centered"
+      content:
+        title: "Contact Us"
+        subtitle: "We'd love to hear from you"
+
+    # --- CONTACT FORM ---
+    - type: "contact_form"
+      id: "form-en"
+      variant: "default"
+      content:
+        form_title: "Send Us a Message"
+        submit_button_text: "Send Message"
+        success_message: "Thank you for your message! We'll get back to you within 24 hours."
+        error_message: "Something went wrong. Please try again or email us directly."
+
+    # --- CONTACT DETAILS ---
+    - type: "contact_details"
+      id: "details-en"
+      variant: "card"
+      content:
+        title: "Get in Touch"
+        email: "hello@example.com"
+        phone: "+1-555-123-4567"
+        address: "123 Main Street, Suite 100, New York, NY 10001"
+
+    # --- BUSINESS HOURS ---
+    - type: "hours_display"
+      id: "hours-en"
+      variant: "with-status"
+      content:
+        title: "Office Hours"
+        show_current_status: true
+        hours:
+          - days: "Monday - Friday"
+            hours: "9:00 - 18:00"
+          - days: "Saturday"
+            hours: "10:00 - 14:00"
+          - days: "Sunday"
+            hours: "Closed"
+            is_closed: true
+        note: "We respond to all inquiries within 24 hours."
+
+    # --- MAP ---
+    - type: "map_embed"
+      id: "map-en"
+      variant: "fullwidth"
+      content:
+        map_description: "Find us at our New York office"
+
+    # --- FAQ ---
+    - type: "faq"
+      id: "faq-en"
+      variant: "accordion"
+      content:
+        title: "Common Questions"
+        questions:
+          - question: "What is your typical response time?"
+            answer: "We respond to all inquiries within 24 hours during business days."
+          - question: "Do you offer free consultations?"
+            answer: "Yes! We offer a free 30-minute consultation to discuss your project and how we can help."
+          - question: "What payment methods do you accept?"
+            answer: "We accept bank transfers, credit cards, and PayPal. We typically require a 50% deposit to begin work."
+
+# --- CROATIAN VERSION ---
+hr:
+  slug: "kontakt"
+  seo:
+    title: "Kontakt | Sample Agency"
+    meta_description: "Javite nam se. Voljeli bismo čuti o vašem projektu i kako vam možemo pomoći."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      variant: "default"
+      content:
+        items:
+          - label: "Početna"
+            url: "/hr/"
+          - label: "Kontakt"
+
+    - type: "page_header"
+      id: "header-hr"
+      variant: "centered"
+      content:
+        title: "Kontaktirajte Nas"
+        subtitle: "Rado bismo čuli od vas"
+
+    - type: "contact_form"
+      id: "form-hr"
+      variant: "default"
+      content:
+        form_title: "Pošaljite Poruku"
+        submit_button_text: "Pošalji"
+        success_message: "Hvala na poruci! Javit ćemo vam se u roku od 24 sata."
+        error_message: "Nešto je pošlo po krivu. Pokušajte ponovo ili nam pošaljite email."
+
+    - type: "contact_details"
+      id: "details-hr"
+      variant: "card"
+      content:
+        title: "Kontakt Podaci"
+        email: "hello@example.com"
+        phone: "+385-1-234-5678"
+        address: "Ulica Grada Vukovara 123, 10000 Zagreb, Hrvatska"
+
+    - type: "hours_display"
+      id: "hours-hr"
+      variant: "with-status"
+      content:
+        title: "Radno Vrijeme"
+        show_current_status: true
+        hours:
+          - days: "Ponedjeljak - Petak"
+            hours: "9:00 - 18:00"
+          - days: "Subota"
+            hours: "10:00 - 14:00"
+          - days: "Nedjelja"
+            hours: "Zatvoreno"
+            is_closed: true
+
+    - type: "map_embed"
+      id: "map-hr"
+      variant: "fullwidth"
+      content:
+        map_description: "Pronađite nas u Zagrebu"
+
+    - type: "faq"
+      id: "faq-hr"
+      variant: "accordion"
+      content:
+        title: "Česta Pitanja"
+        questions:
+          - question: "Koliko brzo odgovarate?"
+            answer: "Na sve upite odgovaramo u roku od 24 sata tijekom radnih dana."
+          - question: "Nudite li besplatne konzultacije?"
+            answer: "Da! Nudimo besplatnu 30-minutnu konzultaciju za razgovor o vašem projektu."

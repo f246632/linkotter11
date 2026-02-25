@@ -1,0 +1,65 @@
+---
+import { ArrowRight, Star, Zap, Shield, Rocket, Target, Award, Heart, Check, Settings, Globe, Clock } from '@lucide/astro';
+
+const { id, title, super_title, features, variant } = Astro.props;
+
+// Icon mapping for common icon names
+const iconMap: Record<string, any> = {
+  star: Star,
+  zap: Zap,
+  shield: Shield,
+  rocket: Rocket,
+  target: Target,
+  award: Award,
+  heart: Heart,
+  check: Check,
+  settings: Settings,
+  globe: Globe,
+  clock: Clock,
+};
+
+function getIcon(iconName: string) {
+  return iconMap[iconName?.toLowerCase()] || Star;
+}
+---
+<section id={id} class="feature-grid-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    <div class="feature-grid-header">
+        {super_title && <p class="feature-grid-supertitle">{super_title}</p>}
+        <h2 class="feature-grid-title">{title}</h2>
+    </div>
+
+    <div class="feature-grid-layout">
+      {features && features.map((feature: any) => {
+        const IconComponent = feature.icon ? getIcon(feature.icon) : null;
+        const featureUrl = feature.url || feature.link;
+
+        return featureUrl ? (
+          <a href={featureUrl} class="feature-card feature-card-link">
+            {IconComponent && (
+              <div class="feature-card-icon">
+                <IconComponent size={24} />
+              </div>
+            )}
+            <h3 class="feature-card-title">{feature.name}</h3>
+            <p class="feature-card-desc">{feature.description}</p>
+            <span class="feature-card-arrow">
+              <ArrowRight size={16} />
+            </span>
+          </a>
+        ) : (
+          <div class="feature-card">
+            {IconComponent && (
+              <div class="feature-card-icon">
+                <IconComponent size={24} />
+              </div>
+            )}
+            <h3 class="feature-card-title">{feature.name}</h3>
+            <p class="feature-card-desc">{feature.description}</p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+

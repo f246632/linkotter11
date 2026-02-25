@@ -1,0 +1,109 @@
+---
+// templates_astro/src/pages/authors-index.astro.j2
+// This template is used to generate the authors listing page
+
+import BaseLayout from '@/layouts/base-layout.astro';
+import Breadcrumbs from '@/components/sections/breadcrumbs.astro';
+
+// Authors data injected by generator
+const lang = "{{ lang }}" as string;
+const authors = {{ authors | tojson | safe if authors else '[]' }} as any[];
+const jsonLd = {{ json_ld | tojson | safe if json_ld else 'null' }} as string | null;
+const authorPrefix = "{{ author_prefix }}" as string;
+const breadcrumbs = {{ breadcrumbs | tojson | safe if breadcrumbs else '[]' }} as any[];
+const breadcrumbJsonLd = {{ breadcrumb_json_ld | tojson | safe if breadcrumb_json_ld else 'null' }} as string | null;
+
+// SEO: Pre-computed alternate URLs for hreflang and language switcher
+const alternateUrls = {{ alternate_urls | tojson | safe if alternate_urls else '[]' }} as Array<{lang: string; href: string; path: string}>;
+const canonicalUrl = "{{ canonical_url }}" as string;
+const xDefaultHref = "{{ x_default_href }}" as string;
+
+// Get default language code from site config
+const siteConfig = {{ site_config | tojson | safe }} as any;
+const defaultLangCode = siteConfig.languages[0].code;
+const isDefaultLang = lang === defaultLangCode;
+
+// Translations
+const translations = {
+  en: {
+    title: 'Our Authors',
+    description: 'Meet the writers and contributors behind our content',
+    subtitle: 'Expert voices sharing knowledge',
+    postsLabel: 'posts',
+  },
+  hr: {
+    title: 'Naši autori',
+    description: 'Upoznajte pisce i suradnike iza našeg sadržaja',
+    subtitle: 'Stručni glasovi koji dijele znanje',
+    postsLabel: 'objava',
+  }
+};
+
+const t = translations[lang as keyof typeof translations] || translations.en;
+
+// Build correct author URL (no language prefix for default language)
+function getAuthorUrl(slug: string): string {
+  if (isDefaultLang) {
+    return `/${authorPrefix}/${slug}/`;
+  }
+  return `/${lang}/${authorPrefix}/${slug}/`;
+}
+---
+
+<BaseLayout
+  title={t.title}
+  description={t.description}
+  page_id="authors-index"
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+  canonicalUrl={canonicalUrl}
+  xDefaultHref={xDefaultHref}
+>
+  <section class="authors-index-page">
+    <div class="container-global">
+      <!-- Breadcrumbs -->
+      {breadcrumbs && breadcrumbs.length > 0 && (
+        <Breadcrumbs breadcrumbs={breadcrumbs} jsonLd={breadcrumbJsonLd} />
+      )}
+
+      <!-- Header -->
+      <header class="authors-index-header">
+        <h1 class="authors-index-title">{t.title}</h1>
+        <p class="authors-index-subtitle">{t.subtitle}</p>
+      </header>
+
+      {/* Authors Grid */}
+      <div class="authors-grid">
+        {authors.map((author: any) => (
+          <a href={getAuthorUrl(author.slug)} class="author-card">
+            {author.image && (
+              <div class="author-card-image">
+                <img src={author.image} alt={author.name} loading="lazy" />
+              </div>
+            )}
+            <div class="author-card-content">
+              <h2 class="author-card-name">{author.name}</h2>
+              {author.title && (
+                <p class="author-card-title">{author.title}</p>
+              )}
+              {author.short_bio && (
+                <p class="author-card-bio">{author.short_bio}</p>
+              )}
+              {author.post_count !== undefined && (
+                <span class="author-card-posts">
+                  {author.post_count} {t.postsLabel}
+                </span>
+              )}
+            </div>
+          </a>
+        ))}
+      </div>
+
+      {authors.length === 0 && (
+        <div class="empty-state text-center">
+          <p>{lang === 'hr' ? 'Još nema autora.' : 'No authors yet.'}</p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

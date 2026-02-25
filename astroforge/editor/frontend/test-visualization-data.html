@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualization Data Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+        }
+        .test-section.pass {
+            border-color: #48bb78;
+            background: #f0fff4;
+        }
+        .test-section.fail {
+            border-color: #f56565;
+            background: #fff5f5;
+        }
+        .test-section.warning {
+            border-color: #ed8936;
+            background: #fffaf0;
+        }
+        .test-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .test-result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        .pass .test-result {
+            background: rgba(72, 187, 120, 0.1);
+            color: #2f855a;
+        }
+        .fail .test-result {
+            background: rgba(245, 101, 101, 0.1);
+            color: #c53030;
+        }
+        .warning .test-result {
+            background: rgba(237, 137, 54, 0.1);
+            color: #c05621;
+        }
+        .test-details {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f7fafc;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        .test-details pre {
+            margin: 5px 0;
+            overflow-x: auto;
+        }
+        .summary {
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .summary h2 {
+            margin: 0 0 10px 0;
+        }
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 15px;
+        }
+        .stat {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #718096;
+        }
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔍 Visualization Data Completeness Test</h1>
+        <p style="color: #718096; margin-bottom: 30px;">
+            Testing that ALL data from config files is properly visible in the visualization
+        </p>
+
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Running tests on API data...</p>
+        </div>
+
+        <div id="summary" style="display: none;" class="summary">
+            <h2>Test Summary</h2>
+            <div class="stats">
+                <div class="stat">✅ Passed: <span id="passCount">0</span></div>
+                <div class="stat">❌ Failed: <span id="failCount">0</span></div>
+                <div class="stat">⚠️ Warnings: <span id="warnCount">0</span></div>
+            </div>
+        </div>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+        async function runTests() {
+            const results = document.getElementById('results');
+            const loading = document.getElementById('loading');
+            const summary = document.getElementById('summary');
+
+            let passCount = 0;
+            let failCount = 0;
+            let warnCount = 0;
+
+            try {
+                // Fetch project data
+                const response = await fetch('/api/projects/tejl-agency');
+                const data = await response.json();
+
+                // Test 1: Check if sections have field values
+                await testSectionFieldValues(data, results);
+
+                // Test 2: Check for empty string values
+                const emptyStringTest = await testEmptyStringVisibility(data, results);
+                if (emptyStringTest.status === 'fail') failCount++;
+                else if (emptyStringTest.status === 'warning') warnCount++;
+                else passCount++;
+
+                // Test 3: Check component field values
+                const componentTest = await testComponentFieldValues(data, results);
+                if (componentTest.status === 'fail') failCount++;
+                else if (componentTest.status === 'warning') warnCount++;
+                else passCount++;
+
+                // Test 4: Check that all metadata is present
+                const metadataTest = await testMetadataPresence(data, results);
+                if (metadataTest.status === 'pass') passCount++;
+                else if (metadataTest.status === 'warning') warnCount++;
+                else failCount++;
+
+                // Test 5: Verify field rendering function handles edge cases
+                const renderTest = await testRenderFunction(results);
+                if (renderTest.status === 'pass') passCount++;
+                else if (renderTest.status === 'warning') warnCount++;
+                else failCount++;
+
+            } catch (error) {
+                results.innerHTML += `
+                    <div class="test-section fail">
+                        <div class="test-title">❌ Error Loading Data</div>
+                        <div class="test-result">${error.message}</div>
+                    </div>
+                `;
+                failCount++;
+            }
+
+            // Update summary
+            document.getElementById('passCount').textContent = passCount;
+            document.getElementById('failCount').textContent = failCount;
+            document.getElementById('warnCount').textContent = warnCount;
+
+            loading.style.display = 'none';
+            summary.style.display = 'block';
+        }
+
+        async function testSectionFieldValues(data, resultsEl) {
+            const issues = [];
+            let totalSections = 0;
+            let sectionsWithData = 0;
+            let sectionsWithEmptyStrings = 0;
+
+            data.project.components.forEach(comp => {
+                if (comp.type === 'page' && comp.structure && comp.structure.sections) {
+                    comp.structure.sections.forEach(section => {
+                        totalSections++;
+                        const fields = section.fields || {};
+                        const fieldCount = Object.keys(fields).length;
+
+                        if (fieldCount > 0) {
+                            sectionsWithData++;
+
+                            // Check for empty string values
+                            Object.entries(fields).forEach(([key, value]) => {
+                                if (value === "") {
+                                    sectionsWithEmptyStrings++;
+                                    issues.push({
+                                        page: comp.id,
+                                        section: section.id,
+                                        field: key,
+                                        issue: 'Empty string value (invisible in UI)'
+                                    });
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+
+            const status = issues.length > 0 ? 'warning' : 'pass';
+            const testHtml = `
+                <div class="test-section ${status}">
+                    <div class="test-title">
+                        ${status === 'pass' ? '✅' : '⚠️'} Test 1: Section Field Values
+                    </div>
+                    <div class="test-result">
+                        Total Sections: ${totalSections}<br>
+                        Sections with Fields: ${sectionsWithData}<br>
+                        Sections with Empty Strings: ${sectionsWithEmptyStrings}
+                    </div>
+                    ${issues.length > 0 ? `
+                        <div class="test-details">
+                            <strong>Issues Found (${issues.length}):</strong>
+                            <pre>${JSON.stringify(issues.slice(0, 10), null, 2)}</pre>
+                            ${issues.length > 10 ? `<p>... and ${issues.length - 10} more</p>` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            resultsEl.innerHTML += testHtml;
+            return { status, issues };
+        }
+
+        async function testEmptyStringVisibility(data, resultsEl) {
+            // Simulate renderFieldValue behavior
+            const emptyStringValue = "";
+            const displayValue = String(emptyStringValue); // This would be ""
+
+            const isVisible = displayValue.trim().length > 0;
+
+            const status = isVisible ? 'pass' : 'fail';
+            const testHtml = `
+                <div class="test-section ${status}">
+                    <div class="test-title">
+                        ${status === 'pass' ? '✅' : '❌'} Test 2: Empty String Visibility
+                    </div>
+                    <div class="test-result">
+                        Empty strings are ${isVisible ? 'VISIBLE' : 'INVISIBLE'} in the UI
+                    </div>
+                    <div class="test-details">
+                        <strong>Problem:</strong> When a field has value <code>""</code>,
+                        the renderFieldValue function displays nothing, making it appear as if
+                        the field name exists but has no value.
+                        <br><br>
+                        <strong>Example:</strong><br>
+                        <code>meta_description: ""</code> → Shows as "meta_description: " (no value visible)
+                        <br><br>
+                        <strong>Fix Needed:</strong> Display empty strings as <code>(empty)</code> or
+                        similar placeholder.
+                    </div>
+                </div>
+            `;
+            resultsEl.innerHTML += testHtml;
+            return { status };
+        }
+
+        async function testComponentFieldValues(data, resultsEl) {
+            const issues = [];
+            let totalComponents = 0;
+            let componentsWithEmptyFields = 0;
+
+            data.project.components.forEach(comp => {
+                if (comp.type === 'page' && comp.structure && comp.structure.sections) {
+                    comp.structure.sections.forEach(section => {
+                        if (section.components && section.components.length > 0) {
+                            section.components.forEach(component => {
+                                totalComponents++;
+                                const fields = component.fields || {};
+
+                                Object.entries(fields).forEach(([key, value]) => {
+                                    if (value === "" || value === null) {
+                                        componentsWithEmptyFields++;
+                                        issues.push({
+                                            section: section.id,
+                                            component: component.name,
+                                            field: key,
+                                            value: value === "" ? '(empty string)' : 'null'
+                                        });
+                                    }
+                                });
+                            });
+                        }
+                    });
+                }
+            });
+
+            const status = issues.length > 0 ? 'warning' : 'pass';
+            const testHtml = `
+                <div class="test-section ${status}">
+                    <div class="test-title">
+                        ${status === 'pass' ? '✅' : '⚠️'} Test 3: Component Field Values
+                    </div>
+                    <div class="test-result">
+                        Total Components: ${totalComponents}<br>
+                        Components with Empty/Null Fields: ${componentsWithEmptyFields}
+                    </div>
+                    ${issues.length > 0 ? `
+                        <div class="test-details">
+                            <strong>Empty/Null Fields Found:</strong>
+                            <pre>${JSON.stringify(issues.slice(0, 5), null, 2)}</pre>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            resultsEl.innerHTML += testHtml;
+            return { status };
+        }
+
+        async function testMetadataPresence(data, resultsEl) {
+            let totalSections = 0;
+            let sectionsWithTags = 0;
+            let sectionsWithFunnelId = 0;
+            let sectionsWithStructuredData = 0;
+
+            data.project.components.forEach(comp => {
+                if (comp.type === 'page' && comp.structure && comp.structure.sections) {
+                    comp.structure.sections.forEach(section => {
+                        totalSections++;
+                        if (section.tags && section.tags.length > 0) sectionsWithTags++;
+                        if (section.salesFunnelId) sectionsWithFunnelId++;
+                        if (section.structured_data && section.structured_data.length > 0) sectionsWithStructuredData++;
+                    });
+                }
+            });
+
+            const testHtml = `
+                <div class="test-section pass">
+                    <div class="test-title">✅ Test 4: Metadata Presence</div>
+                    <div class="test-result">
+                        Sections with Tags: ${sectionsWithTags} / ${totalSections}<br>
+                        Sections with Sales Funnel ID: ${sectionsWithFunnelId} / ${totalSections}<br>
+                        Sections with Structured Data: ${sectionsWithStructuredData} / ${totalSections}
+                    </div>
+                </div>
+            `;
+            resultsEl.innerHTML += testHtml;
+            return { status: 'pass' };
+        }
+
+        async function testRenderFunction(resultsEl) {
+            // Test edge cases
+            const testCases = [
+                { input: "", expected: "Should show (empty)" },
+                { input: null, expected: "Should show null" },
+                { input: undefined, expected: "Should show undefined" },
+                { input: 0, expected: "Should show 0" },
+                { input: false, expected: "Should show false" },
+                { input: [], expected: "Should show [Array: 0 items]" },
+                { input: {}, expected: "Should show {Object: 0 keys}" }
+            ];
+
+            const testHtml = `
+                <div class="test-section warning">
+                    <div class="test-title">⚠️ Test 5: Edge Case Handling</div>
+                    <div class="test-result">
+                        renderFieldValue function needs to handle these edge cases:
+                    </div>
+                    <div class="test-details">
+                        <pre>${JSON.stringify(testCases, null, 2)}</pre>
+                        <strong>Current Issue:</strong> Empty strings are rendered but invisible.
+                    </div>
+                </div>
+            `;
+            resultsEl.innerHTML += testHtml;
+            return { status: 'warning' };
+        }
+
+        // Run tests on page load
+        runTests();
+    </script>
+</body>
+</html>

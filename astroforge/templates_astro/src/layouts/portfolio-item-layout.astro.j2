@@ -1,0 +1,264 @@
+---
+// templates_astro/src/layouts/portfolio-item-layout.astro.j2
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import BaseHead from '@/components/base-head.astro';
+import Header from '@/components/header.astro';
+import Footer from '@/components/footer.astro';
+import Breadcrumbs from '@/components/sections/breadcrumbs.astro';
+import { parseMarkdown } from '@/utils/markdown';
+import '@/styles/global.css';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string | null;
+}
+
+interface ResultItem {
+  metric: string;
+  value: string;
+}
+
+interface PortfolioData {
+  title: string;
+  short_description: string;
+  client: string;
+  industry: string;
+  featured_image?: string;
+  featured_image_alt?: string;
+  services?: string[];
+  technologies?: string[];
+  results?: ResultItem[];
+  content?: string;
+  live_url?: string;
+  seo_title?: string;
+  seo_description?: string;
+}
+
+export interface Props {
+  title: string;
+  description?: string;
+  page_id?: string;
+  jsonLd?: string | null;
+  breadcrumbJsonLd?: string | null;
+  portfolio: PortfolioData;
+  slug: string;
+  lang: string;
+  portfolioPrefix?: string;
+  categoryInfo?: any;
+  breadcrumbs?: BreadcrumbItem[];
+  completionDate?: string;
+  alternateUrls?: Array<{lang: string; href: string; path: string}>;
+  canonicalUrl?: string;
+  xDefaultHref?: string;
+}
+
+const {
+  title,
+  description,
+  page_id,
+  jsonLd,
+  breadcrumbJsonLd,
+  portfolio,
+  slug,
+  lang,
+  portfolioPrefix = 'portfolio',
+  categoryInfo,
+  breadcrumbs = [],
+  completionDate,
+  alternateUrls = [],
+  canonicalUrl: preComputedCanonicalUrl,
+  xDefaultHref: preComputedXDefaultHref
+} = Astro.props as Props;
+
+const siteConfig = {{ site_config | tojson | safe }} as any;
+const projectName = "{{ project_name }}";
+
+const currentAstroLocale = Astro.currentLocale || siteConfig.languages[0].code;
+const defaultLangCode = siteConfig.languages[0].code;
+
+// Format date
+function formatDate(dateStr: string): string {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString(currentAstroLocale, {
+    year: 'numeric',
+    month: 'long'
+  });
+}
+
+// Build URL path
+const urlPath = `/${portfolioPrefix}/${slug}/`;
+
+// Use pre-computed canonical URL if available
+const canonicalURL = preComputedCanonicalUrl || new URL(Astro.url.pathname, Astro.site).href;
+
+// Use pre-computed alternate URLs if available
+const alternateLinks = alternateUrls.length > 0
+    ? alternateUrls.map(url => ({ lang: url.lang, href: url.href }))
+    : siteConfig.languages.map((langItem: any) => ({
+        lang: langItem.code,
+        href: getAbsoluteLocaleUrl(langItem.code, urlPath)
+    }));
+
+const xDefaultHref = preComputedXDefaultHref || getAbsoluteLocaleUrl(defaultLangCode, urlPath);
+
+const baseHeadProps = {
+    title,
+    description: description || portfolio.short_description,
+    canonicalUrl: canonicalURL,
+    alternateLinks,
+    xDefaultHref,
+    currentLocale: currentAstroLocale,
+    ogType: "article",
+    twitterCard: "summary_large_image" as const,
+    hasOgImage: !!portfolio.featured_image,
+    hasTwitterLargeImage: !!portfolio.featured_image,
+    hasTwitterSummaryImage: false,
+    imageFileExtension: "jpg",
+    noIndex: false
+};
+
+const isDefaultLang = lang === defaultLangCode;
+---
+<!doctype html>
+<html lang={currentAstroLocale} class="scroll-smooth">
+<BaseHead {...baseHeadProps}>
+    <Fragment slot="head">
+        {jsonLd && <script type="application/ld+json" set:html={jsonLd} is:inline />}
+        {breadcrumbJsonLd && <script type="application/ld+json" set:html={breadcrumbJsonLd} is:inline />}
+        <slot name="head" />
+    </Fragment>
+</BaseHead>
+
+<body class="site-body">
+    <Header currentPageId={page_id} alternateUrls={alternateUrls} />
+
+    <div class="site-wrapper">
+        <main id="main-content" class="main-content">
+            <article class="portfolio-item-article">
+                <!-- Breadcrumbs -->
+                {breadcrumbs && breadcrumbs.length > 0 && (
+                    <Breadcrumbs breadcrumbs={breadcrumbs} />
+                )}
+
+                <!-- Featured Image -->
+                {portfolio.featured_image && (
+                    <div class="portfolio-item-hero">
+                        <div class="container-global">
+                            <img
+                                src={portfolio.featured_image}
+                                alt={portfolio.featured_image_alt || portfolio.title}
+                                class="portfolio-item-featured-image"
+                            />
+                        </div>
+                    </div>
+                )}
+
+                <div class="container-global">
+                    <div class="portfolio-item-container">
+                        <!-- Header -->
+                        <header class="portfolio-item-header">
+                            {categoryInfo && (
+                                <span class="portfolio-item-category">{categoryInfo.name}</span>
+                            )}
+                            <h1 class="portfolio-item-title">{portfolio.title}</h1>
+                            <p class="portfolio-item-description">{portfolio.short_description}</p>
+                        </header>
+
+                        <!-- Meta Grid -->
+                        <div class="portfolio-item-meta-grid">
+                            <div class="portfolio-item-meta-item">
+                                <span class="portfolio-item-meta-label">
+                                    {lang === 'hr' ? 'Klijent' : 'Client'}
+                                </span>
+                                <span class="portfolio-item-meta-value">{portfolio.client}</span>
+                            </div>
+                            <div class="portfolio-item-meta-item">
+                                <span class="portfolio-item-meta-label">
+                                    {lang === 'hr' ? 'Industrija' : 'Industry'}
+                                </span>
+                                <span class="portfolio-item-meta-value">{portfolio.industry}</span>
+                            </div>
+                            {completionDate && (
+                                <div class="portfolio-item-meta-item">
+                                    <span class="portfolio-item-meta-label">
+                                        {lang === 'hr' ? 'Dovršeno' : 'Completed'}
+                                    </span>
+                                    <span class="portfolio-item-meta-value">{formatDate(completionDate)}</span>
+                                </div>
+                            )}
+                            {portfolio.live_url && (
+                                <div class="portfolio-item-meta-item">
+                                    <span class="portfolio-item-meta-label">
+                                        {lang === 'hr' ? 'Web stranica' : 'Website'}
+                                    </span>
+                                    <a href={portfolio.live_url} target="_blank" rel="noopener noreferrer" class="portfolio-item-link">
+                                        {lang === 'hr' ? 'Posjetite stranicu' : 'Visit site'} &rarr;
+                                    </a>
+                                </div>
+                            )}
+                        </div>
+
+                        <!-- Services & Technologies -->
+                        <div class="portfolio-item-details-grid">
+                            {portfolio.services && portfolio.services.length > 0 && (
+                                <div class="portfolio-item-detail-section">
+                                    <h3 class="portfolio-item-detail-title">
+                                        {lang === 'hr' ? 'Usluge' : 'Services'}
+                                    </h3>
+                                    <ul class="portfolio-item-list">
+                                        {portfolio.services.map((service: string) => (
+                                            <li>{service}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+
+                            {portfolio.technologies && portfolio.technologies.length > 0 && (
+                                <div class="portfolio-item-detail-section">
+                                    <h3 class="portfolio-item-detail-title">
+                                        {lang === 'hr' ? 'Tehnologije' : 'Technologies'}
+                                    </h3>
+                                    <div class="portfolio-item-tech-tags">
+                                        {portfolio.technologies.map((tech: string) => (
+                                            <span class="portfolio-item-tech-tag">{tech}</span>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        <!-- Results -->
+                        {portfolio.results && portfolio.results.length > 0 && (
+                            <div class="portfolio-item-results">
+                                <h3 class="portfolio-item-results-title">
+                                    {lang === 'hr' ? 'Rezultati' : 'Results'}
+                                </h3>
+                                <div class="portfolio-item-results-grid">
+                                    {portfolio.results.map((result: ResultItem) => (
+                                        <div class="portfolio-item-result-card">
+                                            <span class="portfolio-item-result-value">{result.value}</span>
+                                            <span class="portfolio-item-result-metric">{result.metric}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        <!-- Content -->
+                        {portfolio.content && (
+                            <div class="portfolio-item-content prose">
+                                <Fragment set:html={parseMarkdown(portfolio.content)} />
+                            </div>
+                        )}
+
+                        <!-- Optional Sections -->
+                        <slot />
+                    </div>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <Footer />
+</body>
+</html>

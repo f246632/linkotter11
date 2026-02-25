@@ -1,0 +1,110 @@
+# Portfolio: Moderna Interiors
+portfolio_id: moderna-interiors
+category_id: web
+completion_date: "2025-07-20"
+
+hr:
+  slug: moderna-interiors
+  title: "Moderna Interiors - Portfolio Web za Dizajn Interijera"
+  short_description: "Elegantna portfolio web stranica za studio dizajna interijera s galerijom projekata."
+  client: "Moderna Interiors"
+  industry: "Dizajn interijera"
+  featured_image: /images/portfolio/moderna-hero.jpg
+  featured_image_alt: "Moderna Interiors web stranica"
+  services:
+    - "Web dizajn"
+    - "Web razvoj"
+    - "SEO optimizacija"
+    - "Fotografija"
+  technologies:
+    - "Astro"
+    - "Lightbox galerija"
+    - "Lazy loading"
+  results:
+    - metric: "Upiti za projekte"
+      value: "+200%"
+    - metric: "Organski promet"
+      value: "+150%"
+    - metric: "Prosječna vrijednost projekta"
+      value: "+30%"
+  content: |
+    ## O projektu
+
+    Moderna Interiors je zagrebački studio za dizajn interijera. Trebali su web stranicu koja prikazuje njihov rad na impresivan način i privlači premium klijente.
+
+    ## Izazov
+
+    Studio je imao kvalitetne projekte, ali ih nije znao prezentirati online. Postojeća stranica bila je zastarjela i nije odražavala kvalitetu njihovog rada.
+
+    ## Rješenje
+
+    Kreirali smo minimalističku, elegantnu stranicu s:
+    - Full-screen galerijom projekata
+    - Detaljnim case studijima za svaki projekt
+    - Optimiziranim slikama (WebP, lazy loading)
+    - SEO optimiziranim sadržajem za "dizajn interijera Zagreb"
+
+    ## Rezultati
+
+    U prvih 6 mjeseci:
+    - 200% više upita za projekte
+    - 150% rast organskog prometa
+    - 30% veća prosječna vrijednost projekta (privučeni premium klijenti)
+
+    Web stranica sada služi kao glavna prodajna alat studija.
+  live_url: "https://moderna-interiors.tejl.hr"
+  seo_title: "Moderna Interiors - Portfolio Web Case Study | TEJL Digital"
+  seo_description: "Kako smo kreirali portfolio web za studio dizajna interijera. 200% više upita za projekte."
+
+en:
+  slug: moderna-interiors
+  title: "Moderna Interiors - Interior Design Portfolio Website"
+  short_description: "Elegant portfolio website for interior design studio with project gallery."
+  client: "Moderna Interiors"
+  industry: "Interior design"
+  featured_image: /images/portfolio/moderna-hero.jpg
+  featured_image_alt: "Moderna Interiors website"
+  services:
+    - "Web design"
+    - "Web development"
+    - "SEO optimization"
+    - "Photography"
+  technologies:
+    - "Astro"
+    - "Lightbox gallery"
+    - "Lazy loading"
+  results:
+    - metric: "Project inquiries"
+      value: "+200%"
+    - metric: "Organic traffic"
+      value: "+150%"
+    - metric: "Average project value"
+      value: "+30%"
+  content: |
+    ## About the Project
+
+    Moderna Interiors is a Zagreb-based interior design studio. They needed a website that showcases their work impressively and attracts premium clients.
+
+    ## Challenge
+
+    The studio had quality projects but didn't know how to present them online. The existing website was outdated and didn't reflect the quality of their work.
+
+    ## Solution
+
+    We created a minimalist, elegant website with:
+    - Full-screen project gallery
+    - Detailed case studies for each project
+    - Optimized images (WebP, lazy loading)
+    - SEO optimized content for "interior design Zagreb"
+
+    ## Results
+
+    In the first 6 months:
+    - 200% more project inquiries
+    - 150% growth in organic traffic
+    - 30% higher average project value (attracted premium clients)
+
+    The website now serves as the studio's main sales tool.
+  live_url: "https://moderna-interiors.tejl.hr"
+  seo_title: "Moderna Interiors - Portfolio Web Case Study | TEJL Digital"
+  seo_description: "How we created a portfolio website for an interior design studio. 200% more project inquiries."

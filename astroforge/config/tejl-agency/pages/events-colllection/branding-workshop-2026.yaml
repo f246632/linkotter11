@@ -1,0 +1,87 @@
+# Event: Branding Workshop 2026
+event_id: branding-workshop-2026
+event_type: workshop
+start_date: "2026-03-20T10:00:00+01:00"
+end_date: "2026-03-20T16:00:00+01:00"
+
+hr:
+  slug: branding-radionica-ozujak-2026
+  title: "Branding Radionica: Izgradite Snažan Brand"
+  description: |
+    Praktična radionica za poduzetnike i marketing timove koji žele izgraditi prepoznatljiv i upečatljiv brand.
+
+    **Što pokrivamo:**
+    - Definiranje brand identiteta
+    - Izrada brand vodiča
+    - Vizualni jezik i ton komunikacije
+    - Primjeri iz prakse
+
+    **Što dobivate:**
+    - Radne materijale i template
+    - Personalizirani feedback na vaš brand
+    - Mrežu novih kontakata
+  featured_image: /images/events/branding-workshop.jpg
+  featured_image_alt: "Branding radionica"
+  location:
+    type: "offline"
+    venue:
+      name: "TEJL HQ"
+      address: "Ilica 123"
+      city: "Zagreb"
+      country: "HR"
+  speakers:
+    - author_id: nikola-milovic
+      role: "Brand Strategist"
+  registration:
+    enabled: true
+    deadline: "2026-03-18T23:59:00+01:00"
+    max_attendees: 25
+    price: 199.00
+    currency: "EUR"
+  tags:
+    - branding
+    - workshop
+    - marketing
+  seo_title: "Branding Radionica - Izgradite Snažan Brand | TEJL Digital"
+  seo_description: "Praktična radionica za izgradnju prepoznatljivog branda. Saznajte više!"
+
+en:
+  slug: branding-workshop-march-2026
+  title: "Branding Workshop: Build a Strong Brand"
+  description: |
+    Practical workshop for entrepreneurs and marketing teams who want to build a recognizable and memorable brand.
+
+    **What we cover:**
+    - Defining brand identity
+    - Creating brand guidelines
+    - Visual language and tone of voice
+    - Real-world case studies
+
+    **What you get:**
+    - Work materials and templates
+    - Personalized feedback on your brand
+    - A network of new contacts
+  featured_image: /images/events/branding-workshop.jpg
+  featured_image_alt: "Branding workshop"
+  location:
+    type: "offline"
+    venue:
+      name: "TEJL HQ"
+      address: "Ilica 123"
+      city: "Zagreb"
+      country: "HR"
+  speakers:
+    - author_id: nikola-milovic
+      role: "Brand Strategist"
+  registration:
+    enabled: true
+    deadline: "2026-03-18T23:59:00+01:00"
+    max_attendees: 25
+    price: 199.00
+    currency: "EUR"
+  tags:
+    - branding
+    - workshop
+    - marketing
+  seo_title: "Branding Workshop - Build a Strong Brand | TEJL Digital"
+  seo_description: "Practical workshop for building a recognizable brand. Learn more!"

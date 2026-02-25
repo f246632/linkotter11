@@ -1,0 +1,46 @@
+---
+// templates_astro/src/components/ui/button.astro.j2
+export interface Props {
+  href: string;
+  label: string;
+  variant?: 'primary' | 'secondary';
+  isExternal?: boolean;
+  rel?: string;
+  target?: string;
+  is_draft?: boolean;  // ADR-005: Draft links redirect to homepage
+  lang?: string;
+}
+
+const {
+  href,
+  label,
+  variant = 'primary',
+  isExternal = false,
+  rel,
+  target,
+  is_draft = false,
+  lang = 'en'
+} = Astro.props;
+
+// ADR-005: If link is draft, redirect to homepage
+const effectiveHref = is_draft
+  ? (lang === 'en' ? '/' : `/${lang}/`)
+  : href;
+
+// Pure semantic classes. Styling is now in master.css
+const baseClass = "btn";
+const variantClass = variant === 'primary' ? "btn-primary" : "btn-secondary";
+
+const finalRel = rel || (isExternal ? "noopener noreferrer" : undefined);
+const finalTarget = target || (isExternal ? "_blank" : undefined);
+---
+
+<a
+  href={effectiveHref}
+  class:list={[baseClass, variantClass]}
+  rel={finalRel}
+  target={finalTarget}
+  data-draft={is_draft ? "true" : undefined}
+>
+  {label}
+</a>

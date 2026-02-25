@@ -1,0 +1,54 @@
+---
+// templates_astro/src/components/ui/language-switcher.astro.j2
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+interface Props {
+  siteConfig: any;
+  currentAstroLocale: string;
+  currentPageId?: string;
+  isConversionPage?: boolean;
+  // SEO: Pre-computed alternate URLs (for blog posts and other pages with translated slugs)
+  alternateUrls?: Array<{lang: string; href: string; path: string}>;
+}
+
+const { siteConfig, currentAstroLocale, currentPageId, alternateUrls = [] } = Astro.props;
+
+// Helper to calculate target path using translated slugs
+// Uses pre-computed alternateUrls if available, otherwise falls back to page_slugs lookup
+function getPathForLang(targetLang: string) {
+  // First, check if we have pre-computed alternate URLs (for blog posts, etc.)
+  if (alternateUrls && alternateUrls.length > 0) {
+    const altUrl = alternateUrls.find(url => url.lang === targetLang);
+    if (altUrl) {
+      // Return the path directly (it's already correctly formatted)
+      return altUrl.path;
+    }
+  }
+
+  // Fall back to page_slugs lookup for regular pages
+  const pId = currentPageId || 'home';
+  const targetSlug = siteConfig.page_slugs?.[targetLang]?.[pId];
+
+  if (targetSlug === undefined) {
+    return getRelativeLocaleUrl(targetLang, '/');
+  }
+
+  const path = targetSlug === "" ? "/" : `/${targetSlug}/`;
+  return getRelativeLocaleUrl(targetLang, path);
+}
+---
+
+<div class="lang-switcher">
+  {siteConfig.languages.map((lang: any) => (
+    <a
+      href={getPathForLang(lang.code)}
+      class:list={[
+        "lang-link",
+        currentAstroLocale === lang.code ? "active" : ""
+      ]}
+      aria-label={`Switch to ${lang.name}`}
+    >
+      {lang.code}
+    </a>
+  ))}
+</div>

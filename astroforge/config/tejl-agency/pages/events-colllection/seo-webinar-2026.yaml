@@ -1,0 +1,75 @@
+# Event: SEO Webinar 2026
+event_id: seo-webinar-2026
+event_type: webinar
+start_date: "2026-02-15T18:00:00+01:00"
+end_date: "2026-02-15T19:30:00+01:00"
+
+hr:
+  slug: seo-webinar-veljaca-2026
+  title: "SEO Trendovi 2026: Live Webinar"
+  description: |
+    Pridružite nam se na besplatnom webinaru gdje ćemo detaljno analizirati najvažnije SEO trendove za 2026. godinu.
+
+    **Što ćete naučiti:**
+    - Utjecaj AI na SEO strategiju
+    - Prilagodba za Search Generative Experience
+    - Core Web Vitals 2.0 optimizacija
+
+    **Za koga je webinar:**
+    - Marketing menadžeri
+    - SEO stručnjaci
+    - Vlasnici malih i srednjih tvrtki
+  featured_image: /images/events/seo-webinar-2026.jpg
+  featured_image_alt: "SEO Webinar 2026"
+  location:
+    type: "virtual"
+    platform: "Zoom"
+    url: "https://zoom.us/j/123456789"
+  speakers:
+    - author_id: eris-margeta
+      role: "Predavač"
+  registration:
+    enabled: true
+    deadline: "2026-02-14T23:59:00+01:00"
+    max_attendees: 100
+  tags:
+    - seo
+    - webinar
+    - besplatno
+  seo_title: "SEO Trendovi 2026 - Besplatni Webinar | TEJL Digital"
+  seo_description: "Pridružite se besplatnom webinaru o SEO trendovima za 2026."
+
+en:
+  slug: seo-webinar-february-2026
+  title: "SEO Trends 2026: Live Webinar"
+  description: |
+    Join us for a free webinar where we'll analyze the most important SEO trends for 2026 in detail.
+
+    **What you'll learn:**
+    - Impact of AI on SEO strategy
+    - Adapting to Search Generative Experience
+    - Core Web Vitals 2.0 optimization
+
+    **Who is this webinar for:**
+    - Marketing managers
+    - SEO specialists
+    - Small and medium business owners
+  featured_image: /images/events/seo-webinar-2026.jpg
+  featured_image_alt: "SEO Webinar 2026"
+  location:
+    type: "virtual"
+    platform: "Zoom"
+    url: "https://zoom.us/j/123456789"
+  speakers:
+    - author_id: eris-margeta
+      role: "Speaker"
+  registration:
+    enabled: true
+    deadline: "2026-02-14T23:59:00+01:00"
+    max_attendees: 100
+  tags:
+    - seo
+    - webinar
+    - free
+  seo_title: "SEO Trends 2026 - Free Webinar | TEJL Digital"
+  seo_description: "Join the free webinar about SEO trends for 2026."

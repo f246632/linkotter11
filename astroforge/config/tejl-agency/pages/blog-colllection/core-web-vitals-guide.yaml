@@ -1,0 +1,93 @@
+# Blog Post: Core Web Vitals Guide
+date_published: "2026-01-05"
+date_modified: "2026-01-05"
+post_type: article
+is_featured: false
+is_draft: false
+category_id: seo
+
+hr:
+  slug: vodic-core-web-vitals
+  title: "Core Web Vitals: Kompletan Vodič za 2026"
+  excerpt: "Naučite što su Core Web Vitals, zašto su važni za SEO i kako ih optimizirati za bolje pozicioniranje na Googleu."
+  featured_image: /images/blog/core-web-vitals.jpg
+  featured_image_alt: "Core Web Vitals optimizacija"
+  author: nikola-milovic
+  tags:
+    - seo
+    - performanse
+    - google
+    - core-web-vitals
+  content: |
+    ## Što su Core Web Vitals?
+
+    Core Web Vitals su skup metrika koje Google koristi za mjerenje korisničkog iskustva na web stranicama. Od 2021. godine dio su Google-ovog algoritma za rangiranje.
+
+    ## Tri ključne metrike
+
+    ### 1. Largest Contentful Paint (LCP)
+    LCP mjeri vrijeme učitavanja najvećeg elementa na stranici. Cilj je ispod 2.5 sekundi.
+
+    ### 2. Interaction to Next Paint (INP)
+    INP je zamijenio FID u 2024. i mjeri odzivnost stranice na korisničke interakcije.
+
+    ### 3. Cumulative Layout Shift (CLS)
+    CLS mjeri vizualnu stabilnost - koliko se elementi pomiču tijekom učitavanja.
+
+    ## Kako optimizirati Core Web Vitals?
+
+    1. **Optimizirajte slike** - koristite WebP format i lazy loading
+    2. **Minimizirajte JavaScript** - uklonite nepotreban kod
+    3. **Koristite CDN** - ubrzajte isporuku sadržaja
+    4. **Prefetch resurse** - učitajte kritične resurse unaprijed
+
+    ## Zaključak
+
+    Core Web Vitals nisu samo SEO faktor - poboljšavaju stvarno korisničko iskustvo što vodi do boljih konverzija.
+
+    Trebate pomoć s optimizacijom? [Kontaktirajte nas](/kontakt/) za tehničku SEO reviziju.
+  seo_title: "Core Web Vitals Vodič 2026 - LCP, INP, CLS | TEJL Digital"
+  seo_description: "Kompletan vodič za Core Web Vitals u 2026. Naučite kako optimizirati LCP, INP i CLS za bolje SEO pozicije."
+
+en:
+  slug: core-web-vitals-guide
+  title: "Core Web Vitals: Complete Guide for 2026"
+  excerpt: "Learn what Core Web Vitals are, why they matter for SEO, and how to optimize them for better Google rankings."
+  featured_image: /images/blog/core-web-vitals.jpg
+  featured_image_alt: "Core Web Vitals optimization"
+  author: nikola-milovic
+  tags:
+    - seo
+    - performance
+    - google
+    - core-web-vitals
+  content: |
+    ## What are Core Web Vitals?
+
+    Core Web Vitals are a set of metrics that Google uses to measure user experience on web pages. Since 2021, they've been part of Google's ranking algorithm.
+
+    ## Three Key Metrics
+
+    ### 1. Largest Contentful Paint (LCP)
+    LCP measures the loading time of the largest element on the page. Target is under 2.5 seconds.
+
+    ### 2. Interaction to Next Paint (INP)
+    INP replaced FID in 2024 and measures page responsiveness to user interactions.
+
+    ### 3. Cumulative Layout Shift (CLS)
+    CLS measures visual stability - how much elements shift during loading.
+
+    ## How to Optimize Core Web Vitals?
+
+    1. **Optimize images** - use WebP format and lazy loading
+    2. **Minimize JavaScript** - remove unnecessary code
+    3. **Use a CDN** - speed up content delivery
+    4. **Prefetch resources** - load critical resources in advance
+
+    ## Conclusion
+
+    Core Web Vitals aren't just an SEO factor - they improve actual user experience which leads to better conversions.
+
+    Need help with optimization? [Contact us](/en/contact/) for a technical SEO audit.
+  seo_title: "Core Web Vitals Guide 2026 - LCP, INP, CLS | TEJL Digital"
+  seo_description: "Complete guide to Core Web Vitals in 2026. Learn how to optimize LCP, INP and CLS for better SEO rankings."

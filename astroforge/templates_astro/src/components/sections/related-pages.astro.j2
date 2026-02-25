@@ -1,0 +1,72 @@
+---
+const {
+  id,
+  title,
+  subtitle,
+  pages = [],
+  show_excerpt = true,
+  show_image = true,
+  show_date = false,
+  show_author = false,
+  variant
+} = Astro.props;
+
+function formatDate(dateStr: string): string {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  });
+}
+---
+<section id={id} class="related-pages-section" data-variant={variant || "footer"}>
+  <div class="container-global">
+    {(title || subtitle) && (
+      <div class="related-pages-header">
+        {title && <h2 class="related-pages-title">{title}</h2>}
+        {subtitle && <p class="related-pages-subtitle">{subtitle}</p>}
+      </div>
+    )}
+
+    <div class="related-pages-grid">
+      {pages && pages.map((page: any) => (
+        <a href={page.url} class="related-page-card">
+          {show_image && page.image && (
+            <div class="related-page-image">
+              <img
+                src={page.image}
+                alt={page.title}
+                loading="lazy"
+              />
+            </div>
+          )}
+
+          <div class="related-page-content">
+            {page.schema_type && (
+              <span class="related-page-type">{page.schema_type}</span>
+            )}
+
+            <h3 class="related-page-title">{page.title}</h3>
+
+            {show_excerpt && page.excerpt && (
+              <p class="related-page-excerpt">{page.excerpt}</p>
+            )}
+
+            <div class="related-page-meta">
+              {show_date && page.date && (
+                <time class="related-page-date" datetime={page.date}>
+                  {formatDate(page.date)}
+                </time>
+              )}
+
+              {show_author && page.author && (
+                <span class="related-page-author">{page.author}</span>
+              )}
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

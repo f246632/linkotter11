@@ -1,0 +1,709 @@
+# =============================================================================
+# ASTROFORGE JUSTFILE - Config Model Development
+# =============================================================================
+# ASTROFORGE is now focused on Website Model creation and visualization.
+# See: PROJECT-INTERNAL/ARCHITECTURE/ADR-009-STRATEGIC-PIVOT-CONFIG-MODELS-FIRST.md
+#
+# SECTIONS:
+#   1. MCP SYNCHRONIZATION  - Auto-sync models to MCP server
+#   2. DASHBOARD            - Start/stop visualization dashboard
+#   3. VALIDATION           - Config validation and testing
+#   4. UTILITIES            - Helper scripts and cleanup
+# =============================================================================
+
+# 🎯 CRITICAL: All Python execution MUST use Poetry
+# See: PROJECT-INTERNAL/PROTOCOLS/CRITICAL-STATUTE-001-POETRY.md
+PYTHON_CMD := "poetry run python"
+
+# =============================================================================
+# 1. MCP SYNCHRONIZATION
+# =============================================================================
+# Commands for syncing Pydantic models to MCP server.
+# These ensure AI always has access to latest model structure.
+
+# Synchronize all MCP data from Pydantic models
+# This is the PRIMARY command - run after modifying models
+# Generates:
+#   - .mcp/schemas/        - JSON schemas for all models
+#   - .mcp/examples/       - Example config files
+#   - .mcp/catalog.json    - Complete model catalog
+#   - .mcp/schema-catalog.json - Schema.org catalog (193+ types)
+#
+# Usage: just mcp-sync
+mcp-sync:
+    @echo "🔄 Synchronizing MCP data from Pydantic models..."
+    @echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    @{{PYTHON_CMD}} -m src_py.mcp_server.sync_generator
+    @echo ""
+    @echo "✅ MCP synchronization complete!"
+    @echo ""
+    @echo "Generated files:"
+    @echo "  📁 .mcp/schemas/           - JSON schemas for all Pydantic models"
+    @echo "  📁 .mcp/examples/          - Example config files"
+    @echo "  📄 .mcp/catalog.json       - Model catalog with metadata"
+    @echo "  📄 .mcp/schema-catalog.json - Schema.org catalog (193+ types)"
+    @echo ""
+    @echo "🚀 MCP server will automatically use these files."
+
+# Start MCP server
+# Usage: just mcp-server
+mcp-server:
+    @echo "🚀 Starting ASTROFORGE MCP Server..."
+    @echo ""
+    @if [ ! -d ".mcp" ]; then \
+        echo "⚠️  MCP data not found. Running synchronization first..."; \
+        echo ""; \
+        just mcp-sync; \
+        echo ""; \
+    fi
+    @echo "Starting server..."
+    @{{PYTHON_CMD}} -m src_py.mcp_server.server
+
+# =============================================================================
+# 2. DASHBOARD
+# =============================================================================
+# Commands for starting and stopping the visualization dashboard.
+
+# Start the visualization dashboard
+# Starts FastAPI backend on port 7420 with config canvas viewer
+# PHASE 0 ENHANCEMENT: Automatically syncs MCP schemas before startup
+# Usage: just start-dashboard
+start-dashboard:
+    #!/usr/bin/env bash
+    echo "🚀 Starting ASTROFORGE Visualization Dashboard"
+    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    echo ""
+
+    # Check if backend is already running
+    if [ -f /tmp/astroforge_dashboard.pid ]; then
+        OLD_PID=$(cat /tmp/astroforge_dashboard.pid)
+        if kill -0 $OLD_PID 2>/dev/null; then
+            echo "⚠️  Dashboard is already running (PID: $OLD_PID)"
+            echo "   URL: http://localhost:7420"
+            echo ""
+            echo "To stop it first, run: just stop-dashboard"
+            exit 1
+        else
+            echo "Cleaning up stale PID file..."
+            rm /tmp/astroforge_dashboard.pid
+        fi
+    fi
+
+    # PHASE 0: Auto-sync MCP schemas before startup
+    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    echo "🔄 PHASE 0: Synchronizing MCP schemas with Pydantic models..."
+    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    echo ""
+    just mcp-sync
+    echo ""
+    echo "✅ MCP schemas synchronized successfully!"
+    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    echo ""
+
+    # Clear Python cache before starting
+    echo "Clearing Python cache..."
+    find editor/backend -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+    find editor/backend -type f -name "*.pyc" -delete 2>/dev/null || true
+    find scripts/validators -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+    find scripts/validators -type f -name "*.pyc" -delete 2>/dev/null || true
+    echo "  ✓ Cache cleared"
+    echo ""
+
+    echo "Starting backend server on port 7420..."
+    nohup poetry run uvicorn editor.backend.main:app --host 0.0.0.0 --port 7420 --reload \
+        > /tmp/astroforge_dashboard.log 2>&1 &
+    echo $! > /tmp/astroforge_dashboard.pid
+
+    sleep 2
+
+    # Check if it started successfully
+    if curl -s http://localhost:7420/health > /dev/null 2>&1; then
+        echo ""
+        echo "✅ Dashboard started successfully!"
+        echo ""
+        echo "📊 Access Points:"
+        echo "   Config Canvas: http://localhost:7420"
+        echo "   Site Builder:  http://localhost:7420/site-builder.html"
+        echo "   API Docs:      http://localhost:7420/docs"
+        echo ""
+        echo "📁 Files:"
+        echo "   PID:  /tmp/astroforge_dashboard.pid"
+        echo "   Logs: /tmp/astroforge_dashboard.log"
+        echo ""
+        echo "🛑 To stop: just stop-dashboard"
+        echo "📋 To view logs: tail -f /tmp/astroforge_dashboard.log"
+    else
+        echo ""
+        echo "❌ Dashboard failed to start!"
+        echo ""
+        echo "Check logs for errors:"
+        echo "  tail -20 /tmp/astroforge_dashboard.log"
+        echo ""
+        if [ -f /tmp/astroforge_dashboard.pid ]; then
+            rm /tmp/astroforge_dashboard.pid
+        fi
+        exit 1
+    fi
+
+# Stop the visualization dashboard
+# Gracefully stops the backend and cleans up all files
+# Usage: just stop-dashboard
+stop-dashboard:
+    #!/usr/bin/env bash
+    echo "🛑 Stopping ASTROFORGE Visualization Dashboard"
+    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    echo ""
+
+    # Check if PID file exists
+    if [ ! -f /tmp/astroforge_dashboard.pid ]; then
+        echo "⚠️  Dashboard is not running (no PID file found)"
+        echo ""
+        just stop-dashboard-cleanup
+        exit 0
+    fi
+
+    # Get PID and try to stop
+    PID=$(cat /tmp/astroforge_dashboard.pid)
+    if kill -0 $PID 2>/dev/null; then
+        echo "Stopping dashboard (PID: $PID)..."
+        kill $PID
+        sleep 1
+        if kill -0 $PID 2>/dev/null; then
+            echo "Process still running, sending SIGKILL..."
+            kill -9 $PID 2>/dev/null || true
+            sleep 1
+        fi
+        echo "✓ Dashboard stopped"
+    else
+        echo "⚠️  Dashboard process (PID: $PID) not found"
+    fi
+
+    echo ""
+    just stop-dashboard-cleanup
+    echo ""
+    echo "✅ Dashboard stopped and cleaned up!"
+
+# Internal: Cleanup dashboard files (called by stop-dashboard)
+stop-dashboard-cleanup:
+    #!/usr/bin/env bash
+    echo "Cleaning up files..."
+
+    # Remove PID file
+    if [ -f /tmp/astroforge_dashboard.pid ]; then
+        rm /tmp/astroforge_dashboard.pid
+        echo "  ✓ Deleted PID file"
+    fi
+
+    # Remove log file
+    if [ -f /tmp/astroforge_dashboard.log ]; then
+        rm /tmp/astroforge_dashboard.log
+        echo "  ✓ Deleted log file"
+    fi
+
+    # Clean Python cache in editor/backend and scripts/validators
+    find editor/backend -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+    find editor/backend -type f -name "*.pyc" -delete 2>/dev/null || true
+    find scripts/validators -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+    find scripts/validators -type f -name "*.pyc" -delete 2>/dev/null || true
+    echo "  ✓ Cleaned Python cache (backend + validators)"
+
+# Restart the dashboard (stop + start)
+# Usage: just restart-dashboard
+restart-dashboard:
+    @echo "🔄 Restarting ASTROFORGE Dashboard..."
+    @echo ""
+    @just stop-dashboard 2>/dev/null || true
+    @sleep 1
+    @just start-dashboard
+
+# Show dashboard status
+# Usage: just dashboard-status
+dashboard-status:
+    #!/usr/bin/env bash
+    echo "📊 ASTROFORGE Dashboard Status"
+    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    echo ""
+    if [ -f /tmp/astroforge_dashboard.pid ]; then
+        PID=$(cat /tmp/astroforge_dashboard.pid)
+        if kill -0 $PID 2>/dev/null; then
+            echo "Status: ✅ RUNNING"
+            echo "PID:    $PID"
+            echo "Port:   7420"
+            echo ""
+            echo "URLs:"
+            echo "  Config Canvas: http://localhost:7420"
+            echo "  Site Builder:  http://localhost:7420/site-builder.html"
+            echo "  API Docs:      http://localhost:7420/docs"
+            echo ""
+            echo "Files:"
+            echo "  PID:  /tmp/astroforge_dashboard.pid"
+            echo "  Logs: /tmp/astroforge_dashboard.log"
+            echo ""
+        else
+            echo "Status: ❌ STOPPED (stale PID file)"
+            echo ""
+            echo "Clean up with: just stop-dashboard"
+        fi
+    else
+        echo "Status: ❌ STOPPED"
+        echo ""
+        echo "Start with: just start-dashboard"
+    fi
+
+# View dashboard logs (live tail)
+# Usage: just dashboard-logs
+dashboard-logs:
+    @if [ ! -f /tmp/astroforge_dashboard.log ]; then \
+        echo "❌ No log file found. Is the dashboard running?"; \
+        exit 1; \
+    fi
+    @echo "📋 Dashboard Logs (Ctrl+C to exit)"
+    @echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    @tail -f /tmp/astroforge_dashboard.log
+
+# =============================================================================
+# 3. VALIDATION
+# =============================================================================
+# Config validation and model sync testing.
+
+# Test Pydantic model sync with config files
+# Ensures YAML configs match Pydantic model definitions
+# CRITICAL: Run after modifying config files or models
+#
+# Usage: just test-pydantic                # Test all projects
+#        just test-pydantic tejl-agency    # Test specific project
+#        just test-pydantic -v             # Verbose output
+test-pydantic *args="":
+    @echo "Testing Pydantic model sync with config files..."
+    @{{PYTHON_CMD}} -m scripts.tests.framework.pydantic_sync_test {{args}}
+
+# Comprehensive config validation
+# Validates all config files for syntax and structure
+# Usage: just validate              # All projects
+#        just validate tejl-agency  # Specific project
+validate project="":
+    @echo "Running comprehensive config validation..."
+    @if [ -z "{{project}}" ]; then \
+        {{PYTHON_CMD}} -m scripts.validators.main --skip-output; \
+    else \
+        {{PYTHON_CMD}} -m scripts.validators.main --project {{project}} --skip-output; \
+    fi
+
+# Quick syntax validation for AI agents
+# Usage: just ai-check <project-name>
+ai-check project:
+    @echo "Running AI pre-flight config check..."
+    @{{PYTHON_CMD}} scripts/utilities/ai_preflight_check.py {{project}}
+
+# Complete validation: MCP sync + Pydantic test + Config validation
+# Usage: just validate-all [project]
+validate-all project="":
+    @echo ""
+    @echo "╔══════════════════════════════════════════════════════════════╗"
+    @echo "║           COMPLETE VALIDATION SUITE                          ║"
+    @echo "╚══════════════════════════════════════════════════════════════╝"
+    @echo ""
+    @echo "Step 1/3: MCP Synchronization..."
+    @just mcp-sync
+    @echo ""
+    @echo "Step 2/3: Pydantic Model Sync Test..."
+    @if [ -z "{{project}}" ]; then \
+        {{PYTHON_CMD}} -m scripts.tests.framework.pydantic_sync_test; \
+    else \
+        {{PYTHON_CMD}} -m scripts.tests.framework.pydantic_sync_test {{project}}; \
+    fi
+    @echo ""
+    @echo "Step 3/3: Config Validation..."
+    @if [ -z "{{project}}" ]; then \
+        {{PYTHON_CMD}} -m scripts.validators.main --skip-output; \
+    else \
+        {{PYTHON_CMD}} -m scripts.validators.main --project {{project}} --skip-output; \
+    fi
+    @echo ""
+    @echo "✅ All validations passed!"
+
+# =============================================================================
+# 4. UTILITIES
+# =============================================================================
+# Helper scripts, cleanup, and information commands.
+
+# Clean output directory (if it exists)
+clean:
+    @echo "Cleaning ./output directory..."
+    @rm -rf ./output/* 2>/dev/null || echo "No output directory to clean"
+    @echo "Cleaned."
+
+# Nuclear clean - Delete ALL caches, dependencies, and virtual environments
+# This is the "start fresh" command - use before fresh installation
+# Usage: just nuclear-clean
+nuclear-clean:
+    @echo "🧨 NUCLEAR CLEAN - Deleting ALL caches and dependencies"
+    @echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    @echo ""
+    @echo "⚠️  WARNING: This will delete:"
+    @echo "   - All Python caches (__pycache__, .pyc, .pyo)"
+    @echo "   - All test caches (.pytest_cache)"
+    @echo "   - All linter caches (.mypy_cache, .ruff_cache)"
+    @echo "   - All Poetry virtual environments (.venv)"
+    @echo "   - All Poetry caches"
+    @echo "   - All egg-info and dist directories"
+    @echo "   - MCP generated data (.mcp/)"
+    @echo ""
+    @read -p "Continue? (y/N): " confirm && \
+    if [ "$$confirm" = "y" ] || [ "$$confirm" = "Y" ]; then \
+        echo ""; \
+        echo "🗑️  Step 1/11: Cleaning Python caches..."; \
+        find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true; \
+        echo "✅ Deleted all __pycache__ directories"; \
+        echo ""; \
+        echo "🗑️  Step 2/11: Cleaning compiled Python files..."; \
+        find . -type f -name "*.pyc" -delete 2>/dev/null || true; \
+        find . -type f -name "*.pyo" -delete 2>/dev/null || true; \
+        echo "✅ Deleted all .pyc and .pyo files"; \
+        echo ""; \
+        echo "🗑️  Step 3/11: Cleaning pytest cache..."; \
+        find . -type d -name ".pytest_cache" -exec rm -rf {} + 2>/dev/null || true; \
+        echo "✅ Deleted pytest cache"; \
+        echo ""; \
+        echo "🗑️  Step 4/11: Cleaning mypy cache..."; \
+        rm -rf .mypy_cache 2>/dev/null || true; \
+        echo "✅ Deleted mypy cache"; \
+        echo ""; \
+        echo "🗑️  Step 5/11: Cleaning ruff cache..."; \
+        rm -rf .ruff_cache 2>/dev/null || true; \
+        echo "✅ Deleted ruff cache"; \
+        echo ""; \
+        echo "🗑️  Step 6/11: Cleaning MCP generated data..."; \
+        rm -rf .mcp 2>/dev/null || true; \
+        echo "✅ Deleted .mcp/ directory"; \
+        echo ""; \
+        echo "🗑️  Step 7/11: Cleaning output directory..."; \
+        rm -rf ./output/* 2>/dev/null || true; \
+        echo "✅ Deleted output directory"; \
+        echo ""; \
+        echo "🗑️  Step 8/11: Removing Poetry virtual environment..."; \
+        poetry env remove --all 2>&1 | grep -v "No virtualenv" || true; \
+        rm -rf .venv 2>/dev/null || true; \
+        echo "✅ Deleted Poetry venv"; \
+        echo ""; \
+        echo "🗑️  Step 9/11: Clearing Poetry cache..."; \
+        poetry cache clear pypi --all -n 2>&1 | grep -v "No cache" || true; \
+        echo "✅ Cleared Poetry cache"; \
+        echo ""; \
+        echo "🗑️  Step 10/11: Cleaning egg-info and dist..."; \
+        rm -rf *.egg-info dist/ build/ 2>/dev/null || true; \
+        echo "✅ Deleted egg-info and dist"; \
+        echo ""; \
+        echo "🗑️  Step 11/11: Cleaning node_modules (if any)..."; \
+        find . -type d -name "node_modules" -exec rm -rf {} + 2>/dev/null || true; \
+        echo "✅ Deleted node_modules"; \
+        echo ""; \
+        echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"; \
+        echo ""; \
+        echo "🎉 NUCLEAR CLEAN COMPLETE"; \
+        echo ""; \
+        echo "📊 Verification:"; \
+        echo "   Python caches: $$(find . -type d -name '__pycache__' 2>/dev/null | wc -l | tr -d ' ')"; \
+        echo "   Pytest caches: $$(find . -type d -name '.pytest_cache' 2>/dev/null | wc -l | tr -d ' ')"; \
+        echo "   Virtual envs: $$(find . -maxdepth 1 -name '.venv' -o -name 'venv' 2>/dev/null | wc -l | tr -d ' ')"; \
+        echo "   MCP data: $$([ -d .mcp ] && echo 'exists' || echo 'deleted')"; \
+        echo ""; \
+        echo "✨ Environment is pristine!"; \
+        echo ""; \
+        echo "Next steps:"; \
+        echo "  1. Run 'poetry install' to reinstall dependencies"; \
+        echo "  2. Run 'just mcp-sync' to regenerate MCP data"; \
+    else \
+        echo "Cancelled."; \
+    fi
+
+# Show Poetry environment info
+poetry-info:
+    @echo "Poetry Environment Information:"
+    @echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    @poetry env info
+    @echo ""
+    @echo "Installed packages:"
+    @echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    @poetry show --tree
+
+# Show project status
+status:
+    @echo "ASTROFORGE Project Status"
+    @echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    @echo "Mode: Website Model Creation & Management"
+    @echo ""
+    @poetry run python --version | sed 's/Python /Python: /'
+    @poetry --version | sed 's/Poetry (version /Poetry: /' | sed 's/)//'
+    @poetry run python -c 'import pydantic; print("Pydantic:", pydantic.__version__)'
+    @echo ""
+    @git branch --show-current | xargs echo "Git branch:"
+    @echo "Git status:"
+    @git status --short
+    @echo ""
+    @echo "MCP Data:"
+    @if [ -d ".mcp" ]; then \
+        echo "  ✅ Synchronized"; \
+        ls -1 .mcp/schemas/ 2>/dev/null | wc -l | xargs echo "  Models:"; \
+        ls -1 .mcp/examples/ 2>/dev/null | wc -l | xargs echo "  Examples:"; \
+    else \
+        echo "  ⚠️  Not synchronized (run 'just mcp-sync')"; \
+    fi
+    @echo ""
+    @echo "Config Projects:"
+    @ls -1 config/ 2>/dev/null | grep -v "master.css" || echo "  (none found)"
+
+# Show all available commands
+help:
+    @echo "ASTROFORGE - Website Model Creation & Management"
+    @echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    @echo ""
+    @echo "🔄 MCP SYNCHRONIZATION:"
+    @echo "  just mcp-sync        - Sync Pydantic models to MCP (CRITICAL after model changes)"
+    @echo "  just mcp-server      - Start MCP server"
+    @echo ""
+    @echo "📊 DASHBOARD:"
+    @echo "  just start-dashboard - Start visualization dashboard (port 7420)"
+    @echo "  just stop-dashboard  - Stop dashboard and cleanup files"
+    @echo "  just restart-dashboard - Restart dashboard"
+    @echo "  just dashboard-status - Show dashboard status"
+    @echo "  just dashboard-logs  - View dashboard logs (live)"
+    @echo ""
+    @echo "✅ VALIDATION:"
+    @echo "  just test-pydantic [project]  - Test Pydantic model sync"
+    @echo "  just validate [project]       - Validate config files"
+    @echo "  just ai-check <project>       - Quick AI pre-flight check"
+    @echo "  just validate-all [project]   - Complete validation suite"
+    @echo ""
+    @echo "🔍 CODE QUALITY:"
+    @echo "  just pre-ci          - 🚀 Run BEFORE push (matches GitHub Actions CI)"
+    @echo "  just quality         - Run lint + typecheck + tests"
+    @echo "  just precommit       - Run pre-commit hooks (BEFORE git commit)"
+    @echo "  just lint            - Lint code with Ruff"
+    @echo "  just lint-fix        - Lint with auto-fix"
+    @echo "  just typecheck       - Type check with MyPy"
+    @echo "  just format          - Format code"
+    @echo "  just test            - Run test suite"
+    @echo ""
+    @echo "🛠️  UTILITIES:"
+    @echo "  just clean           - Clean output directory"
+    @echo "  just nuclear-clean   - Delete all caches and dependencies"
+    @echo "  just poetry-info     - Show Poetry environment info"
+    @echo "  just status          - Show project status"
+    @echo "  just help            - Show this help message"
+    @echo ""
+    @echo "📚 DOCUMENTATION:"
+    @echo "  CLAUDE.md           - Project entry point"
+    @echo "  ADR-009              - Strategic pivot: Config models first"
+    @echo "  VISUALIZATION-REQUIREMENTS.md - Dashboard requirements"
+    @echo ""
+    @echo "Run 'just --list' to see all available commands"
+
+# =============================================================================
+# 5. PHASE C: CODE QUALITY & REFACTORING
+# =============================================================================
+# Commands for enterprise code quality (Phase C refactoring).
+# Added: 2026-02-03 (WO-006: P0 Blocker Resolution)
+
+# Run comprehensive code audit (captures baseline metrics)
+# Creates reports in audit/ directory
+# Usage: just audit
+audit:
+    @echo "🔍 Running comprehensive code audit..."
+    @echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    @mkdir -p audit
+    @echo "📊 Step 1/3: Running MyPy type checking..."
+    @poetry run mypy -p config_models -p mcp_server > audit/mypy-current.txt 2>&1 || true
+    @echo "✅ MyPy complete"
+    @echo ""
+    @echo "📊 Step 2/3: Running Ruff linting..."
+    @poetry run ruff check src_py/ > audit/ruff-current.txt 2>&1 || true
+    @echo "✅ Ruff complete"
+    @echo ""
+    @echo "📊 Step 3/3: Running test coverage analysis..."
+    @poetry run pytest --cov=src_py --cov-report=term --cov-report=json > audit/coverage-current.txt 2>&1 || true
+    @echo "✅ Coverage complete"
+    @echo ""
+    @echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    @echo "✅ Audit complete - results saved to audit/"
+    @echo ""
+    @echo "Generated files:"
+    @echo "  📄 audit/mypy-current.txt      - Type checking results"
+    @echo "  📄 audit/ruff-current.txt      - Linting results"
+    @echo "  📄 audit/coverage-current.txt  - Coverage report"
+    @echo "  📄 coverage.json               - Coverage data (JSON)"
+    @echo ""
+    @echo "Compare with baseline: just audit-compare"
+
+# Quick quality check (lint + typecheck + test)
+# Runs all quality tools and fails fast on errors
+# Usage: just quality
+quality:
+    @echo "🔍 Running quality checks..."
+    @echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    @echo ""
+    @echo "📋 Step 1/3: Linting with Ruff..."
+    @poetry run ruff check src_py/
+    @echo "✅ Linting passed"
+    @echo ""
+    @echo "🔍 Step 2/3: Type checking with MyPy..."
+    @cd src_py && poetry run mypy -p config_models -p mcp_server
+    @echo "✅ Type checking passed"
+    @echo ""
+    @echo "🧪 Step 3/3: Running tests with coverage..."
+    @poetry run pytest --cov=src_py --cov-fail-under=70
+    @echo "✅ Tests passed"
+    @echo ""
+    @echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    @echo "✅ All quality checks passed!"
+
+# Lint only (with auto-fix suggestions)
+# Usage: just lint
+lint:
+    @echo "📋 Running Ruff linter..."
+    @poetry run ruff check src_py/
+
+# Lint with auto-fix
+# Usage: just lint-fix
+lint-fix:
+    @echo "📋 Running Ruff linter with auto-fix..."
+    @poetry run ruff check src_py/ --fix
+    @echo "✅ Auto-fixable issues resolved"
+
+# Type check only
+# Usage: just typecheck
+typecheck:
+    @echo "🔍 Running MyPy type checker..."
+    cd src_py && poetry run mypy -p config_models -p mcp_server
+
+# Format code with Ruff
+# Usage: just format
+format:
+    @echo "✨ Formatting code with Ruff..."
+    @poetry run ruff format src_py/
+    @echo "✅ Code formatted"
+
+# Run tests only (no linting/typing)
+# Usage: just test
+test:
+    @echo "🧪 Running test suite..."
+    @poetry run pytest --cov=src_py --cov-report=term --cov-report=html
+    @echo ""
+    @echo "📊 HTML coverage report: htmlcov/index.html"
+
+# Full CI check (format + quality)
+# DEPRECATED: Use 'just pre-ci' instead (this command modifies files)
+# Usage: just ci
+ci:
+    @echo "🤖 Running CI checks (format + quality)..."
+    @echo ""
+    @just format
+    @echo ""
+    @just quality
+    @echo ""
+    @echo "✅ CI checks passed!"
+
+# Pre-CI check - Run this BEFORE pushing to GitHub
+# Exactly matches GitHub Actions CI pipeline (.github/workflows/quality.yml)
+# This will catch ALL issues that would fail in CI, saving GitHub Actions minutes
+# Usage: just pre-ci
+pre-ci:
+    #!/usr/bin/env bash
+    set -e
+    echo "🚀 PRE-CI CHECK - Simulating GitHub Actions CI Pipeline"
+    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    echo ""
+    echo "This runs the EXACT same checks as GitHub Actions CI."
+    echo "If this passes, CI will pass. If this fails, CI will fail."
+    echo ""
+    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    echo ""
+
+    # Step 1: Ruff Linter
+    echo "📋 Step 1/5: Running Ruff linter..."
+    poetry run ruff check src_py/ --output-format=github
+    echo "✅ Linting passed"
+    echo ""
+
+    # Step 2: Ruff Format Check (does NOT modify files)
+    echo "✨ Step 2/5: Checking code formatting..."
+    poetry run ruff format src_py/ --check
+    echo "✅ Format check passed"
+    echo ""
+
+    # Step 3: MyPy Type Checker
+    echo "🔍 Step 3/5: Running MyPy type checker..."
+    (cd src_py && poetry run mypy -p config_models -p mcp_server --pretty)
+    echo "✅ Type checking passed"
+    echo ""
+
+    # Step 4: Pytest with 80% Coverage (matches CI requirement, skip e2e tests)
+    echo "🧪 Step 4/5: Running tests with coverage (80% minimum, skip e2e)..."
+    poetry run pytest \
+        --ignore=scripts/tests/e2e/ \
+        --cov=src_py \
+        --cov-report=term-missing \
+        --cov-fail-under=80 \
+        -q
+    echo "✅ Tests passed with 80%+ coverage"
+    echo ""
+
+    # Step 5: Security Scan with Bandit
+    echo "🔒 Step 5/5: Running Bandit security scan..."
+    poetry run bandit -c pyproject.toml -r src_py/ editor/ -q
+    echo "✅ Security scan passed"
+    echo ""
+
+    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    echo "✅ ALL PRE-CI CHECKS PASSED!"
+    echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    echo ""
+    echo "✨ Your code is ready for GitHub Actions CI."
+    echo "💡 Safe to push: git push origin $(git branch --show-current)"
+    echo ""
+
+# Run pre-commit hooks (same checks that run on git commit)
+# Use this before committing to ensure hooks will pass
+# Runs: ruff-lint, ruff-format, mypy, yaml/json checks, bandit security scan
+# Usage: just precommit
+precommit:
+    @echo "🔍 Running pre-commit hooks..."
+    @echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    @echo ""
+    @echo "This runs the EXACT same checks that git commit will run."
+    @echo "Use this before committing to catch issues early."
+    @echo ""
+    @poetry run pre-commit run --all-files
+    @echo ""
+    @echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    @echo "✅ All pre-commit hooks passed!"
+    @echo ""
+    @echo "💡 Safe to commit now: git add -A && git commit -m \"message\""
+
+# Compare audit metrics (baseline vs current)
+# Usage: just audit-compare
+audit-compare:
+    @echo "📊 Audit Metrics Comparison"
+    @echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    @echo ""
+    @if [ -f audit/mypy-baseline.txt ]; then \
+        echo "MyPy Errors:"; \
+        echo "  Baseline: $$(wc -l < audit/mypy-baseline.txt) lines"; \
+        echo "  Current:  $$(wc -l < audit/mypy-current.txt 2>/dev/null || echo '0') lines"; \
+        echo ""; \
+    else \
+        echo "⚠️  No baseline found. Run 'just audit' to create baseline."; \
+    fi
+    @if [ -f audit/ruff-baseline.txt ]; then \
+        echo "Ruff Violations:"; \
+        echo "  Baseline: $$(wc -l < audit/ruff-baseline.txt) lines"; \
+        echo "  Current:  $$(wc -l < audit/ruff-current.txt 2>/dev/null || echo '0') lines"; \
+        echo ""; \
+    fi
+    @if [ -f audit/coverage-baseline.txt ]; then \
+        echo "Coverage:"; \
+        echo "  Baseline: $$(grep 'TOTAL' audit/coverage-baseline.txt | awk '{print $$NF}' || echo 'N/A')"; \
+        echo "  Current:  $$(grep 'TOTAL' audit/coverage-current.txt 2>/dev/null | awk '{print $$NF}' || echo 'N/A')"; \
+    fi
+    @echo ""
+    @echo "Full reports available in audit/ directory"

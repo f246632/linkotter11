@@ -1,0 +1,150 @@
+# Portfolio: EduPro Academy - Online Education Platform
+portfolio_id: edupro-academy
+category_id: web
+completion_date: "2025-03-10"
+
+hr:
+  slug: edupro-academy
+  title: "EduPro Academy - Platforma za Online Obrazovanje"
+  short_description: "Kompletna LMS platforma za prodaju online tečajeva s video lekcijama, certifikatima i affiliate programom."
+  client: "EduPro Academy d.o.o."
+  industry: "Obrazovanje / EdTech"
+  featured_image: /images/portfolio/edupro-hero.jpg
+  featured_image_alt: "EduPro Academy online edukacija platforma"
+  services:
+    - "Web dizajn"
+    - "LMS razvoj"
+    - "E-commerce integracija"
+    - "Video hosting"
+  technologies:
+    - "Next.js"
+    - "Prisma"
+    - "PostgreSQL"
+    - "Mux (video)"
+    - "Stripe"
+  results:
+    - metric: "Prodani tečajevi"
+      value: "3,500+"
+    - metric: "Completion rate"
+      value: "78%"
+    - metric: "Mjesečni prihod"
+      value: "€25K"
+  content: |
+    ## O projektu
+
+    EduPro Academy je hrvatska platforma za online obrazovanje koja nudi tečajeve iz digitalnog marketinga, programiranja i dizajna. Osnivači su iskusni predavači koji su željeli monetizirati svoje znanje.
+
+    ## Izazov
+
+    - Korištenje Teachable-a s visokim provizijama (10%)
+    - Ograničene mogućnosti prilagodbe
+    - Nedostatak integracije s hrvatskim sustavom plaćanja
+    - Želja za affiliate programom
+
+    ## Rješenje
+
+    Razvili smo custom LMS platformu:
+
+    **Za predavače:**
+    - Intuitivni course builder s drag-and-drop
+    - Video upload i transcode (Mux)
+    - Analytics dashboard za praćenje studenata
+    - Automatski certifikati (PDF generacija)
+
+    **Za studente:**
+    - Progresivno učenje s trackingom
+    - Bilješke i bookmarks
+    - Q&A sekcija po lekciji
+    - Mobile-responsive player
+
+    **Monetizacija:**
+    - Jednokratna kupnja i pretplate
+    - Bundle tečajevi s popustom
+    - Affiliate program (20% provizija)
+    - Kuponi i promocije
+
+    ## Rezultati
+
+    U prvih 12 mjeseci:
+    - 3,500+ prodanih tečajeva
+    - 78% completion rate (industrija prosjek: 15%)
+    - Prosječni mjesečni prihod €25,000
+    - 0% provizija platformi (vs. 10% na Teachable)
+
+    EduPro sada razvija corporate training program za tvrtke.
+  live_url: "https://edupro.hr"
+  seo_title: "EduPro Academy - LMS Platforma Case Study | TEJL"
+  seo_description: "Kako smo razvili custom LMS platformu za online obrazovanje. 3,500+ prodanih tečajeva i 78% completion rate."
+
+en:
+  slug: edupro-academy
+  title: "EduPro Academy - Online Education Platform"
+  short_description: "Complete LMS platform for selling online courses with video lessons, certificates, and affiliate program."
+  client: "EduPro Academy d.o.o."
+  industry: "Education / EdTech"
+  featured_image: /images/portfolio/edupro-hero.jpg
+  featured_image_alt: "EduPro Academy online education platform"
+  services:
+    - "Web design"
+    - "LMS development"
+    - "E-commerce integration"
+    - "Video hosting"
+  technologies:
+    - "Next.js"
+    - "Prisma"
+    - "PostgreSQL"
+    - "Mux (video)"
+    - "Stripe"
+  results:
+    - metric: "Courses sold"
+      value: "3,500+"
+    - metric: "Completion rate"
+      value: "78%"
+    - metric: "Monthly revenue"
+      value: "€25K"
+  content: |
+    ## About the Project
+
+    EduPro Academy is a Croatian online education platform offering courses in digital marketing, programming, and design. The founders are experienced lecturers who wanted to monetize their knowledge.
+
+    ## Challenge
+
+    - Using Teachable with high commissions (10%)
+    - Limited customization options
+    - Lack of Croatian payment system integration
+    - Desire for affiliate program
+
+    ## Solution
+
+    We developed a custom LMS platform:
+
+    **For instructors:**
+    - Intuitive course builder with drag-and-drop
+    - Video upload and transcode (Mux)
+    - Analytics dashboard for student tracking
+    - Automatic certificates (PDF generation)
+
+    **For students:**
+    - Progressive learning with tracking
+    - Notes and bookmarks
+    - Q&A section per lesson
+    - Mobile-responsive player
+
+    **Monetization:**
+    - One-time purchase and subscriptions
+    - Bundle courses with discount
+    - Affiliate program (20% commission)
+    - Coupons and promotions
+
+    ## Results
+
+    In the first 12 months:
+    - 3,500+ courses sold
+    - 78% completion rate (industry average: 15%)
+    - Average monthly revenue €25,000
+    - 0% platform commission (vs. 10% on Teachable)
+
+    EduPro is now developing corporate training program for companies.
+  live_url: "https://edupro.hr"
+  seo_title: "EduPro Academy - LMS Platform Case Study | TEJL"
+  seo_description: "How we developed a custom LMS platform for online education. 3,500+ courses sold and 78% completion rate."

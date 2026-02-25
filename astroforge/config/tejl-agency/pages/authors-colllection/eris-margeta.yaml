@@ -1,0 +1,46 @@
+# Author: Eris Margeta
+author_id: eris-margeta
+
+hr:
+  slug: eris-margeta
+  title: "Eris Margeta - CEO & SEO Strateg"
+  name: "Eris Margeta"
+  role: "CEO & SEO Strateg"
+  bio: |
+    Eris je osnivač TEJL Digitala i vodeći SEO stručnjak s više od 10 godina iskustva u digitalnom marketingu. Specijaliziran je za tehničku SEO optimizaciju i strategije sadržaja koje donose mjerljive rezultate.
+
+    Njegova strast za SEO-om počela je još na fakultetu kada je shvatio moć organskog prometa. Od tada je radio s više od 100 klijenata iz različitih industrija.
+  expertise:
+    - "Tehnička SEO optimizacija"
+    - "Strategija sadržaja"
+    - "Analitika i izvještavanje"
+    - "E-commerce SEO"
+  image: "/images/authors/eris-margeta.jpg"
+  email: "eris@tejl.hr"
+  social:
+    linkedin: "https://linkedin.com/in/erismargeta"
+    twitter: "https://twitter.com/erismargeta"
+  seo_title: "Eris Margeta - CEO & SEO Strateg | TEJL Digital"
+  seo_description: "Upoznajte Erisa Margetu, osnivača TEJL Digitala i vodećeg SEO stručnjaka u Hrvatskoj."
+
+en:
+  slug: eris-margeta
+  title: "Eris Margeta - CEO & SEO Strategist"
+  name: "Eris Margeta"
+  role: "CEO & SEO Strategist"
+  bio: |
+    Eris is the founder of TEJL Digital and a leading SEO expert with over 10 years of experience in digital marketing. He specializes in technical SEO optimization and content strategies that deliver measurable results.
+
+    His passion for SEO began in college when he realized the power of organic traffic. Since then, he has worked with over 100 clients from various industries.
+  expertise:
+    - "Technical SEO optimization"
+    - "Content strategy"
+    - "Analytics and reporting"
+    - "E-commerce SEO"
+  image: "/images/authors/eris-margeta.jpg"
+  email: "eris@tejl.hr"
+  social:
+    linkedin: "https://linkedin.com/in/erismargeta"
+    twitter: "https://twitter.com/erismargeta"
+  seo_title: "Eris Margeta - CEO & SEO Strategist | TEJL Digital"
+  seo_description: "Meet Eris Margeta, founder of TEJL Digital and leading SEO expert in Croatia."

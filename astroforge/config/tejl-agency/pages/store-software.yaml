@@ -1,0 +1,232 @@
+# Store Category: Software
+page_id: "store_software"
+
+hr:
+  slug: "trgovina/software"
+  seo:
+    title: "Software & Digitalni Alati | TEJL Trgovina"
+    meta_description: "Premium software i digitalni alati za SEO, brzinu stranica i web optimizaciju. Profesionalna rješenja za vaš digitalni uspjeh."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "Trgovina"
+            url: "/trgovina/"
+          - label: "Software"
+
+    - type: "page_header"
+      id: "software-header-hr"
+      content:
+        title: "Software & Digitalni Alati"
+        subtitle: "Profesionalni alati za digitalni marketing"
+        description: "Nabavite premium software za SEO analizu, optimizaciju brzine i web development. Svi alati dolaze s besplatnim ažuriranjima i podrškom."
+
+    - type: "product_showcase"
+      id: "software-products-hr"
+      content:
+        title: "Naši Software Proizvodi"
+        subtitle: "Alati koji će transformirati vaš digitalni marketing"
+        show_filters: false
+        products:
+          - name: "SEO Audit Toolkit"
+            slug: "seo-audit-toolkit"
+            description: "Kompletan set alata za profesionalnu SEO analizu. 50+ tehničkih provjera, backlink analiza, konkurentska analiza i PDF izvještaji."
+            sku: "TEJL-SEO-001"
+            brand: "TEJL Digital"
+            category: "Software"
+            image_src: "/images/products/seo-toolkit.jpg"
+            image_alt: "SEO Audit Toolkit"
+            product_type: "digital"
+            file_format: "ZIP"
+            offer:
+              price: 149.00
+              sale_price: 99.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital"
+            aggregate_rating: 4.8
+            review_count: 127
+            reviews:
+              - author: "Marko K."
+                rating: 5
+                review_body: "Ovaj toolkit mi je uštedio sate rada."
+                date_published: "2025-12-15"
+
+          - name: "Website Speed Optimizer"
+            slug: "website-speed-optimizer"
+            description: "Ubrzajte svoju web stranicu s naprednim alatom za optimizaciju. Automatska analiza Core Web Vitals i praktične preporuke."
+            sku: "TEJL-SPEED-001"
+            brand: "TEJL Digital"
+            category: "Software"
+            image_src: "/images/products/speed-optimizer.jpg"
+            image_alt: "Website Speed Optimizer"
+            product_type: "digital"
+            file_format: "ZIP"
+            offer:
+              price: 79.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital"
+            aggregate_rating: 4.7
+            review_count: 89
+            reviews:
+              - author: "Petra S."
+                rating: 5
+                review_body: "PageSpeed skor skočio s 45 na 92!"
+                date_published: "2025-11-20"
+
+    - type: "features_with_icons"
+      id: "software-features-hr"
+      content:
+        title: "Zašto Odabrati Naš Software"
+        subtitle: "Prednosti koje dobivate"
+        columns: 3
+        features:
+          - title: "Jednom Kupi, Zauvijek Koristi"
+            description: "Nema mjesečnih pretplata. Kupite jednom i koristite zauvijek."
+            icon: "infinity"
+          - title: "Besplatna Ažuriranja"
+            description: "12 mjeseci besplatnih ažuriranja uključeno u cijenu."
+            icon: "refresh-cw"
+          - title: "Email Podrška"
+            description: "Profesionalna podrška s odgovorom unutar 24 sata."
+            icon: "mail"
+          - title: "Povrat Novca"
+            description: "30 dana garancije povrata novca bez pitanja."
+            icon: "shield-check"
+          - title: "Profesionalni Izvještaji"
+            description: "White-label PDF izvještaji za vaše klijente."
+            icon: "file-text"
+          - title: "Video Upute"
+            description: "Detaljni video tutoriali za brzi početak."
+            icon: "play-circle"
+
+    - type: "call_to_action_banner"
+      id: "software-cta-hr"
+      content:
+        variant: "centered"
+        title: "Trebate pomoć pri odabiru?"
+        text: "Naš tim je tu da vam pomogne pronaći pravi alat za vaše potrebe."
+        button:
+          type: "primary"
+          text: "Kontaktirajte nas"
+          url: "/kontakt/"
+
+en:
+  slug: "shop/software"
+  seo:
+    title: "Software & Digital Tools | TEJL Store"
+    meta_description: "Premium software and digital tools for SEO, page speed, and web optimization. Professional solutions for your digital success."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "Store"
+            url: "/en/shop/"
+          - label: "Software"
+
+    - type: "page_header"
+      id: "software-header-en"
+      content:
+        title: "Software & Digital Tools"
+        subtitle: "Professional tools for digital marketing"
+        description: "Get premium software for SEO analysis, speed optimization, and web development. All tools come with free updates and support."
+
+    - type: "product_showcase"
+      id: "software-products-en"
+      content:
+        title: "Our Software Products"
+        subtitle: "Tools that will transform your digital marketing"
+        show_filters: false
+        products:
+          - name: "SEO Audit Toolkit"
+            slug: "seo-audit-toolkit"
+            description: "Complete set of tools for professional SEO analysis. 50+ technical checks, backlink analysis, competitor analysis, and PDF reports."
+            sku: "TEJL-SEO-001"
+            brand: "TEJL Digital"
+            category: "Software"
+            image_src: "/images/products/seo-toolkit.jpg"
+            image_alt: "SEO Audit Toolkit"
+            product_type: "digital"
+            file_format: "ZIP"
+            offer:
+              price: 149.00
+              sale_price: 99.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital"
+            aggregate_rating: 4.8
+            review_count: 127
+            reviews:
+              - author: "Mark K."
+                rating: 5
+                review_body: "This toolkit saved me hours of work."
+                date_published: "2025-12-15"
+
+          - name: "Website Speed Optimizer"
+            slug: "website-speed-optimizer"
+            description: "Speed up your website with advanced optimization tool. Automatic Core Web Vitals analysis and practical recommendations."
+            sku: "TEJL-SPEED-001"
+            brand: "TEJL Digital"
+            category: "Software"
+            image_src: "/images/products/speed-optimizer.jpg"
+            image_alt: "Website Speed Optimizer"
+            product_type: "digital"
+            file_format: "ZIP"
+            offer:
+              price: 79.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital"
+            aggregate_rating: 4.7
+            review_count: 89
+            reviews:
+              - author: "Peter S."
+                rating: 5
+                review_body: "PageSpeed score jumped from 45 to 92!"
+                date_published: "2025-11-20"
+
+    - type: "features_with_icons"
+      id: "software-features-en"
+      content:
+        title: "Why Choose Our Software"
+        subtitle: "Benefits you receive"
+        columns: 3
+        features:
+          - title: "Buy Once, Use Forever"
+            description: "No monthly subscriptions. Buy once and use forever."
+            icon: "infinity"
+          - title: "Free Updates"
+            description: "12 months of free updates included in the price."
+            icon: "refresh-cw"
+          - title: "Email Support"
+            description: "Professional support with response within 24 hours."
+            icon: "mail"
+          - title: "Money-Back Guarantee"
+            description: "30-day money-back guarantee, no questions asked."
+            icon: "shield-check"
+          - title: "Professional Reports"
+            description: "White-label PDF reports for your clients."
+            icon: "file-text"
+          - title: "Video Tutorials"
+            description: "Detailed video tutorials for quick start."
+            icon: "play-circle"
+
+    - type: "call_to_action_banner"
+      id: "software-cta-en"
+      content:
+        variant: "centered"
+        title: "Need help choosing?"
+        text: "Our team is here to help you find the right tool for your needs."
+        button:
+          type: "primary"
+          text: "Contact us"
+          url: "/en/contact/"

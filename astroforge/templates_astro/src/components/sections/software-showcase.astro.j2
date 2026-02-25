@@ -1,0 +1,168 @@
+---
+import { Download, Star, Monitor, Smartphone, Apple, Chrome, HardDrive, Cpu, Check } from '@lucide/astro';
+
+const { id, title, subtitle, applications, variant } = Astro.props;
+
+// Currency formatting helper
+function formatPrice(amount: number, currency: string = 'EUR'): string {
+  if (amount === 0) return 'Free';
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
+// OS Icon mapping
+function getOSIcon(os: string) {
+  const osLower = os.toLowerCase();
+  if (osLower.includes('mac') || osLower.includes('ios')) return Apple;
+  if (osLower.includes('android')) return Smartphone;
+  if (osLower.includes('chrome')) return Chrome;
+  return Monitor;
+}
+
+// Get software URL - use download_url, then url, then # placeholder
+function getSoftwareUrl(app: any): string {
+  if (app.download_url) return app.download_url;
+  if (app.url) return app.url;
+  return "#";
+}
+---
+<section id={id} class="software-showcase-section" data-variant={variant || "grid"}>
+  <div class="container-global">
+    {title && <h2 class="section-title">{title}</h2>}
+    {subtitle && <p class="section-subtitle">{subtitle}</p>}
+
+    <div class="software-grid" itemscope itemtype="https://schema.org/ItemList">
+      <meta itemprop="numberOfItems" content={applications?.length?.toString() || '0'} />
+      {applications && applications.map((app: any, index: number) => (
+        <article
+          class="software-card"
+          itemscope
+          itemtype="https://schema.org/SoftwareApplication"
+          itemprop="itemListElement"
+        >
+          <meta itemprop="position" content={(index + 1).toString()} />
+
+          <div class="software-header">
+            <div class="software-icon-wrapper">
+              <img
+                src={app.image_src}
+                alt={app.image_alt || app.name}
+                class="software-icon"
+                loading="lazy"
+                itemprop="image"
+              />
+            </div>
+
+            <div class="software-title-group">
+              <h3 class="software-name">
+                <a href={getSoftwareUrl(app)} itemprop="name">{app.name}</a>
+              </h3>
+
+              {app.software_version && (
+                <span class="software-version" itemprop="softwareVersion">v{app.software_version}</span>
+              )}
+
+              {app.is_free && (
+                <span class="software-badge software-badge-free">Free</span>
+              )}
+            </div>
+          </div>
+
+          <div class="software-content">
+            <p class="software-description" itemprop="description">{app.description}</p>
+
+            {/* Application Category */}
+            {app.application_category && (
+              <meta itemprop="applicationCategory" content={app.application_category} />
+            )}
+
+            {/* Operating Systems */}
+            {app.operating_system && app.operating_system.length > 0 && (
+              <div class="software-platforms">
+                <span class="platforms-label">Available for:</span>
+                <div class="platforms-list">
+                  {app.operating_system.map((os: string) => {
+                    const OSIcon = getOSIcon(os);
+                    return (
+                      <span class="platform-item" itemprop="operatingSystem">
+                        <OSIcon size={16} />
+                        <span>{os}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* System Requirements */}
+            <div class="software-requirements">
+              {app.memory_requirements && (
+                <div class="requirement-item">
+                  <Cpu size={14} />
+                  <span itemprop="memoryRequirements">{app.memory_requirements}</span>
+                </div>
+              )}
+              {app.storage_requirements && (
+                <div class="requirement-item">
+                  <HardDrive size={14} />
+                  <span itemprop="storageRequirements">{app.storage_requirements}</span>
+                </div>
+              )}
+              {app.file_size && (
+                <div class="requirement-item">
+                  <Download size={14} />
+                  <span itemprop="fileSize">{app.file_size}</span>
+                </div>
+              )}
+            </div>
+
+            {/* Rating */}
+            {app.aggregate_rating && app.review_count && (
+              <div class="software-rating" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+                <div class="rating-stars">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      size={14}
+                      class={star <= Math.round(app.aggregate_rating) ? 'star-filled' : 'star-empty'}
+                    />
+                  ))}
+                </div>
+                <span class="rating-value" itemprop="ratingValue">{app.aggregate_rating.toFixed(1)}</span>
+                <span class="rating-count">
+                  (<span itemprop="reviewCount">{app.review_count}</span> reviews)
+                </span>
+                <meta itemprop="bestRating" content="5" />
+              </div>
+            )}
+
+            {/* Footer with price and download */}
+            <div class="software-footer">
+              <div class="software-price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                <meta itemprop="price" content={app.price?.toString() || '0'} />
+                <meta itemprop="priceCurrency" content={app.currency || 'EUR'} />
+                <link itemprop="availability" href="https://schema.org/InStock" />
+
+                <span class="price-current">
+                  {app.is_free ? 'Free' : formatPrice(app.price || 0, app.currency || 'EUR')}
+                </span>
+              </div>
+
+              <a
+                href={getSoftwareUrl(app)}
+                class="btn btn-primary btn-download"
+                itemprop="downloadUrl"
+              >
+                <Download size={16} />
+                <span>{app.is_free ? 'Download Free' : 'Get Now'}</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

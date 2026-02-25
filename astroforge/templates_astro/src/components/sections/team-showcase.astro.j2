@@ -1,0 +1,24 @@
+---
+const { id, title, team_members, variant } = Astro.props;
+---
+<section id={id} class="team-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    {title && <h2 class="team-section-title">{title}</h2>}
+    
+    <div class="team-layout">
+      {team_members && team_members.map((member: any) => (
+        <div class="team-card">
+          <div class="team-media">
+            <div class="team-avatar"></div>
+          </div>
+          <div class="team-content">
+            <h3 class="team-name">{member.name}</h3>
+            <p class="team-role">{member.role}</p>
+            {member.bio && <p class="team-bio">{member.bio}</p>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+

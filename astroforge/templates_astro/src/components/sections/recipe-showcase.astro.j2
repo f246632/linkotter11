@@ -1,0 +1,233 @@
+---
+import { Clock, Users, Star, ChefHat, Flame, Leaf, Wheat, Timer, UtensilsCrossed } from '@lucide/astro';
+
+const { id, title, subtitle, recipes, variant } = Astro.props;
+
+// Duration formatting helper (ISO 8601 duration to readable)
+function formatDuration(isoDuration: string): string {
+  if (!isoDuration) return '';
+  const match = isoDuration.match(/PT(?:(\d+)H)?(?:(\d+)M)?/);
+  if (!match) return isoDuration;
+  const hours = match[1] ? parseInt(match[1]) : 0;
+  const minutes = match[2] ? parseInt(match[2]) : 0;
+  if (hours && minutes) return `${hours}h ${minutes}m`;
+  if (hours) return `${hours}h`;
+  if (minutes) return `${minutes} min`;
+  return isoDuration;
+}
+
+// Diet icon mapping
+function getDietIcon(diet: string) {
+  if (diet.includes('Vegan')) return Leaf;
+  if (diet.includes('Vegetarian')) return Leaf;
+  if (diet.includes('Gluten')) return Wheat;
+  return UtensilsCrossed;
+}
+---
+<section id={id} class="recipe-showcase-section" data-variant={variant || "grid"}>
+  <div class="container-global">
+    {title && <h2 class="section-title">{title}</h2>}
+    {subtitle && <p class="section-subtitle">{subtitle}</p>}
+
+    <div class="recipe-grid" itemscope itemtype="https://schema.org/ItemList">
+      <meta itemprop="numberOfItems" content={recipes?.length?.toString() || '0'} />
+      {recipes && recipes.map((recipe: any, index: number) => (
+        <article
+          class="recipe-card"
+          itemscope
+          itemtype="https://schema.org/Recipe"
+          itemprop="itemListElement"
+        >
+          <meta itemprop="position" content={(index + 1).toString()} />
+
+          <div class="recipe-image-wrapper">
+            <a href={`/recipes/${recipe.slug}/`} class="recipe-image-link">
+              <img
+                src={recipe.image_src}
+                alt={recipe.image_alt || recipe.name}
+                class="recipe-image"
+                loading="lazy"
+                itemprop="image"
+              />
+            </a>
+
+            {/* Recipe badges */}
+            <div class="recipe-badges">
+              {recipe.recipe_category && (
+                <span class="recipe-category-badge">{recipe.recipe_category}</span>
+              )}
+              {recipe.recipe_cuisine && (
+                <span class="recipe-cuisine-badge">{recipe.recipe_cuisine}</span>
+              )}
+            </div>
+
+            {/* Dietary badges */}
+            {recipe.suitable_for_diet && recipe.suitable_for_diet.length > 0 && (
+              <div class="recipe-diet-badges">
+                {recipe.suitable_for_diet.map((diet: string) => {
+                  const DietIcon = getDietIcon(diet);
+                  return (
+                    <span class="diet-badge" title={diet} itemprop="suitableForDiet">
+                      <DietIcon size={14} />
+                    </span>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          <div class="recipe-content">
+            <h3 class="recipe-name">
+              <a href={`/recipes/${recipe.slug}/`} itemprop="name">{recipe.name}</a>
+            </h3>
+
+            <p class="recipe-description" itemprop="description">{recipe.description}</p>
+
+            {/* Recipe Times */}
+            <div class="recipe-times">
+              {recipe.prep_time && (
+                <div class="time-item">
+                  <Timer size={14} />
+                  <span>Prep: </span>
+                  <time itemprop="prepTime" datetime={recipe.prep_time}>
+                    {formatDuration(recipe.prep_time)}
+                  </time>
+                </div>
+              )}
+              {recipe.cook_time && (
+                <div class="time-item">
+                  <Flame size={14} />
+                  <span>Cook: </span>
+                  <time itemprop="cookTime" datetime={recipe.cook_time}>
+                    {formatDuration(recipe.cook_time)}
+                  </time>
+                </div>
+              )}
+              {recipe.total_time && (
+                <div class="time-item time-total">
+                  <Clock size={14} />
+                  <span>Total: </span>
+                  <time itemprop="totalTime" datetime={recipe.total_time}>
+                    {formatDuration(recipe.total_time)}
+                  </time>
+                </div>
+              )}
+            </div>
+
+            {/* Recipe Yield */}
+            {recipe.recipe_yield && (
+              <div class="recipe-yield">
+                <Users size={14} />
+                <span itemprop="recipeYield">{recipe.recipe_yield}</span>
+              </div>
+            )}
+
+            {/* Category & Cuisine Meta */}
+            {recipe.recipe_category && (
+              <meta itemprop="recipeCategory" content={recipe.recipe_category} />
+            )}
+            {recipe.recipe_cuisine && (
+              <meta itemprop="recipeCuisine" content={recipe.recipe_cuisine} />
+            )}
+
+            {/* Ingredients Preview */}
+            {recipe.ingredients && recipe.ingredients.length > 0 && (
+              <div class="recipe-ingredients-preview">
+                <h4><ChefHat size={14} /> Ingredients</h4>
+                <ul>
+                  {recipe.ingredients.slice(0, 4).map((ing: any) => (
+                    <li itemprop="recipeIngredient">
+                      {ing.quantity && <span>{ing.quantity} </span>}
+                      {ing.unit && <span>{ing.unit} </span>}
+                      <span>{ing.name}</span>
+                    </li>
+                  ))}
+                  {recipe.ingredients.length > 4 && (
+                    <li class="ingredients-more">+{recipe.ingredients.length - 4} more</li>
+                  )}
+                </ul>
+              </div>
+            )}
+
+            {/* Instructions Preview */}
+            {recipe.instructions && recipe.instructions.length > 0 && (
+              <div class="recipe-instructions-preview">
+                <h4>Steps ({recipe.instructions.length})</h4>
+                <ol itemprop="recipeInstructions" itemscope itemtype="https://schema.org/HowToSection">
+                  {recipe.instructions.slice(0, 2).map((step: any, stepIndex: number) => (
+                    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/HowToStep">
+                      <meta itemprop="position" content={(stepIndex + 1).toString()} />
+                      <span itemprop="text">{(step.text || '').substring(0, 80)}...</span>
+                    </li>
+                  ))}
+                  {recipe.instructions.length > 2 && (
+                    <li class="steps-more">+{recipe.instructions.length - 2} more steps</li>
+                  )}
+                </ol>
+              </div>
+            )}
+
+            {/* Nutrition Info */}
+            {recipe.nutrition && (
+              <div class="recipe-nutrition" itemprop="nutrition" itemscope itemtype="https://schema.org/NutritionInformation">
+                <h4>Nutrition per serving</h4>
+                <div class="nutrition-grid">
+                  {recipe.nutrition.calories && (
+                    <span class="nutrition-item">
+                      <strong itemprop="calories">{recipe.nutrition.calories}</strong>
+                      <span>calories</span>
+                    </span>
+                  )}
+                  {recipe.nutrition.protein_content && (
+                    <span class="nutrition-item">
+                      <strong itemprop="proteinContent">{recipe.nutrition.protein_content}</strong>
+                      <span>protein</span>
+                    </span>
+                  )}
+                  {recipe.nutrition.carbohydrate_content && (
+                    <span class="nutrition-item">
+                      <strong itemprop="carbohydrateContent">{recipe.nutrition.carbohydrate_content}</strong>
+                      <span>carbs</span>
+                    </span>
+                  )}
+                  {recipe.nutrition.fat_content && (
+                    <span class="nutrition-item">
+                      <strong itemprop="fatContent">{recipe.nutrition.fat_content}</strong>
+                      <span>fat</span>
+                    </span>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Rating */}
+            {recipe.aggregate_rating && recipe.review_count && (
+              <div class="recipe-rating" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+                <div class="rating-stars">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      size={14}
+                      class={star <= Math.round(recipe.aggregate_rating) ? 'star-filled' : 'star-empty'}
+                    />
+                  ))}
+                </div>
+                <span class="rating-value" itemprop="ratingValue">{recipe.aggregate_rating.toFixed(1)}</span>
+                <span class="rating-count">
+                  (<span itemprop="reviewCount">{recipe.review_count}</span> reviews)
+                </span>
+                <meta itemprop="bestRating" content="5" />
+              </div>
+            )}
+
+            {/* View Recipe Button */}
+            <div class="recipe-footer">
+              <a href={`/recipes/${recipe.slug}/`} class="btn btn-primary btn-view-recipe">
+                View Full Recipe
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

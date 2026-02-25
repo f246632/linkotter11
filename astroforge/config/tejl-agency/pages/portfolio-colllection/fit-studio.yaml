@@ -1,0 +1,122 @@
+# Portfolio: FitStudio - Fitness Studio with Booking
+portfolio_id: fit-studio
+category_id: web
+completion_date: "2025-07-10"
+
+hr:
+  slug: fit-studio
+  title: "FitStudio - Web Stranica s Online Rezervacijama"
+  short_description: "Moderna web stranica za fitness studio s integriranim sustavom online rezervacija i plaćanja članarina."
+  client: "FitStudio Zagreb"
+  industry: "Fitness / Zdravlje"
+  featured_image: /images/portfolio/fitstudio-hero.jpg
+  featured_image_alt: "FitStudio fitness web stranica"
+  services:
+    - "Web dizajn"
+    - "Web razvoj"
+    - "Booking sustav"
+    - "SEO optimizacija"
+  technologies:
+    - "Astro"
+    - "Calendly API"
+    - "Stripe"
+    - "Tailwind CSS"
+  results:
+    - metric: "Online rezervacije"
+      value: "85%"
+    - metric: "Administrativno vrijeme"
+      value: "-60%"
+    - metric: "Novi članovi"
+      value: "+45%"
+  content: |
+    ## O projektu
+
+    FitStudio je boutique fitness studio u Zagrebu koji nudi grupne treninge, osobne trenere i wellness usluge. Njihov postojeći web nije imao mogućnost online rezervacija, što je stvaralo probleme.
+
+    ## Izazov
+
+    - Telefonske rezervacije zauzimale 4 sata dnevno recepcijskog osoblja
+    - Česti no-shows jer nije bilo automatskih podsjetnika
+    - Nemogućnost prodaje članarina online
+    - Raspored treninga nije bio lako dostupan
+
+    ## Rješenje
+
+    Dizajnirali smo modernu web stranicu s:
+    - **Real-time booking** - Prikaz slobodnih termina i instant rezervacija
+    - **Automatski podsjetnici** - SMS i email 24h i 2h prije treninga
+    - **Online članarine** - Stripe integracija za mjesečne i godišnje pakete
+    - **Trener profili** - Predstavljanje tima s certifikatima i specijalizacijama
+    - **Interaktivni raspored** - Filtriranje po vrsti treninga, treneru i lokaciji
+
+    ## Rezultati
+
+    Nakon lansiranja:
+    - 85% svih rezervacija dolazi online (prije: 0%)
+    - No-show rate pao s 22% na 5% zahvaljujući podsjetnicima
+    - Recepcija oslobođena za 4 sata dnevno za druge zadatke
+    - 45% više novih članova kroz online prodaju članarina
+
+    Studio sada planira otvaranje druge lokacije s istim sustavom.
+  live_url: "https://fitstudio.tejl.hr"
+  seo_title: "FitStudio Fitness - Online Booking Sustav Case Study | TEJL"
+  seo_description: "Kako smo implementirali online booking sustav za fitness studio. 85% rezervacija sada dolazi online."
+
+en:
+  slug: fit-studio
+  title: "FitStudio - Website with Online Bookings"
+  short_description: "Modern website for fitness studio with integrated online booking system and membership payments."
+  client: "FitStudio Zagreb"
+  industry: "Fitness / Health"
+  featured_image: /images/portfolio/fitstudio-hero.jpg
+  featured_image_alt: "FitStudio fitness website"
+  services:
+    - "Web design"
+    - "Web development"
+    - "Booking system"
+    - "SEO optimization"
+  technologies:
+    - "Astro"
+    - "Calendly API"
+    - "Stripe"
+    - "Tailwind CSS"
+  results:
+    - metric: "Online bookings"
+      value: "85%"
+    - metric: "Admin time"
+      value: "-60%"
+    - metric: "New members"
+      value: "+45%"
+  content: |
+    ## About the Project
+
+    FitStudio is a boutique fitness studio in Zagreb offering group classes, personal training, and wellness services. Their existing website lacked online booking capabilities, causing problems.
+
+    ## Challenge
+
+    - Phone reservations took 4 hours daily of reception staff time
+    - Frequent no-shows due to no automatic reminders
+    - Inability to sell memberships online
+    - Class schedule wasn't easily accessible
+
+    ## Solution
+
+    We designed a modern website with:
+    - **Real-time booking** - Display of available slots and instant reservation
+    - **Automatic reminders** - SMS and email 24h and 2h before class
+    - **Online memberships** - Stripe integration for monthly and annual packages
+    - **Trainer profiles** - Team presentation with certifications and specializations
+    - **Interactive schedule** - Filtering by class type, trainer, and location
+
+    ## Results
+
+    After launch:
+    - 85% of all bookings come online (before: 0%)
+    - No-show rate dropped from 22% to 5% thanks to reminders
+    - Reception freed up for 4 hours daily for other tasks
+    - 45% more new members through online membership sales
+
+    The studio is now planning to open a second location with the same system.
+  live_url: "https://fitstudio.tejl.hr"
+  seo_title: "FitStudio Fitness - Online Booking System Case Study | TEJL"
+  seo_description: "How we implemented an online booking system for a fitness studio. 85% of bookings now come online."

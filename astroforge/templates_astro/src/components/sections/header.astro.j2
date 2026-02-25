@@ -1,0 +1,193 @@
+---
+const {
+  id,
+  logo_src,
+  logo_alt,
+  logo_text,
+  nav_items = [],
+  show_language_switcher,
+  show_search,
+  cta_button,
+  variant,
+  languages = [],
+  current_lang
+} = Astro.props;
+---
+<header id={id} class="header-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    <div class="header-inner">
+      {/* Logo */}
+      <a href={current_lang === 'en' ? '/' : `/${current_lang}/`} class="header-logo">
+        {logo_src ? (
+          <img src={logo_src} alt={logo_alt || "Logo"} class="header-logo-image" />
+        ) : (
+          <span class="header-logo-text">{logo_text || "Logo"}</span>
+        )}
+      </a>
+
+      {/* Desktop Navigation */}
+      <nav class="header-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          {nav_items && nav_items.map((item: any) => (
+            <li class={`nav-item ${item.children && item.children.length > 0 ? 'has-dropdown' : ''}`}>
+              {item.children && item.children.length > 0 ? (
+                <>
+                  <button class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                    {item.label}
+                    <svg class="nav-dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <ul class="nav-dropdown">
+                    {item.children.map((child: any) => (
+                      <li class="nav-dropdown-item">
+                        <a href={child.url} class={`nav-dropdown-link ${child.is_cta ? 'is-cta' : ''}`}>
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <a href={item.url} class={`nav-link ${item.is_cta ? 'is-cta' : ''}`}>
+                  {item.label}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {/* Header Actions */}
+      <div class="header-actions">
+        {/* Language Switcher */}
+        {show_language_switcher && languages && languages.length > 1 && (
+          <div class="language-switcher">
+            {languages.map((lang: any) => (
+              <a
+                href={lang.url}
+                class={`language-link ${lang.code === current_lang ? 'is-active' : ''}`}
+                aria-current={lang.code === current_lang ? 'true' : undefined}
+              >
+                {lang.code.toUpperCase()}
+              </a>
+            ))}
+          </div>
+        )}
+
+        {/* Search Button */}
+        {show_search && (
+          <button class="header-search-btn" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        )}
+
+        {/* CTA Button */}
+        {cta_button && (
+          <a href={cta_button.url} class="header-cta btn btn-primary">
+            {cta_button.text}
+          </a>
+        )}
+
+        {/* Mobile Menu Toggle */}
+        <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    {/* Mobile Navigation */}
+    <nav id="mobile-menu" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <ul class="mobile-nav-list">
+        {nav_items && nav_items.map((item: any) => (
+          <li class={`mobile-nav-item ${item.children && item.children.length > 0 ? 'has-children' : ''}`}>
+            {item.children && item.children.length > 0 ? (
+              <>
+                <button class="mobile-nav-link mobile-dropdown-trigger">
+                  {item.label}
+                  <svg class="mobile-dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <ul class="mobile-dropdown">
+                  {item.children.map((child: any) => (
+                    <li class="mobile-dropdown-item">
+                      <a href={child.url} class="mobile-dropdown-link">{child.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <a href={item.url} class={`mobile-nav-link ${item.is_cta ? 'is-cta' : ''}`}>
+                {item.label}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      {/* Mobile Language Switcher */}
+      {show_language_switcher && languages && languages.length > 1 && (
+        <div class="mobile-language-switcher">
+          {languages.map((lang: any) => (
+            <a
+              href={lang.url}
+              class={`language-link ${lang.code === current_lang ? 'is-active' : ''}`}
+            >
+              {lang.code.toUpperCase()}
+            </a>
+          ))}
+        </div>
+      )}
+
+      {/* Mobile CTA */}
+      {cta_button && (
+        <a href={cta_button.url} class="mobile-cta btn btn-primary">
+          {cta_button.text}
+        </a>
+      )}
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.querySelector('.mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  menuToggle?.addEventListener('click', () => {
+    const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', (!isExpanded).toString());
+    mobileMenu?.toggleAttribute('hidden');
+    document.body.classList.toggle('mobile-menu-open');
+  });
+
+  // Desktop dropdown toggles
+  document.querySelectorAll('.nav-dropdown-trigger').forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', (!isExpanded).toString());
+    });
+  });
+
+  // Mobile dropdown toggles
+  document.querySelectorAll('.mobile-dropdown-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      trigger.parentElement?.classList.toggle('is-open');
+    });
+  });
+
+  // Close dropdowns on outside click
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('.has-dropdown')) {
+      document.querySelectorAll('.nav-dropdown-trigger').forEach(trigger => {
+        trigger.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+</script>

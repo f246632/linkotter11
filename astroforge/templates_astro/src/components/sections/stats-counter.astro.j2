@@ -1,0 +1,74 @@
+---
+const { id, title, subtitle, stats = [], variant } = Astro.props;
+---
+<section id={id} class="stats-counter-section" data-variant={variant || "inline"}>
+  <div class="container-global">
+    {(title || subtitle) && (
+      <div class="stats-header">
+        {title && <h2 class="stats-title">{title}</h2>}
+        {subtitle && <p class="stats-subtitle">{subtitle}</p>}
+      </div>
+    )}
+
+    <div class="stats-grid">
+      {stats && stats.map((stat: any) => (
+        <div class="stat-item">
+          <div class="stat-value" data-value={typeof stat.value === 'number' ? stat.value : undefined}>
+            {stat.prefix && <span class="stat-prefix">{stat.prefix}</span>}
+            <span class="stat-number">{stat.value}</span>
+            {stat.suffix && <span class="stat-suffix">{stat.suffix}</span>}
+          </div>
+          <div class="stat-label">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Simple count-up animation for stats
+  const observerOptions = {
+    threshold: 0.5,
+    rootMargin: '0px'
+  };
+
+  const animateCounter = (element: Element) => {
+    const valueEl = element.querySelector('.stat-number');
+    const dataValue = element.getAttribute('data-value');
+
+    if (!valueEl || !dataValue) return;
+
+    const target = parseFloat(dataValue);
+    if (isNaN(target)) return;
+
+    const duration = 2000; // 2 seconds
+    const steps = 60;
+    const increment = target / steps;
+    let current = 0;
+
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      valueEl.textContent = Math.round(current).toLocaleString();
+    }, duration / steps);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.stat-item').forEach(item => {
+    const valueDiv = item.querySelector('.stat-value');
+    if (valueDiv?.getAttribute('data-value')) {
+      observer.observe(item);
+    }
+  });
+</script>

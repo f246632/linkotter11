@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-02-12 00:34:59",
+  "results": [
+    {
+      "test": "Synthetic 10 Pages",
+      "size": 10,
+      "expected_nodes": 215,
+      "actual_nodes": 215,
+      "pages": 10,
+      "sections": 53,
+      "components": 151,
+      "api_response_ms": {
+        "avg": 4.1,
+        "median": 4.07,
+        "min": 3.92,
+        "max": 4.3,
+        "stdev": 0.12
+      },
+      "payload_size_kb": 19.32
+    },
+    {
+      "test": "Synthetic 50 Pages",
+      "size": 50,
+      "expected_nodes": 1113,
+      "actual_nodes": 1113,
+      "pages": 50,
+      "sections": 265,
+      "components": 797,
+      "api_response_ms": {
+        "avg": 12.89,
+        "median": 12.84,
+        "min": 12.65,
+        "max": 13.23,
+        "stdev": 0.2
+      },
+      "payload_size_kb": 97.8
+    },
+    {
+      "test": "Synthetic 100 Pages",
+      "size": 100,
+      "expected_nodes": 2213,
+      "actual_nodes": 2213,
+      "pages": 100,
+      "sections": 530,
+      "components": 1582,
+      "api_response_ms": {
+        "avg": 23.44,
+        "median": 23.43,
+        "min": 23.29,
+        "max": 23.62,
+        "stdev": 0.12
+      },
+      "payload_size_kb": 194.82
+    },
+    {
+      "test": "Synthetic 200 Pages",
+      "size": 200,
+      "expected_nodes": 4412,
+      "actual_nodes": 4412,
+      "pages": 200,
+      "sections": 1060,
+      "components": 3151,
+      "api_response_ms": {
+        "avg": 46.12,
+        "median": 45.1,
+        "min": 44.71,
+        "max": 53.88,
+        "stdev": 2.8
+      },
+      "payload_size_kb": 388.3
+    }
+  ]
+}

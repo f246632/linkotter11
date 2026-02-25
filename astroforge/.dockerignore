@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.git
+.gitignore
+.venv/
+output/
+node_modules/
+generated_astro_project/
+output/

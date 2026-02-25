@@ -1,0 +1,110 @@
+# Portfolio: PetPal Salon
+portfolio_id: petpal-salon
+category_id: web
+completion_date: "2025-08-15"
+
+hr:
+  slug: petpal-salon
+  title: "PetPal Salon - Web stranica za salon za kućne ljubimce"
+  short_description: "Moderna web stranica za salon za šišanje pasa s online rezervacijama i galerijom."
+  client: "PetPal Salon"
+  industry: "Usluge za kućne ljubimce"
+  featured_image: /images/portfolio/petpal-hero.jpg
+  featured_image_alt: "PetPal Salon web stranica"
+  services:
+    - "Web dizajn"
+    - "Web razvoj"
+    - "Lokalni SEO"
+    - "Online rezervacije"
+  technologies:
+    - "Astro"
+    - "React"
+    - "Calendly integracija"
+  results:
+    - metric: "Povećanje online rezervacija"
+      value: "180%"
+    - metric: "Smanjenje telefonskih upita"
+      value: "65%"
+    - metric: "Google pozicija za 'salon za pse Zagreb'"
+      value: "#2"
+  content: |
+    ## O projektu
+
+    PetPal Salon je moderni salon za šišanje i njegu pasa u Zagrebu. Klijent je tražio web stranicu koja će smanjiti broj telefonskih upita i omogućiti online rezervacije.
+
+    ## Izazov
+
+    Vlasnica salona provodila je previše vremena na telefonu odgovarajući na ista pitanja i koordinirajući termine. Trebalo joj je rješenje koje automatizira proces rezervacije.
+
+    ## Rješenje
+
+    Kreirali smo responzivnu web stranicu s:
+    - Online sustavom za rezervacije (Calendly integracija)
+    - Detaljnim cjenikom usluga
+    - Galerijom transformacija "prije i poslije"
+    - Lokalno optimiziranim sadržajem
+
+    ## Rezultati
+
+    Nakon 3 mjeseca:
+    - 180% više online rezervacija
+    - 65% manje telefonskih upita
+    - #2 pozicija na Googleu za "salon za pse Zagreb"
+
+    Stranica se ističe toplim dizajnom i jednostavnom navigacijom, što je povećalo povjerenje potencijalnih klijenata.
+  live_url: "https://petpal-salon.tejl.hr"
+  seo_title: "PetPal Salon - Case Study Web Dizajna | TEJL Digital"
+  seo_description: "Kako smo kreirali web stranicu za salon za pse s online rezervacijama. 180% više bookinga."
+
+en:
+  slug: petpal-salon
+  title: "PetPal Salon - Pet Grooming Salon Website"
+  short_description: "Modern website for dog grooming salon with online booking and gallery."
+  client: "PetPal Salon"
+  industry: "Pet services"
+  featured_image: /images/portfolio/petpal-hero.jpg
+  featured_image_alt: "PetPal Salon website"
+  services:
+    - "Web design"
+    - "Web development"
+    - "Local SEO"
+    - "Online booking"
+  technologies:
+    - "Astro"
+    - "React"
+    - "Calendly integration"
+  results:
+    - metric: "Online booking increase"
+      value: "180%"
+    - metric: "Phone inquiry reduction"
+      value: "65%"
+    - metric: "Google position for 'dog salon Zagreb'"
+      value: "#2"
+  content: |
+    ## About the Project
+
+    PetPal Salon is a modern dog grooming and care salon in Zagreb. The client needed a website that would reduce phone inquiries and enable online booking.
+
+    ## Challenge
+
+    The salon owner spent too much time on the phone answering the same questions and coordinating appointments. She needed a solution to automate the booking process.
+
+    ## Solution
+
+    We created a responsive website with:
+    - Online booking system (Calendly integration)
+    - Detailed service pricing
+    - Before and after transformation gallery
+    - Locally optimized content
+
+    ## Results
+
+    After 3 months:
+    - 180% more online bookings
+    - 65% fewer phone inquiries
+    - #2 Google position for "dog salon Zagreb"
+
+    The website stands out with warm design and simple navigation, which increased potential client trust.
+  live_url: "https://petpal-salon.tejl.hr"
+  seo_title: "PetPal Salon - Web Design Case Study | TEJL Digital"
+  seo_description: "How we created a pet salon website with online booking. 180% more bookings."

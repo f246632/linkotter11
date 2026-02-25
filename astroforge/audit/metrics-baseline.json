@@ -1,0 +1,118 @@
+{
+  "timestamp": "2026-02-03T13:30:00Z",
+  "phase": "C.1 - Code Audit Baseline",
+  "codebase": {
+    "total_python_files": 21,
+    "total_lines_of_code": 8909,
+    "active_modules": ["config_models", "mcp_server"],
+    "archived_modules": ["generator", "jsonld", "precompiler", "schema_registry"],
+    "archived_location": "old_core/old_src_py/"
+  },
+  "type_safety": {
+    "mypy_strict_errors": "BLOCKED - Configuration error (package name issue)",
+    "mypy_error": "ASTROFORGE-V2 is not a valid Python package name",
+    "any_type_usage_count": 4,
+    "functions_without_type_hints": "UNABLE TO MEASURE - MyPy blocked",
+    "type_coverage_percentage": "UNKNOWN - Requires working MyPy"
+  },
+  "code_quality": {
+    "ruff_errors": "BLOCKED - Configuration error",
+    "ruff_error": "target-version py314 not supported (max: py312)",
+    "star_imports_count": 0,
+    "mutable_defaults_count": 0,
+    "bare_except_count": 0,
+    "files_over_500_lines": 8,
+    "largest_files": [
+      {"file": "src_py/config_models/collections.py", "lines": 1300, "percent_over": 160},
+      {"file": "src_py/config_models/site.py", "lines": 838, "percent_over": 68},
+      {"file": "src_py/config_models/sections/core.py", "lines": 778, "percent_over": 56},
+      {"file": "src_py/config_models/sections/engagement.py", "lines": 667, "percent_over": 33},
+      {"file": "src_py/config_models/sections/schema_rich.py", "lines": 626, "percent_over": 25},
+      {"file": "src_py/config_models/sections/content.py", "lines": 615, "percent_over": 23},
+      {"file": "src_py/config_models/sections/commerce.py", "lines": 535, "percent_over": 7},
+      {"file": "src_py/mcp_server/server.py", "lines": 527, "percent_over": 5}
+    ]
+  },
+  "testing": {
+    "test_collection_errors": 21,
+    "tests_collected": 447,
+    "tests_runnable": 426,
+    "overall_coverage": 70.1,
+    "coverage_by_module": {
+      "config_models": {
+        "collections.py": 82,
+        "common.py": 71,
+        "page.py": 87,
+        "sections/base.py": 100,
+        "sections/commerce.py": 100,
+        "sections/content.py": 100,
+        "sections/core.py": 100,
+        "sections/engagement.py": 100,
+        "sections/navigation.py": 100,
+        "sections/recommendations.py": 100,
+        "sections/schema_rich.py": 100,
+        "sections/section.py": 61,
+        "sections/venue.py": 100,
+        "site.py": 68
+      },
+      "mcp_server": {
+        "server.py": 0,
+        "sync_generator.py": 0,
+        "model_registry.py": 0
+      }
+    },
+    "critical_gap": "21 tests import archived modules (generator, jsonld, precompiler, schema_registry)"
+  },
+  "documentation": {
+    "files_without_docstrings": 2,
+    "docstring_coverage_percentage": 90.5,
+    "readme_accuracy": "NEEDS VERIFICATION",
+    "example_code_working": "NEEDS VERIFICATION"
+  },
+  "architecture": {
+    "circular_dependencies": "NOT MEASURED - Requires pydeps tool",
+    "layer_violations": "NOT MEASURED - Requires analysis",
+    "module_count": 2,
+    "submodule_count": 9
+  },
+  "critical_blockers": [
+    {
+      "severity": "P0",
+      "issue": "Ruff configuration incompatible with Python 3.14",
+      "detail": "target-version py314 not supported, max is py312",
+      "impact": "Cannot run linting, blocks quality checks"
+    },
+    {
+      "severity": "P0",
+      "issue": "MyPy blocked by package name",
+      "detail": "ASTROFORGE-V2 directory name contains hyphen, invalid for Python",
+      "impact": "Cannot run type checking, blocks type safety verification"
+    },
+    {
+      "severity": "P1",
+      "issue": "21 tests fail with import errors",
+      "detail": "Tests import archived modules (generator, jsonld, precompiler, schema_registry)",
+      "impact": "70% of test suite non-functional"
+    },
+    {
+      "severity": "P1",
+      "issue": "8 files exceed 500-line limit",
+      "detail": "Largest file is 1300 lines (260% over limit)",
+      "impact": "Violates Single Responsibility Principle, hard to maintain"
+    },
+    {
+      "severity": "P2",
+      "issue": "MCP server has 0% test coverage",
+      "detail": "All mcp_server/*.py files untested",
+      "impact": "Critical functionality unverified"
+    }
+  ],
+  "baseline_targets_for_phase_c": {
+    "mypy_strict_pass": "0% → 100%",
+    "test_coverage": "70.1% → 80%+",
+    "docstring_coverage": "90.5% → 100%",
+    "files_over_500_lines": "8 → 0",
+    "any_type_usage": "4 → 0",
+    "test_import_errors": "21 → 0"
+  }
+}

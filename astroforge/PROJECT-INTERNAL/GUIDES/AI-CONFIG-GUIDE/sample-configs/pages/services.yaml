@@ -1,0 +1,320 @@
+# ============================================================================
+# SAMPLE SERVICES PAGE CONFIGURATION
+# ============================================================================
+# Complete example of a services page with service grid and pricing.
+# ============================================================================
+
+page_id: "services"
+tags: ["services", "pricing"]
+
+# --- ENGLISH VERSION ---
+en:
+  slug: "services"
+  seo:
+    title: "Our Services | Sample Agency"
+    meta_description: "Explore our web design, SEO, and digital marketing services. Custom solutions for businesses of all sizes."
+
+  sections:
+    # --- BREADCRUMBS ---
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      variant: "default"
+      content:
+        items:
+          - label: "Home"
+            url: "/"
+          - label: "Services"
+
+    # --- PAGE HEADER ---
+    - type: "page_header"
+      id: "header-en"
+      variant: "centered"
+      content:
+        title: "Our Services"
+        subtitle: "Comprehensive digital solutions for your business"
+
+    # --- SERVICE GRID ---
+    - type: "service_grid"
+      id: "services-en"
+      variant: "detailed"
+      content:
+        title: "What We Offer"
+        subtitle: "Expert services tailored to your needs"
+        services:
+          - name: "Web Design & Development"
+            slug: "web-design"
+            description: "Custom websites built with modern technologies. Fast, responsive, and optimized for conversions."
+            icon: "code"
+            image_src: "/images/services/web-design.jpg"
+            image_alt: "Web design service"
+            price:
+              amount: 2999
+              currency: "USD"
+              unit: "starting at"
+            features:
+              - "Custom responsive design"
+              - "SEO-optimized structure"
+              - "Content management system"
+              - "Performance optimization"
+              - "3 months support included"
+            cta_text: "Get a Quote"
+            cta_url: "/contact/?service=web-design"
+
+          - name: "Search Engine Optimization"
+            slug: "seo"
+            description: "Data-driven SEO strategies to improve your rankings and drive organic traffic."
+            icon: "search"
+            image_src: "/images/services/seo.jpg"
+            image_alt: "SEO service"
+            price:
+              amount: 999
+              currency: "USD"
+              unit: "per month"
+            features:
+              - "Technical SEO audit"
+              - "Keyword research"
+              - "On-page optimization"
+              - "Link building"
+              - "Monthly reporting"
+            cta_text: "Get a Quote"
+            cta_url: "/contact/?service=seo"
+
+          - name: "Digital Marketing"
+            slug: "marketing"
+            description: "Strategic campaigns across multiple channels to grow your brand and increase conversions."
+            icon: "megaphone"
+            image_src: "/images/services/marketing.jpg"
+            image_alt: "Digital marketing service"
+            price:
+              amount: 1499
+              currency: "USD"
+              unit: "per month"
+            features:
+              - "Social media management"
+              - "Email marketing"
+              - "PPC advertising"
+              - "Content strategy"
+              - "Analytics & reporting"
+            cta_text: "Get a Quote"
+            cta_url: "/contact/?service=marketing"
+
+    # --- FEATURE GRID (Process) ---
+    - type: "feature_grid"
+      id: "process-en"
+      variant: "grid-4"
+      content:
+        super_title: "How We Work"
+        title: "Our Process"
+        features:
+          - name: "1. Discovery"
+            description: "We learn about your business, goals, and target audience."
+            icon: "lightbulb"
+          - name: "2. Strategy"
+            description: "We develop a custom strategy tailored to your needs."
+            icon: "map"
+          - name: "3. Execution"
+            description: "Our team implements the strategy with precision."
+            icon: "rocket"
+          - name: "4. Optimization"
+            description: "We continuously monitor and improve results."
+            icon: "trending-up"
+
+    # --- PRICING TABLE ---
+    - type: "pricing_table"
+      id: "pricing-en"
+      variant: "featured"
+      content:
+        title: "Pricing Plans"
+        subtitle: "Choose the plan that fits your needs"
+        billing_toggle:
+          monthly_label: "Monthly"
+          yearly_label: "Yearly"
+          yearly_discount: "Save 20%"
+        tiers:
+          - name: "Starter"
+            slug: "starter"
+            description: "Perfect for small businesses"
+            price_monthly: 999
+            price_yearly: 9590
+            currency: "USD"
+            features:
+              - text: "5-page website"
+                included: true
+              - text: "Basic SEO setup"
+                included: true
+              - text: "Mobile responsive"
+                included: true
+              - text: "Monthly maintenance"
+                included: false
+              - text: "Priority support"
+                included: false
+            cta_text: "Get Started"
+            cta_url: "/contact/?plan=starter"
+
+          - name: "Professional"
+            slug: "professional"
+            description: "For growing businesses"
+            price_monthly: 2499
+            price_yearly: 23990
+            currency: "USD"
+            is_featured: true
+            badge: "Most Popular"
+            features:
+              - text: "10-page website"
+                included: true
+              - text: "Advanced SEO"
+                included: true
+              - text: "Mobile responsive"
+                included: true
+              - text: "Monthly maintenance"
+                included: true
+              - text: "Priority support"
+                included: false
+            cta_text: "Get Started"
+            cta_url: "/contact/?plan=professional"
+
+          - name: "Enterprise"
+            slug: "enterprise"
+            description: "Full-service solution"
+            price_display: "Custom"
+            currency: "USD"
+            features:
+              - text: "Unlimited pages"
+                included: true
+              - text: "Enterprise SEO"
+                included: true
+              - text: "Custom integrations"
+                included: true
+              - text: "24/7 support"
+                included: true
+              - text: "Dedicated manager"
+                included: true
+            cta_text: "Contact Sales"
+            cta_url: "/contact/?plan=enterprise"
+
+    # --- CALL TO ACTION ---
+    - type: "call_to_action_banner"
+      id: "cta-en"
+      variant: "highlight"
+      content:
+        title: "Ready to Get Started?"
+        button:
+          type: "primary"
+          text: "Schedule a Free Consultation"
+          url: "/contact/"
+
+# --- CROATIAN VERSION ---
+hr:
+  slug: "usluge"
+  seo:
+    title: "Naše Usluge | Sample Agency"
+    meta_description: "Istražite naše usluge web dizajna, SEO i digitalnog marketinga."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      variant: "default"
+      content:
+        items:
+          - label: "Početna"
+            url: "/hr/"
+          - label: "Usluge"
+
+    - type: "page_header"
+      id: "header-hr"
+      variant: "centered"
+      content:
+        title: "Naše Usluge"
+        subtitle: "Sveobuhvatna digitalna rješenja za vaše poslovanje"
+
+    - type: "service_grid"
+      id: "services-hr"
+      variant: "detailed"
+      content:
+        title: "Što Nudimo"
+        subtitle: "Stručne usluge prilagođene vašim potrebama"
+        services:
+          - name: "Web Dizajn i Razvoj"
+            slug: "web-dizajn"
+            description: "Prilagođene web stranice izrađene modernim tehnologijama."
+            icon: "code"
+            price:
+              amount: 2499
+              currency: "EUR"
+              unit: "od"
+            features:
+              - "Prilagođeni responzivni dizajn"
+              - "SEO-optimizirana struktura"
+              - "Sustav za upravljanje sadržajem"
+            cta_text: "Zatražite Ponudu"
+            cta_url: "/hr/kontakt/?usluga=web-dizajn"
+
+          - name: "SEO Optimizacija"
+            slug: "seo"
+            description: "Strategije SEO temeljene na podacima za poboljšanje rangiranja."
+            icon: "search"
+            price:
+              amount: 799
+              currency: "EUR"
+              unit: "mjesečno"
+            features:
+              - "Tehnički SEO audit"
+              - "Istraživanje ključnih riječi"
+              - "On-page optimizacija"
+            cta_text: "Zatražite Ponudu"
+            cta_url: "/hr/kontakt/?usluga=seo"
+
+    - type: "pricing_table"
+      id: "pricing-hr"
+      variant: "featured"
+      content:
+        title: "Cjenik"
+        subtitle: "Odaberite plan koji odgovara vašim potrebama"
+        billing_toggle:
+          monthly_label: "Mjesečno"
+          yearly_label: "Godišnje"
+          yearly_discount: "Uštedite 20%"
+        tiers:
+          - name: "Starter"
+            slug: "starter"
+            description: "Za male tvrtke"
+            price_monthly: 799
+            price_yearly: 7670
+            currency: "EUR"
+            features:
+              - text: "5 stranica"
+                included: true
+              - text: "Osnovna SEO postavka"
+                included: true
+              - text: "Responzivni dizajn"
+                included: true
+            cta_text: "Započnite"
+            cta_url: "/hr/kontakt/?plan=starter"
+
+          - name: "Professional"
+            slug: "professional"
+            description: "Za rastuće tvrtke"
+            price_monthly: 1999
+            price_yearly: 19190
+            currency: "EUR"
+            is_featured: true
+            badge: "Najpopularnije"
+            features:
+              - text: "10 stranica"
+                included: true
+              - text: "Napredni SEO"
+                included: true
+              - text: "Mjesečno održavanje"
+                included: true
+            cta_text: "Započnite"
+            cta_url: "/hr/kontakt/?plan=professional"
+
+    - type: "call_to_action_banner"
+      id: "cta-hr"
+      variant: "highlight"
+      content:
+        title: "Spremni Započeti?"
+        button:
+          type: "primary"
+          text: "Zakažite Besplatnu Konzultaciju"
+          url: "/hr/kontakt/"

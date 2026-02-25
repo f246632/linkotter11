@@ -1,0 +1,317 @@
+# =============================================================================
+# TEJL DIGITAL AGENCY - Events Page (showcasing Event schema)
+# =============================================================================
+page_id: "events"
+
+# Collection configuration (merged from collections/events/_collection.yaml)
+collection_type: events
+schema_type: Event
+
+# URL prefixes per language
+url_config:
+  hr:
+    prefix: dogadjaji
+  en:
+    prefix: events
+
+# Event types
+event_types:
+  - id: webinar
+    hr:
+      name: Webinar
+    en:
+      name: Webinar
+    schema_type: EducationEvent
+  - id: workshop
+    hr:
+      name: Radionica
+    en:
+      name: Workshop
+    schema_type: EducationEvent
+  - id: meetup
+    hr:
+      name: Meetup
+    en:
+      name: Meetup
+    schema_type: BusinessEvent
+
+# Pagination
+pagination:
+  enabled: true
+  items_per_page: 12
+  sort_by: start_date
+  sort_order: desc
+
+# Layout templates
+item_layout: event
+listing_layout: events-listing
+
+# Breadcrumb labels
+breadcrumb_labels:
+  hr:
+    home: Početna
+    events: Događaji
+  en:
+    home: Home
+    events: Events
+
+hr:
+  slug: "dogadjaji"
+  seo:
+    title: "Događaji - TEJL Digital | Webinari, Radionice i Meetupi"
+    meta_description: "Sudjelujte na našim besplatnim webinarima, radionicama i meetupima za digitalnu transformaciju."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "Događaji"
+
+    - type: "page_header"
+      id: "events-header-hr"
+      content:
+        title: "Nadolazeći događaji"
+        subtitle: "Učite, networkajte, rastite"
+        description: "Pridružite se našim besplatnim webinarima, radionicama i meetupima za digitalne profesionalce"
+
+    - type: "event_listing"
+      id: "events-list-hr"
+      content:
+        title: "Najave događaja"
+        subtitle: "Rezervirajte svoje mjesto"
+        show_filters: true
+        events:
+          - name: "SEO Masterclass 2026: Trendovi i Strategije"
+            slug: "seo-masterclass-2026"
+            description: "Cjelodnevni intenzivni seminar o najnovijim SEO tehnikama, Core Web Vitals, AI u pretraživanju i budućnosti optimizacije."
+            image_src: "/images/events/seo-masterclass.jpg"
+            image_alt: "SEO Masterclass 2026"
+            event_type: "Workshop"
+            event_mode: "offline"
+            start_date: "2026-02-15T09:00:00+01:00"
+            end_date: "2026-02-15T17:00:00+01:00"
+            door_time: "08:30"
+            venue:
+              name: "TEJL HQ"
+              address: "Ilica 123, Zagreb"
+              city: "Zagreb"
+              country: "HR"
+            tickets:
+              - name: "Early Bird"
+                price: 149.00
+                currency: "EUR"
+                availability: "InStock"
+                valid_until: "2026-01-31"
+              - name: "Regular"
+                price: 199.00
+                currency: "EUR"
+                availability: "InStock"
+            speakers:
+              - name: "Ivan Kovačević"
+                role: "SEO Director"
+            organizer: "TEJL Digital"
+            max_attendees: 50
+            registration_url: "/kontakt/?event=seo-masterclass-2026"
+
+          - name: "Webinar: AI u Digitalnom Marketingu"
+            slug: "ai-marketing-webinar"
+            description: "Besplatni online webinar o korištenju AI alata u svakodnevnom marketingu - ChatGPT, Midjourney, automatizacija kampanja."
+            image_src: "/images/events/ai-webinar.jpg"
+            image_alt: "AI Marketing Webinar"
+            event_type: "Webinar"
+            event_mode: "online"
+            start_date: "2026-01-25T18:00:00+01:00"
+            end_date: "2026-01-25T19:30:00+01:00"
+            virtual_location:
+              platform: "Zoom"
+              url: "https://zoom.us/j/123456789"
+            tickets:
+              - name: "Besplatno"
+                price: 0
+                currency: "EUR"
+                availability: "InStock"
+            speakers:
+              - name: "Ana Marić"
+                role: "Marketing Specialist"
+            organizer: "TEJL Digital"
+            max_attendees: 200
+            registration_url: "/kontakt/?event=ai-webinar"
+
+          - name: "Zagreb Digital Meetup #12"
+            slug: "zagreb-digital-meetup-12"
+            description: "Mjesečni meetup za digitalne profesionalce. Networking, kratka predavanja i razmjena iskustava."
+            image_src: "/images/events/meetup.jpg"
+            image_alt: "Zagreb Digital Meetup"
+            event_type: "Meetup"
+            event_mode: "offline"
+            start_date: "2026-02-05T18:30:00+01:00"
+            end_date: "2026-02-05T21:00:00+01:00"
+            venue:
+              name: "Coworking Space HUB"
+              address: "Savska 25, Zagreb"
+              city: "Zagreb"
+              country: "HR"
+            tickets:
+              - name: "Besplatno"
+                price: 0
+                currency: "EUR"
+                availability: "InStock"
+            speakers:
+              - name: "Razni predavači"
+                role: "Community members"
+            organizer: "TEJL Digital"
+            max_attendees: 80
+            registration_url: "/kontakt/?event=meetup-12"
+
+    - type: "video_embed"
+      id: "events-video-hr"
+      content:
+        title: "Pogledajte naš prethodni webinar"
+        subtitle: "Snimka s prošlog događaja"
+        video_url: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+        video_title: "SEO Trends 2025 - Snimka webinara"
+        aspect_ratio: "16:9"
+
+    - type: "newsletter_signup"
+      id: "events-newsletter-hr"
+      content:
+        title: "Budite prvi informirani o novim događajima!"
+        subtitle: "Pretplatite se na naš newsletter"
+        placeholder: "Vaša email adresa"
+        button_text: "Pretplati se"
+        privacy_notice: "Nikada ne dijelimo vaše podatke s trećim stranama."
+
+    - type: "faq"
+      id: "events-faq-hr"
+      content:
+        variant: "accordion"
+        title: "Često postavljana pitanja o događajima"
+        questions:
+          - question: "Kako se prijaviti na događaj?"
+            answer: "Kliknite na gumb 'Registriraj se' kod željenog događaja i ispunite obrazac. Potvrdu ćete dobiti na email."
+          - question: "Mogu li otkazati prijavu?"
+            answer: "Da, prijavu možete otkazati do 24 sata prije početka događaja bez ikakvih troškova."
+          - question: "Jesu li snimke dostupne nakon webinara?"
+            answer: "Da! Svi registrirani sudionici dobivaju snimku webinara na email nakon završetka."
+          - question: "Ima li popusta za grupe?"
+            answer: "Za grupe od 5 ili više osoba nudimo 20% popusta. Kontaktirajte nas za detalje."
+
+en:
+  slug: "events"
+  seo:
+    title: "Events - TEJL Digital | Webinars, Workshops and Meetups"
+    meta_description: "Join our free webinars, workshops, and meetups for digital transformation."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "Events"
+
+    - type: "page_header"
+      id: "events-header-en"
+      content:
+        title: "Upcoming Events"
+        subtitle: "Learn, network, grow"
+        description: "Join our free webinars, workshops, and meetups for digital professionals"
+
+    - type: "event_listing"
+      id: "events-list-en"
+      content:
+        title: "Event Announcements"
+        subtitle: "Reserve your spot"
+        show_filters: true
+        events:
+          - name: "SEO Masterclass 2026: Trends and Strategies"
+            slug: "seo-masterclass-2026"
+            description: "Full-day intensive seminar on the latest SEO techniques, Core Web Vitals, AI in search, and the future of optimization."
+            image_src: "/images/events/seo-masterclass.jpg"
+            image_alt: "SEO Masterclass 2026"
+            event_type: "Workshop"
+            event_mode: "offline"
+            start_date: "2026-02-15T09:00:00+01:00"
+            end_date: "2026-02-15T17:00:00+01:00"
+            door_time: "08:30"
+            venue:
+              name: "TEJL HQ"
+              address: "Ilica 123, Zagreb"
+              city: "Zagreb"
+              country: "HR"
+            tickets:
+              - name: "Early Bird"
+                price: 149.00
+                currency: "EUR"
+                availability: "InStock"
+              - name: "Regular"
+                price: 199.00
+                currency: "EUR"
+                availability: "InStock"
+            speakers:
+              - name: "Ivan Kovačević"
+                role: "SEO Director"
+            organizer: "TEJL Digital"
+            max_attendees: 50
+            registration_url: "/en/contact/?event=seo-masterclass-2026"
+
+          - name: "Webinar: AI in Digital Marketing"
+            slug: "ai-marketing-webinar"
+            description: "Free online webinar about using AI tools in everyday marketing - ChatGPT, Midjourney, campaign automation."
+            image_src: "/images/events/ai-webinar.jpg"
+            image_alt: "AI Marketing Webinar"
+            event_type: "Webinar"
+            event_mode: "online"
+            start_date: "2026-01-25T18:00:00+01:00"
+            end_date: "2026-01-25T19:30:00+01:00"
+            virtual_location:
+              platform: "Zoom"
+              url: "https://zoom.us/j/123456789"
+            tickets:
+              - name: "Free"
+                price: 0
+                currency: "EUR"
+                availability: "InStock"
+            speakers:
+              - name: "Ana Marić"
+                role: "Marketing Specialist"
+            organizer: "TEJL Digital"
+            max_attendees: 200
+            registration_url: "/en/contact/?event=ai-webinar"
+
+    - type: "video_embed"
+      id: "events-video-en"
+      content:
+        title: "Watch our previous webinar"
+        subtitle: "Recording from our last event"
+        video_url: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+        video_title: "SEO Trends 2025 - Webinar Recording"
+        aspect_ratio: "16:9"
+
+    - type: "newsletter_signup"
+      id: "events-newsletter-en"
+      content:
+        title: "Be the first to know about new events!"
+        subtitle: "Subscribe to our newsletter"
+        placeholder: "Your email address"
+        button_text: "Subscribe"
+        privacy_notice: "We never share your data with third parties."
+
+    - type: "faq"
+      id: "events-faq-en"
+      content:
+        variant: "accordion"
+        title: "Frequently asked questions about events"
+        questions:
+          - question: "How do I register for an event?"
+            answer: "Click the 'Register' button on your desired event and fill out the form. You'll receive confirmation via email."
+          - question: "Can I cancel my registration?"
+            answer: "Yes, you can cancel your registration up to 24 hours before the event starts at no cost."
+          - question: "Are recordings available after webinars?"
+            answer: "Yes! All registered attendees receive the webinar recording via email after the event."
+          - question: "Are there group discounts?"
+            answer: "For groups of 5 or more people, we offer a 20% discount. Contact us for details."

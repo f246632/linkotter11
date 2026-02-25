@@ -1,0 +1,81 @@
+---
+// templates_astro/src/pages/portfolio-item.astro.j2
+// This template is used to generate individual portfolio item pages
+
+import PortfolioItemLayout from '@/layouts/portfolio-item-layout.astro';
+import CallToActionBanner from '@/components/sections/call-to-action-banner.astro';
+import RelatedPages from '@/components/sections/related-pages.astro';
+
+// Portfolio data injected by generator
+const portfolio = {{ portfolio | tojson | safe }} as any;
+const slug = "{{ slug }}" as string;
+const lang = "{{ lang }}" as string;
+const jsonLd = {{ json_ld | tojson | safe if json_ld else 'null' }} as string | null;
+
+// URL prefixes (translated per language)
+const portfolioPrefix = "{{ portfolio_prefix }}" as string;
+
+// Category info
+const categoryId = {{ category_id | tojson | safe if category_id else 'null' }} as string | null;
+const categoryInfo = {{ category_info | tojson | safe if category_info else 'null' }} as any;
+
+// Completion date
+const completionDate = {{ completion_date | tojson | safe if completion_date else 'null' }} as string | null;
+
+// SEO: Pre-computed alternate URLs for hreflang tags and language switcher
+const alternateUrls = {{ alternate_urls | tojson | safe if alternate_urls else '[]' }} as Array<{lang: string; href: string; path: string}>;
+const canonicalUrl = "{{ canonical_url }}" as string;
+const xDefaultHref = "{{ x_default_href }}" as string;
+
+// Breadcrumbs
+const breadcrumbs = {{ breadcrumbs | tojson | safe if breadcrumbs else '[]' }} as any[];
+const breadcrumbJsonLd = {{ breadcrumb_json_ld | tojson | safe if breadcrumb_json_ld else 'null' }} as string | null;
+
+// Optional sections
+const ctaSection = {{ cta_section | tojson | safe if cta_section else 'null' }} as any;
+const relatedProjects = {{ related_projects | tojson | safe if related_projects else '[]' }} as any[];
+---
+
+<PortfolioItemLayout
+  title={portfolio.seo_title || portfolio.title}
+  description={portfolio.seo_description || portfolio.short_description}
+  page_id="portfolio-item"
+  jsonLd={jsonLd}
+  breadcrumbJsonLd={breadcrumbJsonLd}
+  portfolio={portfolio}
+  slug={slug}
+  lang={lang}
+  portfolioPrefix={portfolioPrefix}
+  categoryInfo={categoryInfo}
+  breadcrumbs={breadcrumbs}
+  completionDate={completionDate}
+  alternateUrls={alternateUrls}
+  canonicalUrl={canonicalUrl}
+  xDefaultHref={xDefaultHref}
+>
+  {/* CTA Section */}
+  {ctaSection && (
+    <CallToActionBanner
+      id="portfolio-cta"
+      title={ctaSection.title}
+      variant={ctaSection.variant || 'centered'}
+      button_text={ctaSection.button_text}
+      button_url={ctaSection.button_url}
+      is_draft={ctaSection.is_draft}
+      lang={lang}
+    />
+  )}
+
+  {/* Related Projects */}
+  {relatedProjects && relatedProjects.length > 0 && (
+    <RelatedPages
+      id="related-projects"
+      title={lang === 'hr' ? 'Povezani projekti' : 'Related Projects'}
+      pages={relatedProjects}
+      show_excerpt={true}
+      show_image={true}
+      show_date={false}
+      variant="footer"
+    />
+  )}
+</PortfolioItemLayout>

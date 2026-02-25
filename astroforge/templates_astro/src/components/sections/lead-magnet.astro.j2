@@ -1,0 +1,56 @@
+---
+const {
+  id,
+  title,
+  description,
+  image,
+  button_text,
+  button_url,
+  form_embed,
+  background_color,
+  variant,
+  is_draft = false,  // ADR-005: Draft links redirect to homepage
+  lang = 'en'
+} = Astro.props;
+
+// ADR-005: If link is draft, redirect to homepage
+const effectiveUrl = is_draft
+  ? (lang === 'en' ? '/' : `/${lang}/`)
+  : button_url;
+---
+<section
+  id={id}
+  class="lead-magnet-section"
+  data-variant={variant || "default"}
+  style={background_color ? `--lead-magnet-bg: ${background_color}` : undefined}
+>
+  <div class="container-global">
+    <div class="lead-magnet-inner">
+      {image && (
+        <div class="lead-magnet-image">
+          <img src={image} alt={title} loading="lazy" />
+        </div>
+      )}
+
+      <div class="lead-magnet-content">
+        <h2 class="lead-magnet-title">{title}</h2>
+
+        {description && (
+          <p class="lead-magnet-description">{description}</p>
+        )}
+
+        {form_embed ? (
+          <div class="lead-magnet-form" set:html={form_embed} />
+        ) : (
+          <a
+            href={effectiveUrl}
+            class="btn btn-primary lead-magnet-btn"
+            data-draft={is_draft ? "true" : undefined}
+          >
+            {button_text}
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

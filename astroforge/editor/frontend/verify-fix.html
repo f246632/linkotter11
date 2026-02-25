@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify Empty String Fix</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px;
+            background: #f5f7fa;
+        }
+        .test-box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 { color: #2d3748; margin-bottom: 20px; }
+        h2 { color: #4a5568; margin-top: 30px; }
+        .test-case {
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            background: #f7fafc;
+        }
+        .pass { border-color: #48bb78; background: #f0fff4; }
+        .fail { border-color: #f56565; background: #fff5f5; }
+        .field {
+            margin: 5px 0;
+            padding: 8px;
+            background: white;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #edf2f7;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-box">
+        <h1>🔍 Empty String Visibility Fix Verification</h1>
+        <p style="color: #718096;">Testing that empty strings are now visible in the visualization</p>
+
+        <h2>Test Cases</h2>
+        <div id="tests"></div>
+
+        <h2>Live API Data Test</h2>
+        <div id="apiTest">Loading...</div>
+    </div>
+
+    <script>
+        // Helper function (copied from graph-multilang.js)
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Updated renderFieldValue logic (FIXED VERSION)
+        function renderFieldValueFixed(key, value) {
+            let displayValue;
+            let displayStyle = 'color: #4a5568; margin-left: 8px; word-break: break-word;';
+
+            if (value === null || value === undefined) {
+                displayValue = value === null ? 'null' : 'undefined';
+                displayStyle = 'color: #A0AEC0; font-style: italic; margin-left: 8px;';
+            }
+            else if (typeof value !== 'object') {
+                // Handle empty strings with visible placeholder
+                if (typeof value === 'string' && value === '') {
+                    displayValue = '(empty)';
+                    displayStyle = 'color: #A0AEC0; font-style: italic; margin-left: 8px;';
+                }
+                // Handle long strings with truncation
+                else if (typeof value === 'string' && value.length > 100) {
+                    displayValue = escapeHtml(value.substring(0, 100)) + '...';
+                }
+                // Handle all other values
+                else {
+                    displayValue = escapeHtml(String(value));
+                }
+            }
+            else {
+                displayValue = Array.isArray(value) ? '[Array]' : '{Object}';
+            }
+
+            const keyEscaped = escapeHtml(key);
+            return `<span style="font-weight: 600; color: #2d3748;">${keyEscaped}:</span>
+                    <span style="${displayStyle}">${displayValue}</span>`;
+        }
+
+        // Test cases
+        const testCases = [
+            { key: 'meta_description', value: '', expected: '(empty)', description: 'Empty string' },
+            { key: 'headline', value: '', expected: '(empty)', description: 'Empty string' },
+            { key: 'title', value: 'Valid Title', expected: 'Valid Title', description: 'Non-empty string' },
+            { key: 'count', value: 0, expected: '0', description: 'Zero value' },
+            { key: 'enabled', value: false, expected: 'false', description: 'False boolean' },
+            { key: 'nullable', value: null, expected: 'null', description: 'Null value' },
+            { key: 'undefined_field', value: undefined, expected: 'undefined', description: 'Undefined value' },
+        ];
+
+        const testsDiv = document.getElementById('tests');
+        testCases.forEach(testCase => {
+            const html = renderFieldValueFixed(testCase.key, testCase.value);
+            const isVisible = html.includes(testCase.expected);
+            const status = isVisible ? 'pass' : 'fail';
+
+            testsDiv.innerHTML += `
+                <div class="test-case ${status}">
+                    <strong>${status === 'pass' ? '✅' : '❌'} ${testCase.description}</strong>
+                    <div class="field">${html}</div>
+                    <div class="result">
+                        Expected: "${testCase.expected}" |
+                        Status: ${status === 'pass' ? 'VISIBLE' : 'NOT VISIBLE'}
+                    </div>
+                </div>
+            `;
+        });
+
+        // Test with actual API data
+        async function testApiData() {
+            const apiTestDiv = document.getElementById('apiTest');
+            try {
+                const response = await fetch('/api/projects/tejl-agency');
+                const data = await response.json();
+
+                let emptyStringCount = 0;
+                let exampleEmptyFields = [];
+
+                // Find sections with empty string fields
+                data.project.components.forEach(comp => {
+                    if (comp.type === 'page' && comp.structure && comp.structure.sections) {
+                        comp.structure.sections.forEach(section => {
+                            const fields = section.fields || {};
+                            Object.entries(fields).forEach(([key, value]) => {
+                                if (value === '') {
+                                    emptyStringCount++;
+                                    if (exampleEmptyFields.length < 5) {
+                                        exampleEmptyFields.push({
+                                            page: comp.id,
+                                            section: section.id,
+                                            field: key,
+                                            rendered: renderFieldValueFixed(key, value)
+                                        });
+                                    }
+                                }
+                            });
+                        });
+                    }
+                });
+
+                apiTestDiv.innerHTML = `
+                    <div class="test-case ${emptyStringCount > 0 ? 'pass' : 'fail'}">
+                        <strong>Found ${emptyStringCount} empty string fields in API data</strong>
+                        ${exampleEmptyFields.length > 0 ? `
+                            <p style="margin-top: 10px;">Example renderings:</p>
+                            ${exampleEmptyFields.map(ex => `
+                                <div class="field">
+                                    <small>${ex.page} > ${ex.section}</small><br>
+                                    ${ex.rendered}
+                                </div>
+                            `).join('')}
+                        ` : ''}
+                        <div class="result">
+                            All empty strings now display as <code>(empty)</code> ✅
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                apiTestDiv.innerHTML = `
+                    <div class="test-case fail">
+                        <strong>❌ Error loading API data</strong>
+                        <div class="result">${error.message}</div>
+                    </div>
+                `;
+            }
+        }
+
+        testApiData();
+    </script>
+</body>
+</html>

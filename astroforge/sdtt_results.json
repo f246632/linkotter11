@@ -1,0 +1,1987 @@
+{
+  "summary": {
+    "total_projects": 1,
+    "total_files": 136,
+    "total_passed": 725,
+    "total_warnings": 0,
+    "total_failed": 0,
+    "all_passed": true,
+    "strict_mode": false
+  },
+  "projects": {
+    "tejl-agency": {
+      "total_files": 136,
+      "passed": 725,
+      "warnings": 0,
+      "failed": 0,
+      "is_success": true,
+      "duration_seconds": 86.71469616889954,
+      "files": [
+        {
+          "url_path": "/alati/",
+          "file_path": "output/tejl_agency/alati/index.html",
+          "passed": 7,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "FAQPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/autor/eris-margeta/",
+          "file_path": "output/tejl_agency/autor/eris-margeta/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "Person"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/autor/",
+          "file_path": "output/tejl_agency/autor/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/autor/nikola-milovic/",
+          "file_path": "output/tejl_agency/autor/nikola-milovic/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "Person"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/blog/case-studies/",
+          "file_path": "output/tejl_agency/blog/case-studies/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/blog/",
+          "file_path": "output/tejl_agency/blog/index.html",
+          "passed": 2,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/blog/marketing/",
+          "file_path": "output/tejl_agency/blog/marketing/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/blog/seo/ecommerce-seo-strategija/",
+          "file_path": "output/tejl_agency/blog/seo/ecommerce-seo-strategija/index.html",
+          "passed": 15,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "BlogPosting"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/blog/seo/",
+          "file_path": "output/tejl_agency/blog/seo/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/blog/seo/lokalni-seo-vodic-za-male-tvrtke/",
+          "file_path": "output/tejl_agency/blog/seo/lokalni-seo-vodic-za-male-tvrtke/index.html",
+          "passed": 15,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "BlogPosting"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/blog/seo/seo-trendovi-2026/",
+          "file_path": "output/tejl_agency/blog/seo/seo-trendovi-2026/index.html",
+          "passed": 15,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "BlogPosting"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/blog/seo/vodic-core-web-vitals/",
+          "file_path": "output/tejl_agency/blog/seo/vodic-core-web-vitals/index.html",
+          "passed": 15,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "BlogPosting"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/blog/web-razvoj/astro-vs-nextjs-2026/",
+          "file_path": "output/tejl_agency/blog/web-razvoj/astro-vs-nextjs-2026/index.html",
+          "passed": 15,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "BlogPosting"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/blog/web-razvoj/",
+          "file_path": "output/tejl_agency/blog/web-razvoj/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/blog/web-razvoj/web-dizajn-trendovi-2026/",
+          "file_path": "output/tejl_agency/blog/web-razvoj/web-dizajn-trendovi-2026/index.html",
+          "passed": 15,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "BlogPosting"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/cesta-pitanja/",
+          "file_path": "output/tejl_agency/cesta-pitanja/index.html",
+          "passed": 8,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "FAQPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/cijene/",
+          "file_path": "output/tejl_agency/cijene/index.html",
+          "passed": 8,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "FAQPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/dogadjaji/branding-radionica-ozujak-2026/",
+          "file_path": "output/tejl_agency/dogadjaji/branding-radionica-ozujak-2026/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Event"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/dogadjaji/",
+          "file_path": "output/tejl_agency/dogadjaji/index.html",
+          "passed": 9,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Event",
+            "FAQPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/dogadjaji/seo-webinar-veljaca-2026/",
+          "file_path": "output/tejl_agency/dogadjaji/seo-webinar-veljaca-2026/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Event"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/e-knjige/",
+          "file_path": "output/tejl_agency/e-knjige/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/about/",
+          "file_path": "output/tejl_agency/en/about/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "FAQPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/author/eris-margeta/",
+          "file_path": "output/tejl_agency/en/author/eris-margeta/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "Person"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/author/",
+          "file_path": "output/tejl_agency/en/author/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/author/nikola-milovic/",
+          "file_path": "output/tejl_agency/en/author/nikola-milovic/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "Person"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/blog/case-studies/",
+          "file_path": "output/tejl_agency/en/blog/case-studies/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/blog/",
+          "file_path": "output/tejl_agency/en/blog/index.html",
+          "passed": 2,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/blog/marketing/",
+          "file_path": "output/tejl_agency/en/blog/marketing/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/blog/seo/core-web-vitals-guide/",
+          "file_path": "output/tejl_agency/en/blog/seo/core-web-vitals-guide/index.html",
+          "passed": 15,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "BlogPosting"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/blog/seo/ecommerce-seo-strategy/",
+          "file_path": "output/tejl_agency/en/blog/seo/ecommerce-seo-strategy/index.html",
+          "passed": 15,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "BlogPosting"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/blog/seo/",
+          "file_path": "output/tejl_agency/en/blog/seo/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/blog/seo/local-seo-guide-for-small-businesses/",
+          "file_path": "output/tejl_agency/en/blog/seo/local-seo-guide-for-small-businesses/index.html",
+          "passed": 15,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "BlogPosting"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/blog/seo/seo-trends-2026/",
+          "file_path": "output/tejl_agency/en/blog/seo/seo-trends-2026/index.html",
+          "passed": 15,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "BlogPosting"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/blog/web-development/astro-vs-nextjs-2026/",
+          "file_path": "output/tejl_agency/en/blog/web-development/astro-vs-nextjs-2026/index.html",
+          "passed": 15,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "BlogPosting"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/blog/web-development/",
+          "file_path": "output/tejl_agency/en/blog/web-development/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/blog/web-development/web-design-trends-2026/",
+          "file_path": "output/tejl_agency/en/blog/web-development/web-design-trends-2026/index.html",
+          "passed": 15,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "BlogPosting"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/careers/",
+          "file_path": "output/tejl_agency/en/careers/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/contact/",
+          "file_path": "output/tejl_agency/en/contact/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "FAQPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/courses/",
+          "file_path": "output/tejl_agency/en/courses/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/ebooks/",
+          "file_path": "output/tejl_agency/en/ebooks/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/events/branding-workshop-march-2026/",
+          "file_path": "output/tejl_agency/en/events/branding-workshop-march-2026/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Event"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/events/",
+          "file_path": "output/tejl_agency/en/events/index.html",
+          "passed": 8,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Event",
+            "FAQPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/events/seo-webinar-february-2026/",
+          "file_path": "output/tejl_agency/en/events/seo-webinar-february-2026/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Event"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/faq/",
+          "file_path": "output/tejl_agency/en/faq/index.html",
+          "passed": 8,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "FAQPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/",
+          "file_path": "output/tejl_agency/en/index.html",
+          "passed": 11,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "WebPage",
+            "WebSite",
+            "FAQPage",
+            "Organization",
+            "Blog",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/adriatic-adventures/",
+          "file_path": "output/tejl_agency/en/portfolio/adriatic-adventures/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/cloudstack-saas/",
+          "file_path": "output/tejl_agency/en/portfolio/cloudstack-saas/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/edupro-academy/",
+          "file_path": "output/tejl_agency/en/portfolio/edupro-academy/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/fit-studio/",
+          "file_path": "output/tejl_agency/en/portfolio/fit-studio/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/greenleaf-organic/",
+          "file_path": "output/tejl_agency/en/portfolio/greenleaf-organic/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/gusto-bistro/",
+          "file_path": "output/tejl_agency/en/portfolio/gusto-bistro/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/",
+          "file_path": "output/tejl_agency/en/portfolio/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/lawfirm-kovac-partners/",
+          "file_path": "output/tejl_agency/en/portfolio/lawfirm-kovac-partners/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/mediplus-clinic/",
+          "file_path": "output/tejl_agency/en/portfolio/mediplus-clinic/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/moderna-interiors/",
+          "file_path": "output/tejl_agency/en/portfolio/moderna-interiors/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/petpal-salon/",
+          "file_path": "output/tejl_agency/en/portfolio/petpal-salon/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/prime-realestate/",
+          "file_path": "output/tejl_agency/en/portfolio/prime-realestate/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/techshop-ecommerce/",
+          "file_path": "output/tejl_agency/en/portfolio/techshop-ecommerce/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/techstart/",
+          "file_path": "output/tejl_agency/en/portfolio/techstart/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/portfolio/zen-yoga/",
+          "file_path": "output/tejl_agency/en/portfolio/zen-yoga/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/pricing/",
+          "file_path": "output/tejl_agency/en/pricing/index.html",
+          "passed": 8,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "FAQPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/services/",
+          "file_path": "output/tejl_agency/en/services/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/shop/",
+          "file_path": "output/tejl_agency/en/shop/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/shop/merch/",
+          "file_path": "output/tejl_agency/en/shop/merch/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/shop/merch/tejl-cap/",
+          "file_path": "output/tejl_agency/en/shop/merch/tejl-cap/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Product"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/shop/merch/tejl-hoodie/",
+          "file_path": "output/tejl_agency/en/shop/merch/tejl-hoodie/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Product"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/shop/merch/tejl-mug/",
+          "file_path": "output/tejl_agency/en/shop/merch/tejl-mug/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Product"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/shop/software/",
+          "file_path": "output/tejl_agency/en/shop/software/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/shop/software/seo-audit-toolkit/",
+          "file_path": "output/tejl_agency/en/shop/software/seo-audit-toolkit/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Product"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/shop/software/website-speed-optimizer/",
+          "file_path": "output/tejl_agency/en/shop/software/website-speed-optimizer/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Product"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/shop/templates/content-calendar-template/",
+          "file_path": "output/tejl_agency/en/shop/templates/content-calendar-template/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Product"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/shop/templates/",
+          "file_path": "output/tejl_agency/en/shop/templates/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/shop/templates/social-media-graphics-pack/",
+          "file_path": "output/tejl_agency/en/shop/templates/social-media-graphics-pack/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Product"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/astro/",
+          "file_path": "output/tejl_agency/en/tags/astro/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/core-web-vitals/",
+          "file_path": "output/tejl_agency/en/tags/core-web-vitals/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/ecommerce/",
+          "file_path": "output/tejl_agency/en/tags/ecommerce/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/google/",
+          "file_path": "output/tejl_agency/en/tags/google/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/google-business/",
+          "file_path": "output/tejl_agency/en/tags/google-business/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/",
+          "file_path": "output/tejl_agency/en/tags/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/local-seo/",
+          "file_path": "output/tejl_agency/en/tags/local-seo/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/nextjs/",
+          "file_path": "output/tejl_agency/en/tags/nextjs/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/online-store/",
+          "file_path": "output/tejl_agency/en/tags/online-store/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/performance/",
+          "file_path": "output/tejl_agency/en/tags/performance/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/seo/",
+          "file_path": "output/tejl_agency/en/tags/seo/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/trends/",
+          "file_path": "output/tejl_agency/en/tags/trends/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/ui-ux/",
+          "file_path": "output/tejl_agency/en/tags/ui-ux/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/web-design/",
+          "file_path": "output/tejl_agency/en/tags/web-design/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tags/web-development/",
+          "file_path": "output/tejl_agency/en/tags/web-development/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/en/tools/",
+          "file_path": "output/tejl_agency/en/tools/index.html",
+          "passed": 7,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "FAQPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/",
+          "file_path": "output/tejl_agency/index.html",
+          "passed": 11,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "WebPage",
+            "WebSite",
+            "FAQPage",
+            "Organization",
+            "Blog",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/karijere/",
+          "file_path": "output/tejl_agency/karijere/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/kontakt/",
+          "file_path": "output/tejl_agency/kontakt/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "FAQPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/o-nama/",
+          "file_path": "output/tejl_agency/o-nama/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "FAQPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/astro/",
+          "file_path": "output/tejl_agency/oznake/astro/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/core-web-vitals/",
+          "file_path": "output/tejl_agency/oznake/core-web-vitals/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/ecommerce/",
+          "file_path": "output/tejl_agency/oznake/ecommerce/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/google/",
+          "file_path": "output/tejl_agency/oznake/google/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/google-business/",
+          "file_path": "output/tejl_agency/oznake/google-business/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/",
+          "file_path": "output/tejl_agency/oznake/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/lokalni-seo/",
+          "file_path": "output/tejl_agency/oznake/lokalni-seo/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/nextjs/",
+          "file_path": "output/tejl_agency/oznake/nextjs/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/performanse/",
+          "file_path": "output/tejl_agency/oznake/performanse/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/seo/",
+          "file_path": "output/tejl_agency/oznake/seo/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/trendovi/",
+          "file_path": "output/tejl_agency/oznake/trendovi/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/ui-ux/",
+          "file_path": "output/tejl_agency/oznake/ui-ux/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/web-dizajn/",
+          "file_path": "output/tejl_agency/oznake/web-dizajn/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/web-razvoj/",
+          "file_path": "output/tejl_agency/oznake/web-razvoj/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/oznake/web-trgovina/",
+          "file_path": "output/tejl_agency/oznake/web-trgovina/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CollectionPage"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/adriatic-adventures/",
+          "file_path": "output/tejl_agency/portfolio/adriatic-adventures/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/cloudstack-saas/",
+          "file_path": "output/tejl_agency/portfolio/cloudstack-saas/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/edupro-academy/",
+          "file_path": "output/tejl_agency/portfolio/edupro-academy/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/fit-studio/",
+          "file_path": "output/tejl_agency/portfolio/fit-studio/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/greenleaf-organic/",
+          "file_path": "output/tejl_agency/portfolio/greenleaf-organic/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/gusto-bistro/",
+          "file_path": "output/tejl_agency/portfolio/gusto-bistro/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/",
+          "file_path": "output/tejl_agency/portfolio/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/mediplus-poliklinika/",
+          "file_path": "output/tejl_agency/portfolio/mediplus-poliklinika/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/moderna-interiors/",
+          "file_path": "output/tejl_agency/portfolio/moderna-interiors/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/odvjetnicki-ured-kovac/",
+          "file_path": "output/tejl_agency/portfolio/odvjetnicki-ured-kovac/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/petpal-salon/",
+          "file_path": "output/tejl_agency/portfolio/petpal-salon/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/prime-nekretnine/",
+          "file_path": "output/tejl_agency/portfolio/prime-nekretnine/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/techshop-ecommerce/",
+          "file_path": "output/tejl_agency/portfolio/techshop-ecommerce/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/techstart/",
+          "file_path": "output/tejl_agency/portfolio/techstart/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/portfolio/zen-yoga/",
+          "file_path": "output/tejl_agency/portfolio/zen-yoga/index.html",
+          "passed": 3,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "CreativeWork"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/tecajevi/",
+          "file_path": "output/tejl_agency/tecajevi/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/trgovina/",
+          "file_path": "output/tejl_agency/trgovina/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/trgovina/merch/",
+          "file_path": "output/tejl_agency/trgovina/merch/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/trgovina/merch/tejl-cap/",
+          "file_path": "output/tejl_agency/trgovina/merch/tejl-cap/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Product"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/trgovina/merch/tejl-hoodie/",
+          "file_path": "output/tejl_agency/trgovina/merch/tejl-hoodie/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Product"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/trgovina/merch/tejl-mug/",
+          "file_path": "output/tejl_agency/trgovina/merch/tejl-mug/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Product"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/trgovina/software/",
+          "file_path": "output/tejl_agency/trgovina/software/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/trgovina/software/seo-audit-toolkit/",
+          "file_path": "output/tejl_agency/trgovina/software/seo-audit-toolkit/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Product"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/trgovina/software/website-speed-optimizer/",
+          "file_path": "output/tejl_agency/trgovina/software/website-speed-optimizer/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Product"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/trgovina/templates/content-calendar-template/",
+          "file_path": "output/tejl_agency/trgovina/templates/content-calendar-template/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Product"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/trgovina/templates/",
+          "file_path": "output/tejl_agency/trgovina/templates/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/trgovina/templates/social-media-graphics-pack/",
+          "file_path": "output/tejl_agency/trgovina/templates/social-media-graphics-pack/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "Product"
+          ],
+          "is_success": true
+        },
+        {
+          "url_path": "/usluge/",
+          "file_path": "output/tejl_agency/usluge/index.html",
+          "passed": 6,
+          "warnings": 0,
+          "failed": 0,
+          "errors": [],
+          "warning_messages": [],
+          "schemas_found": [
+            "BreadcrumbList",
+            "WebPage",
+            "ItemList"
+          ],
+          "is_success": true
+        }
+      ]
+    }
+  }
+}

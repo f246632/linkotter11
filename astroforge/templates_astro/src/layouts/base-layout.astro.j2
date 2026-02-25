@@ -1,0 +1,108 @@
+---
+// templates_astro/src/layouts/base-layout.astro.j2
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import BaseHead from '@/components/base-head.astro';
+import Header from '@/components/header.astro';
+import Footer from '@/components/footer.astro';
+import '@/styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+  isConversionPage?: boolean;
+  page_id?: string;
+  jsonLd?: string;
+  // SEO: Pre-computed URLs (for blog posts, category pages, etc. with translated slugs)
+  alternateUrls?: Array<{lang: string; href: string; path: string}>;
+  canonicalUrl?: string;
+  xDefaultHref?: string;
+}
+
+const {
+  title,
+  description,
+  isConversionPage = false,
+  page_id,
+  jsonLd,
+  alternateUrls = [],
+  canonicalUrl: preComputedCanonicalUrl,
+  xDefaultHref: preComputedXDefaultHref
+} = Astro.props;
+
+const siteConfig = {{ site_config | tojson | safe }} as any;
+const projectName = "{{ project_name }}";
+
+const currentAstroLocale = Astro.currentLocale || siteConfig.languages[0].code;
+const defaultLangCode = siteConfig.languages[0].code;
+
+// Use pre-computed canonical URL if available, otherwise fall back to Astro.url
+const canonicalURL = preComputedCanonicalUrl || new URL(Astro.url.pathname, Astro.site).href;
+
+// Use pre-computed alternate URLs if available (they have correct translated slugs)
+// Fall back to page_slugs lookup for regular pages
+const alternateLinks = alternateUrls.length > 0
+    ? alternateUrls.map(url => ({ lang: url.lang, href: url.href }))
+    : siteConfig.languages.map((lang: any) => {
+        const pId = page_id || 'home';
+        let targetSlug = siteConfig.page_slugs?.[lang.code]?.[pId] ?? "";
+
+        if (targetSlug && !targetSlug.startsWith('/')) {
+            targetSlug = '/' + targetSlug;
+        }
+        if (targetSlug === "") targetSlug = "/";
+
+        return {
+            lang: lang.code,
+            href: getAbsoluteLocaleUrl(lang.code, targetSlug)
+        };
+    });
+
+// Use pre-computed x-default or fall back to page_slugs lookup
+const defaultLangSlug = siteConfig.page_slugs?.[defaultLangCode]?.[page_id || 'home'] ?? "/";
+const xDefaultHref = preComputedXDefaultHref || getAbsoluteLocaleUrl(defaultLangCode, defaultLangSlug === "" ? "/" : defaultLangSlug);
+
+const baseHeadProps = {
+    title,
+    description: description || "",
+    canonicalUrl: canonicalURL,
+    alternateLinks,
+    xDefaultHref,
+    currentLocale: currentAstroLocale,
+    ogType: "website",
+    twitterCard: "summary_large_image" as const,
+    hasOgImage: false,
+    hasTwitterLargeImage: false,
+    hasTwitterSummaryImage: false, 
+    imageFileExtension: "jpg",
+    noIndex: false
+};
+---
+<!doctype html>
+<html lang={currentAstroLocale} class="scroll-smooth">
+<BaseHead {...baseHeadProps}>
+    <Fragment slot="head">
+        {jsonLd && <script type="application/ld+json" set:html={jsonLd} is:inline />}
+        <slot name="head" />
+    </Fragment>
+</BaseHead>
+
+<body class="site-body">
+    <Header
+        isConversionPage={isConversionPage}
+        currentPageId={page_id}
+        alternateUrls={alternateUrls}
+    />
+    
+    <div class="site-wrapper">
+        <!-- 
+             Visual spacing (padding-top) for the fixed header is now handled via CSS 
+             targeting #main-content based on .navbar-fixed height or variables.
+        -->
+        <main id="main-content" class="main-content">
+            <slot />
+        </main>
+    </div>
+
+    {!isConversionPage && <Footer />}
+</body>
+</html>

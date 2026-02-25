@@ -1,0 +1,189 @@
+---
+import { Book, Star, Download, ShoppingCart, Headphones, FileText } from '@lucide/astro';
+
+const { id, title, subtitle, books, variant } = Astro.props;
+
+// Currency formatting helper
+function formatPrice(amount: number, currency: string = 'EUR'): string {
+  if (amount === 0) return 'Free';
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
+// Book format icons
+function getFormatIcon(format: string) {
+  switch (format) {
+    case 'EBook': return FileText;
+    case 'Audiobook': return Headphones;
+    default: return Book;
+  }
+}
+
+// Book format Schema.org mapping
+const formatSchemaMap: Record<string, string> = {
+  'Paperback': 'https://schema.org/Paperback',
+  'Hardcover': 'https://schema.org/Hardcover',
+  'EBook': 'https://schema.org/EBook',
+  'Audiobook': 'https://schema.org/AudiobookFormat',
+};
+
+// Get book URL - use explicit url if provided, otherwise # placeholder
+function getBookUrl(book: any): string {
+  if (book.url) return book.url;
+  return "#";
+}
+---
+<section id={id} class="book-showcase-section" data-variant={variant || "grid"}>
+  <div class="container-global">
+    {title && <h2 class="section-title">{title}</h2>}
+    {subtitle && <p class="section-subtitle">{subtitle}</p>}
+
+    <div class="book-grid" itemscope itemtype="https://schema.org/ItemList">
+      <meta itemprop="numberOfItems" content={books?.length?.toString() || '0'} />
+      {books && books.map((book: any, index: number) => {
+        const FormatIcon = getFormatIcon(book.book_format);
+        return (
+          <article
+            class={`book-card book-format-${book.book_format?.toLowerCase() || 'ebook'}`}
+            itemscope
+            itemtype="https://schema.org/Book"
+            itemprop="itemListElement"
+          >
+            <meta itemprop="position" content={(index + 1).toString()} />
+
+            <div class="book-image-wrapper">
+              <a href={getBookUrl(book)} class="book-image-link">
+                <img
+                  src={book.image_src}
+                  alt={book.image_alt || book.name}
+                  class="book-cover"
+                  loading="lazy"
+                  itemprop="image"
+                />
+              </a>
+
+              <span class="book-format-badge" title={book.book_format}>
+                <FormatIcon size={16} />
+                <span>{book.book_format}</span>
+              </span>
+
+              {book.is_free && (
+                <span class="book-badge book-badge-free">Free</span>
+              )}
+            </div>
+
+            <div class="book-content">
+              <h3 class="book-title">
+                <a href={getBookUrl(book)} itemprop="name">{book.name}</a>
+              </h3>
+
+              <div class="book-author" itemprop="author" itemscope itemtype="https://schema.org/Person">
+                <span>by </span>
+                <a href="#" itemprop="name">{book.author}</a>
+              </div>
+
+              <p class="book-description" itemprop="description">{book.description}</p>
+
+              {/* Book Meta */}
+              <div class="book-meta">
+                {book.isbn && (
+                  <meta itemprop="isbn" content={book.isbn} />
+                )}
+
+                {book.publisher && (
+                  <span class="book-publisher" itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+                    <span itemprop="name">{book.publisher}</span>
+                  </span>
+                )}
+
+                {book.date_published && (
+                  <span class="book-date">
+                    Published: <time itemprop="datePublished" datetime={book.date_published}>
+                      {new Date(book.date_published).toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}
+                    </time>
+                  </span>
+                )}
+
+                {book.number_of_pages && (
+                  <span class="book-pages" itemprop="numberOfPages">{book.number_of_pages} pages</span>
+                )}
+
+                <span class="book-language" itemprop="inLanguage">{book.language?.toUpperCase() || 'EN'}</span>
+              </div>
+
+              {/* Book Format Schema */}
+              {book.book_format && formatSchemaMap[book.book_format] && (
+                <link itemprop="bookFormat" href={formatSchemaMap[book.book_format]} />
+              )}
+
+              {/* Digital Book Info */}
+              {(book.book_format === 'EBook' || book.book_format === 'Audiobook') && (
+                <div class="book-digital-info">
+                  {book.file_format && (
+                    <span class="digital-format">
+                      <Download size={14} />
+                      {book.file_format}
+                    </span>
+                  )}
+                  {book.file_size && (
+                    <span class="digital-size">{book.file_size}</span>
+                  )}
+                </div>
+              )}
+
+              {/* Rating */}
+              {book.aggregate_rating && book.review_count && (
+                <div class="book-rating" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+                  <div class="rating-stars">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star
+                        size={14}
+                        class={star <= Math.round(book.aggregate_rating) ? 'star-filled' : 'star-empty'}
+                      />
+                    ))}
+                  </div>
+                  <span class="rating-value" itemprop="ratingValue">{book.aggregate_rating.toFixed(1)}</span>
+                  <span class="rating-count">
+                    (<span itemprop="reviewCount">{book.review_count}</span> reviews)
+                  </span>
+                  <meta itemprop="bestRating" content="5" />
+                </div>
+              )}
+
+              {/* Footer with price and CTA */}
+              <div class="book-footer">
+                <div class="book-price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                  <meta itemprop="price" content={book.price?.toString() || '0'} />
+                  <meta itemprop="priceCurrency" content={book.currency || 'EUR'} />
+                  <link itemprop="availability" href="https://schema.org/InStock" />
+
+                  <span class="price-current">
+                    {book.is_free ? 'Free' : formatPrice(book.price || 0, book.currency || 'EUR')}
+                  </span>
+                </div>
+
+                <div class="book-actions">
+                  {book.book_format === 'EBook' || book.book_format === 'Audiobook' ? (
+                    <a href={getBookUrl(book)} class="btn btn-primary btn-download">
+                      <Download size={16} />
+                      <span>{book.is_free ? 'Download Free' : 'Buy & Download'}</span>
+                    </a>
+                  ) : (
+                    <a href={getBookUrl(book)} class="btn btn-primary btn-buy">
+                      <ShoppingCart size={16} />
+                      <span>{book.is_free ? 'Get Free Copy' : 'Buy Now'}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,258 @@
+# Store Category: Templates
+page_id: "store_templates"
+
+hr:
+  slug: "trgovina/templates"
+  seo:
+    title: "Digitalni Predlošci | TEJL Trgovina"
+    meta_description: "Profesionalni predlošci za content marketing i društvene mreže. Canva ready dizajni, Excel kalendari i više."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "Trgovina"
+            url: "/trgovina/"
+          - label: "Predlošci"
+
+    - type: "page_header"
+      id: "templates-header-hr"
+      content:
+        title: "Digitalni Predlošci"
+        subtitle: "Profesionalni predlošci za marketing"
+        description: "Uštedite vrijeme s našim gotovim predlošcima. Od content kalendara do social media grafika - sve što vam treba za uspješan marketing."
+
+    - type: "product_showcase"
+      id: "templates-products-hr"
+      content:
+        title: "Naši Predlošci"
+        subtitle: "Dizajnirano za profesionalce"
+        show_filters: false
+        products:
+          - name: "Content Calendar Template"
+            slug: "content-calendar-template"
+            description: "Profesionalni predložak za planiranje sadržaja na društvenim mrežama i blogu. 12-mjesečni kalendar, content banka i analytics dashboard."
+            sku: "TEJL-TPL-001"
+            brand: "TEJL Digital"
+            category: "Predlošci"
+            image_src: "/images/products/content-calendar.jpg"
+            image_alt: "Content Calendar Template"
+            product_type: "digital"
+            file_format: "Excel + Google Sheets"
+            offer:
+              price: 29.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital"
+            aggregate_rating: 4.9
+            review_count: 234
+            reviews:
+              - author: "Maja T."
+                rating: 5
+                review_body: "Uštedio mi je najmanje 5 sati tjedno!"
+                date_published: "2025-12-01"
+
+          - name: "Social Media Graphics Pack"
+            slug: "social-media-graphics-pack"
+            description: "200+ gotovih grafika za Instagram, Facebook i LinkedIn. Canva ready - uredi u par klikova bez dizajnerskih vještina."
+            sku: "TEJL-TPL-002"
+            brand: "TEJL Digital"
+            category: "Predlošci"
+            image_src: "/images/products/social-graphics.jpg"
+            image_alt: "Social Media Graphics Pack"
+            product_type: "digital"
+            file_format: "Canva"
+            offer:
+              price: 49.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital"
+            aggregate_rating: 4.8
+            review_count: 156
+            reviews:
+              - author: "Sara J."
+                rating: 5
+                review_body: "Moj feed nikad nije izgledao bolje!"
+                date_published: "2025-11-15"
+
+    - type: "features_with_icons"
+      id: "templates-features-hr"
+      content:
+        title: "Zašto Naši Predlošci"
+        subtitle: "Dizajnirani za rezultate"
+        columns: 3
+        features:
+          - title: "Instant Download"
+            description: "Pristupite predlošcima odmah nakon kupnje."
+            icon: "download"
+          - title: "Potpuno Prilagodljivo"
+            description: "Prilagodite boje, fontove i sadržaj vašem brendu."
+            icon: "palette"
+          - title: "Bez Dizajnerskih Vještina"
+            description: "Jednostavno za korištenje, čak i za početnike."
+            icon: "smile"
+          - title: "Besplatna Ažuriranja"
+            description: "Novi dizajni dodaju se svaki mjesec."
+            icon: "refresh-cw"
+          - title: "Multi-Platform"
+            description: "Optimizirano za sve glavne platforme."
+            icon: "share-2"
+          - title: "Video Upute"
+            description: "Detaljne upute za brzi početak."
+            icon: "play-circle"
+
+    - type: "testimonials"
+      id: "templates-testimonials-hr"
+      content:
+        title: "Što Kažu Naši Korisnici"
+        testimonials:
+          - author: "Ana P."
+            role: "Content Manager"
+            text: "Content Calendar mi je potpuno promijenio način rada. Više nikad ne zaboravim objaviti post!"
+            image: "/images/testimonials/ana-p.jpg"
+          - author: "Ivan R."
+            role: "Freelance Designer"
+            text: "Social Media Graphics Pack mi uštedi sate dizajna. Klijenti su oduševljeni kvalitetom."
+            image: "/images/testimonials/ivan-r.jpg"
+
+    - type: "call_to_action_banner"
+      id: "templates-cta-hr"
+      content:
+        variant: "centered"
+        title: "Spremni za bolji content marketing?"
+        text: "Započnite danas s našim profesionalnim predlošcima."
+        button:
+          type: "primary"
+          text: "Pogledajte sve predloške"
+          url: "/trgovina/"
+
+en:
+  slug: "shop/templates"
+  seo:
+    title: "Digital Templates | TEJL Store"
+    meta_description: "Professional templates for content marketing and social media. Canva-ready designs, Excel calendars, and more."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "Store"
+            url: "/en/shop/"
+          - label: "Templates"
+
+    - type: "page_header"
+      id: "templates-header-en"
+      content:
+        title: "Digital Templates"
+        subtitle: "Professional templates for marketing"
+        description: "Save time with our ready-made templates. From content calendars to social media graphics - everything you need for successful marketing."
+
+    - type: "product_showcase"
+      id: "templates-products-en"
+      content:
+        title: "Our Templates"
+        subtitle: "Designed for professionals"
+        show_filters: false
+        products:
+          - name: "Content Calendar Template"
+            slug: "content-calendar-template"
+            description: "Professional template for planning content on social media and blog. 12-month calendar, content bank, and analytics dashboard."
+            sku: "TEJL-TPL-001"
+            brand: "TEJL Digital"
+            category: "Templates"
+            image_src: "/images/products/content-calendar.jpg"
+            image_alt: "Content Calendar Template"
+            product_type: "digital"
+            file_format: "Excel + Google Sheets"
+            offer:
+              price: 29.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital"
+            aggregate_rating: 4.9
+            review_count: 234
+            reviews:
+              - author: "Maya T."
+                rating: 5
+                review_body: "It saved me at least 5 hours a week!"
+                date_published: "2025-12-01"
+
+          - name: "Social Media Graphics Pack"
+            slug: "social-media-graphics-pack"
+            description: "200+ ready-made graphics for Instagram, Facebook, and LinkedIn. Canva ready - edit in a few clicks without design skills."
+            sku: "TEJL-TPL-002"
+            brand: "TEJL Digital"
+            category: "Templates"
+            image_src: "/images/products/social-graphics.jpg"
+            image_alt: "Social Media Graphics Pack"
+            product_type: "digital"
+            file_format: "Canva"
+            offer:
+              price: 49.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital"
+            aggregate_rating: 4.8
+            review_count: 156
+            reviews:
+              - author: "Sarah J."
+                rating: 5
+                review_body: "My feed has never looked better!"
+                date_published: "2025-11-15"
+
+    - type: "features_with_icons"
+      id: "templates-features-en"
+      content:
+        title: "Why Our Templates"
+        subtitle: "Designed for results"
+        columns: 3
+        features:
+          - title: "Instant Download"
+            description: "Access templates immediately after purchase."
+            icon: "download"
+          - title: "Fully Customizable"
+            description: "Customize colors, fonts, and content to your brand."
+            icon: "palette"
+          - title: "No Design Skills Needed"
+            description: "Easy to use, even for beginners."
+            icon: "smile"
+          - title: "Free Updates"
+            description: "New designs added every month."
+            icon: "refresh-cw"
+          - title: "Multi-Platform"
+            description: "Optimized for all major platforms."
+            icon: "share-2"
+          - title: "Video Tutorials"
+            description: "Detailed instructions for quick start."
+            icon: "play-circle"
+
+    - type: "testimonials"
+      id: "templates-testimonials-en"
+      content:
+        title: "What Our Users Say"
+        testimonials:
+          - author: "Anna P."
+            role: "Content Manager"
+            text: "Content Calendar completely changed my workflow. I never forget to publish a post anymore!"
+            image: "/images/testimonials/ana-p.jpg"
+          - author: "John R."
+            role: "Freelance Designer"
+            text: "Social Media Graphics Pack saves me hours of design work. Clients love the quality."
+            image: "/images/testimonials/ivan-r.jpg"
+
+    - type: "call_to_action_banner"
+      id: "templates-cta-en"
+      content:
+        variant: "centered"
+        title: "Ready for better content marketing?"
+        text: "Start today with our professional templates."
+        button:
+          type: "primary"
+          text: "View all templates"
+          url: "/en/shop/"

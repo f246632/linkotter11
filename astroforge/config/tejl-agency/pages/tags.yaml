@@ -1,0 +1,30 @@
+# Tags listing page
+page_id: "tags"
+
+hr:
+  slug: "oznake"
+  seo:
+    title: "Oznake - TEJL Digital Blog"
+    meta_description: "Pregledajte sve oznake na TEJL blogu i pronađite članke na teme koje vas zanimaju."
+
+  sections:
+    - type: "page_header"
+      id: "tags-header-hr"
+      content:
+        title: "Oznake"
+        subtitle: "Pronađite članke po temama"
+        description: "Pregledajte sve teme koje pokrivamo na našem blogu."
+
+en:
+  slug: "tags"
+  seo:
+    title: "Tags - TEJL Digital Blog"
+    meta_description: "Browse all tags on the TEJL blog and find articles on topics that interest you."
+
+  sections:
+    - type: "page_header"
+      id: "tags-header-en"
+      content:
+        title: "Tags"
+        subtitle: "Find articles by topic"
+        description: "Browse all topics we cover on our blog."

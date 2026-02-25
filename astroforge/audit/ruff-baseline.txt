@@ -1,0 +1,8 @@
+ruff failed
+  Cause: Failed to parse /Users/kovachevich/DEV-25/ASTROFORGE-V2/pyproject.toml
+  Cause: TOML parse error at line 87, column 18
+   |
+87 | target-version = "py314"
+   |                  ^^^^^^^
+unknown variant `py314`, expected one of `py37`, `py38`, `py39`, `py310`, `py311`, `py312`
+

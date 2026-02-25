@@ -1,0 +1,124 @@
+# Portfolio: TechStart - Tech Startup Incubator
+portfolio_id: techstart
+category_id: web
+completion_date: "2025-09-15"
+
+hr:
+  slug: techstart
+  title: "TechStart - Web Platforma za Startup Inkubator"
+  short_description: "Moderna web platforma za startup inkubator s aplikacijskim portalom, event kalendarom i mentor matching sustavom."
+  client: "TechStart Hub d.o.o."
+  industry: "Startup / Inkubatori"
+  featured_image: /images/portfolio/techstart-hero.jpg
+  featured_image_alt: "TechStart startup inkubator web platforma"
+  services:
+    - "Web dizajn"
+    - "Web razvoj"
+    - "UX/UI dizajn"
+    - "Custom aplikacija"
+  technologies:
+    - "Astro"
+    - "React"
+    - "Node.js"
+    - "PostgreSQL"
+    - "Stripe"
+  results:
+    - metric: "Prijave startupa"
+      value: "+340%"
+    - metric: "Vrijeme obrade prijava"
+      value: "-75%"
+    - metric: "Zadovoljstvo korisnika"
+      value: "4.8/5"
+  content: |
+    ## O projektu
+
+    TechStart Hub je vodeći startup inkubator u Hrvatskoj koji pomaže mladim poduzetnicima pretvoriti ideje u uspješne tvrtke. Trebali su modernu web platformu koja će zamijeniti njihov zastarjeli sustav prijava i poboljšati komunikaciju s mentorima.
+
+    ## Izazov
+
+    Postojeći sustav baziran na Google Formsu i email komunikaciji bio je neučinkovit:
+    - Prosječno vrijeme obrade prijave: 14 dana
+    - Gubili su potencijalne startupe zbog sporog odgovora
+    - Mentori nisu imali uvid u profile startupa
+    - Nije bilo centraliziranog kalendara događaja
+
+    ## Rješenje
+
+    Razvili smo custom web platformu koja uključuje:
+    - **Aplikacijski portal** - Streamlined prijava u 3 koraka s automatskim email notifikacijama
+    - **Mentor Matching** - Algoritam koji spaja startupe s relevantnim mentorima
+    - **Event kalendar** - Integriran Google Calendar za radionice i networking
+    - **Admin dashboard** - Pregled svih prijava, statusa i metrika
+
+    ## Rezultati
+
+    Nakon 3 mjeseca korištenja:
+    - Broj prijava porastao za 340% (olakšan pristup)
+    - Vrijeme obrade prijava smanjeno s 14 na 3 dana
+    - 92% startupa izrazilo zadovoljstvo novom platformom
+    - Mentori aktivniji zahvaljujući boljoj preglednosti
+
+    Platforma je postala benchmark za druge inkubatore u regiji.
+  live_url: "https://techstart.tejl.hr"
+  seo_title: "TechStart Startup Inkubator - Web Platforma Case Study | TEJL"
+  seo_description: "Kako smo razvili custom web platformu za startup inkubator. 340% više prijava i 75% brža obrada."
+
+en:
+  slug: techstart
+  title: "TechStart - Web Platform for Startup Incubator"
+  short_description: "Modern web platform for startup incubator with application portal, event calendar, and mentor matching system."
+  client: "TechStart Hub d.o.o."
+  industry: "Startup / Incubators"
+  featured_image: /images/portfolio/techstart-hero.jpg
+  featured_image_alt: "TechStart startup incubator web platform"
+  services:
+    - "Web design"
+    - "Web development"
+    - "UX/UI design"
+    - "Custom application"
+  technologies:
+    - "Astro"
+    - "React"
+    - "Node.js"
+    - "PostgreSQL"
+    - "Stripe"
+  results:
+    - metric: "Startup applications"
+      value: "+340%"
+    - metric: "Application processing time"
+      value: "-75%"
+    - metric: "User satisfaction"
+      value: "4.8/5"
+  content: |
+    ## About the Project
+
+    TechStart Hub is Croatia's leading startup incubator helping young entrepreneurs turn ideas into successful companies. They needed a modern web platform to replace their outdated application system and improve mentor communication.
+
+    ## Challenge
+
+    The existing system based on Google Forms and email communication was inefficient:
+    - Average application processing time: 14 days
+    - Losing potential startups due to slow response
+    - Mentors had no visibility into startup profiles
+    - No centralized event calendar
+
+    ## Solution
+
+    We developed a custom web platform including:
+    - **Application portal** - Streamlined 3-step application with automatic email notifications
+    - **Mentor Matching** - Algorithm pairing startups with relevant mentors
+    - **Event calendar** - Integrated Google Calendar for workshops and networking
+    - **Admin dashboard** - Overview of all applications, statuses, and metrics
+
+    ## Results
+
+    After 3 months of use:
+    - Applications increased by 340% (easier access)
+    - Processing time reduced from 14 to 3 days
+    - 92% of startups expressed satisfaction with the new platform
+    - Mentors more active thanks to better visibility
+
+    The platform has become a benchmark for other incubators in the region.
+  live_url: "https://techstart.tejl.hr"
+  seo_title: "TechStart Startup Incubator - Web Platform Case Study | TEJL"
+  seo_description: "How we developed a custom web platform for a startup incubator. 340% more applications and 75% faster processing."

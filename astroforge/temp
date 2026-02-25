@@ -1,0 +1,23 @@
+notes for development:
+
+- compare schema.org to google's requirements and see what we're missing and if we're gravitating towards google or other serach engines.
+  See ifi we can add other structured data that isn't inherently supported by google?
+
+- explore ACTIONS schemas and how to improve on them.
+
+- refactor code to cleanly represent one file one concern
+ and rename the files.
+
+-add dummy OG images, dummy logos, dummy gallery images.
+
+- add page catalog - example premade pages catalog
+
+- add accessibility, WCAG and that bullshit syntax checks on our code. aria labels, focusable elements for keeyboard navigation, screen readers compatible.
+
+  - ensure our npx schema testing tool covers all use cases
+
+    ensure AI sees all of our schema
+
+    look into: https://rdfa.info/
+
+link documentation for all our external libraries that we use _ currently that one npx library for schemas checking

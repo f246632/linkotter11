@@ -1,0 +1,151 @@
+---
+// templates_astro/src/pages/tag-archive.astro.j2
+// This template is used to generate tag archive pages
+
+import BaseLayout from '@/layouts/base-layout.astro';
+import Breadcrumbs from '@/components/sections/breadcrumbs.astro';
+
+// Tag data injected by generator
+const tag = "{{ tag }}" as string;
+const tagDisplay = "{{ tag_display }}" as string;
+const lang = "{{ lang }}" as string;
+const posts = {{ posts | tojson | safe if posts else '[]' }} as any[];
+const jsonLd = {{ json_ld | tojson | safe if json_ld else 'null' }} as string | null;
+const blogPrefix = "{{ blog_prefix }}" as string;
+const tagsPrefix = "{{ tags_prefix }}" as string;
+const breadcrumbs = {{ breadcrumbs | tojson | safe if breadcrumbs else '[]' }} as any[];
+const breadcrumbJsonLd = {{ breadcrumb_json_ld | tojson | safe if breadcrumb_json_ld else 'null' }} as string | null;
+
+// SEO: Pre-computed alternate URLs for hreflang and language switcher
+const alternateUrls = {{ alternate_urls | tojson | safe if alternate_urls else '[]' }} as Array<{lang: string; href: string; path: string}>;
+const canonicalUrl = "{{ canonical_url }}" as string;
+const xDefaultHref = "{{ x_default_href }}" as string;
+
+// Get default language code from site config
+const siteConfig = {{ site_config | tojson | safe }} as any;
+const defaultLangCode = siteConfig.languages[0].code;
+const isDefaultLang = lang === defaultLangCode;
+
+// Translations
+const translations = {
+  en: {
+    title: `Posts tagged "${tagDisplay}"`,
+    description: `Browse all articles tagged with ${tagDisplay}`,
+    count: (n: number) => `${n} ${n === 1 ? 'article' : 'articles'}`,
+    noPostsTitle: 'No articles found',
+    noPostsText: 'There are no articles with this tag yet.',
+    backToTags: 'Browse all tags',
+  },
+  hr: {
+    title: `Članci s oznakom "${tagDisplay}"`,
+    description: `Pregledajte sve članke s oznakom ${tagDisplay}`,
+    count: (n: number) => `${n} ${n === 1 ? 'članak' : 'članaka'}`,
+    noPostsTitle: 'Nema članaka',
+    noPostsText: 'Još nema članaka s ovom oznakom.',
+    backToTags: 'Pregledaj sve oznake',
+  }
+};
+
+const t = translations[lang as keyof typeof translations] || translations.en;
+
+// Format date helper
+function formatDate(dateStr: string): string {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString(lang, {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  });
+}
+
+// Build correct tags index URL (no language prefix for default language)
+function getTagsIndexUrl(): string {
+  if (isDefaultLang) {
+    return `/${tagsPrefix}/`;
+  }
+  return `/${lang}/${tagsPrefix}/`;
+}
+
+// Build category URL with proper language prefix
+function getCategoryUrl(categorySlug: string): string {
+  if (!categorySlug) return '#';
+  if (isDefaultLang) {
+    return `/${blogPrefix}/${categorySlug}/`;
+  }
+  return `/${lang}/${blogPrefix}/${categorySlug}/`;
+}
+---
+
+<BaseLayout
+  title={t.title}
+  description={t.description}
+  page_id="tag-archive"
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+  canonicalUrl={canonicalUrl}
+  xDefaultHref={xDefaultHref}
+>
+  <section class="tag-archive-page">
+    <div class="container-global">
+      <!-- Breadcrumbs -->
+      {breadcrumbs && breadcrumbs.length > 0 && (
+        <Breadcrumbs breadcrumbs={breadcrumbs} jsonLd={breadcrumbJsonLd} />
+      )}
+
+      <!-- Tag Header -->
+      <header class="tag-header">
+        <h1 class="tag-name">{tagDisplay}</h1>
+        <p class="tag-count">{t.count(posts.length)}</p>
+      </header>
+
+      {/* Posts Grid */}
+      {posts.length > 0 ? (
+        <div class="blog-listing-grid">
+          {posts.map((post: any) => {
+            // Use pre-computed URL from generator
+            const postUrl = post.url;
+            const categoryUrl = post.category_slug ? getCategoryUrl(post.category_slug) : null;
+            return (
+            <article class="blog-card">
+              {post.featured_image && (
+                <div class="blog-card-image">
+                  <a href={postUrl} class="blog-image-link">
+                    <img src={post.featured_image} alt={post.title} loading="lazy" />
+                  </a>
+                </div>
+              )}
+              <div class="blog-card-content">
+                {post.categories && post.categories.length > 0 && categoryUrl && (
+                  <a href={categoryUrl} class="blog-card-category">{post.categories[0]}</a>
+                )}
+                {post.categories && post.categories.length > 0 && !categoryUrl && (
+                  <span class="blog-card-category">{post.categories[0]}</span>
+                )}
+                <h3 class="blog-card-title">
+                  <a href={postUrl}>{post.title}</a>
+                </h3>
+                <p class="blog-card-excerpt">{post.excerpt}</p>
+                <div class="blog-card-meta">
+                  <time datetime={post.date_published}>{formatDate(post.date_published)}</time>
+                </div>
+              </div>
+            </article>
+          );
+          })}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <h2>{t.noPostsTitle}</h2>
+          <p>{t.noPostsText}</p>
+        </div>
+      )}
+
+      <!-- Back to Tags -->
+      <div class="text-center" style="margin-top: 3rem;">
+        <a href={getTagsIndexUrl()} class="btn btn-secondary">
+          ← {t.backToTags}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

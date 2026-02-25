@@ -1,0 +1,263 @@
+# Careers page demonstrating JobPosting schema
+page_id: "careers"
+
+hr:
+  slug: "karijere"
+  seo:
+    title: "Karijere - TEJL Digital | Pridruži se našem timu"
+    meta_description: "Tražimo talentirane ljude za naš tim! Pogledajte otvorene pozicije u SEO-u, web razvoju i digitalnom marketingu."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "Karijere"
+
+    - type: "page_header"
+      id: "careers-header-hr"
+      content:
+        title: "Karijere u TEJL Digital"
+        subtitle: "Gradimo budućnost digitalnog marketinga"
+        description: "Pridruži se timu koji stvara iznimne digitalne doživljaje"
+
+    - type: "intro_section"
+      id: "careers-intro-hr"
+      content:
+        title: "Zašto raditi s nama?"
+        text: |
+          U TEJL Digital vjerujemo da su ljudi naša najveća snaga. Nudimo fleksibilno radno okruženje,
+          kontinuirano učenje i priliku za rad na zanimljivim projektima s klijentima iz cijele Europe.
+
+          **Naše vrijednosti:**
+          - Transparentnost i otvorenost
+          - Kontinuirano učenje i razvoj
+          - Work-life balance
+          - Timska suradnja
+        image_src: "/images/about/team-working.jpg"
+        image_alt: "TEJL tim na poslu"
+
+    - type: "job_listing"
+      id: "careers-jobs-hr"
+      content:
+        title: "Otvorene pozicije"
+        subtitle: "Pronađi svoju sljedeću priliku"
+        jobs:
+          - title: "Senior SEO Specialist"
+            slug: "senior-seo-specialist"
+            description: "Tražimo iskusnog SEO stručnjaka koji će voditi optimizaciju za naše ključne klijente i mentorirati juniore."
+            hiring_organization: "TEJL Digital d.o.o."
+            organization_logo: "/images/logos/tejl-logo.svg"
+            job_location: "Zagreb, Hrvatska"
+            job_location_type: "HYBRID"
+            employment_type:
+              - "FULL_TIME"
+            salary:
+              min_value: 2500
+              max_value: 4000
+              currency: "EUR"
+              unit_text: "MONTH"
+            education_requirements: "Bachelor's degree in Marketing, IT or related field"
+            experience_requirements: "3+ years of SEO experience"
+            skills:
+              - "Technical SEO"
+              - "Content Strategy"
+              - "Google Analytics"
+              - "Ahrefs/SEMrush"
+              - "HTML/CSS basics"
+            responsibilities:
+              - "Vođenje SEO strategije za ključne klijente"
+              - "Provođenje tehničkih i content audita"
+              - "Mentoriranje junior članova tima"
+              - "Praćenje i izvještavanje o rezultatima"
+            benefits:
+              - "Fleksibilno radno vrijeme"
+              - "Rad od kuće 3 dana tjedno"
+              - "Edukacijski budget od 1000€ godišnje"
+              - "Privatno zdravstveno osiguranje"
+              - "Multisport kartica"
+            date_posted: "2026-01-10"
+            valid_through: "2026-03-10"
+            application_url: "mailto:jobs@tejl.hr?subject=Prijava: Senior SEO Specialist"
+
+          - title: "Full-Stack Developer (Astro/React)"
+            slug: "fullstack-developer"
+            description: "Pridruži se našem dev timu i gradi moderne, brze web stranice koristeći Astro, React i TypeScript."
+            hiring_organization: "TEJL Digital d.o.o."
+            organization_logo: "/images/logos/tejl-logo.svg"
+            job_location: "Zagreb, Hrvatska ili Remote"
+            job_location_type: "TELECOMMUTE"
+            employment_type:
+              - "FULL_TIME"
+              - "CONTRACT"
+            salary:
+              min_value: 3000
+              max_value: 5500
+              currency: "EUR"
+              unit_text: "MONTH"
+            education_requirements: "Relevant degree or equivalent experience"
+            experience_requirements: "2+ years of web development experience"
+            skills:
+              - "Astro Framework"
+              - "React/TypeScript"
+              - "Tailwind CSS"
+              - "Git"
+              - "REST APIs"
+            responsibilities:
+              - "Razvoj frontend i backend rješenja"
+              - "Code review i mentoriranje"
+              - "Optimizacija performansi"
+              - "Deployment i DevOps"
+            benefits:
+              - "100% remote opcija"
+              - "Najnovija oprema (MacBook Pro)"
+              - "Fleksibilan raspored"
+              - "Stock options"
+            date_posted: "2026-01-05"
+            valid_through: "2026-02-28"
+
+          - title: "Marketing Intern"
+            slug: "marketing-intern"
+            description: "Savršena prilika za studente i nedavne diplomante da steknu praktično iskustvo u digitalnom marketingu."
+            hiring_organization: "TEJL Digital d.o.o."
+            organization_logo: "/images/logos/tejl-logo.svg"
+            job_location: "Zagreb, Hrvatska"
+            job_location_type: "ONSITE"
+            employment_type:
+              - "INTERN"
+            salary:
+              min_value: 600
+              max_value: 800
+              currency: "EUR"
+              unit_text: "MONTH"
+            education_requirements: "Current student or recent graduate"
+            skills:
+              - "Social Media"
+              - "Copywriting"
+              - "Canva"
+              - "Engleski jezik"
+            responsibilities:
+              - "Pomoć pri kreiranju sadržaja"
+              - "Social media management"
+              - "Istraživanje i analiza"
+            benefits:
+              - "Mentorstvo od iskusnih stručnjaka"
+              - "Mogućnost zaposlenja"
+              - "Fleksibilno radno vrijeme"
+            date_posted: "2026-01-15"
+            valid_through: "2026-04-15"
+
+    - type: "call_to_action_banner"
+      id: "careers-cta-hr"
+      content:
+        title: "Ne vidiš odgovarajuću poziciju? Javi nam se ionako!"
+        button:
+          type: "primary"
+          text: "Pošalji otvorenu prijavu"
+          url: "mailto:jobs@tejl.hr?subject=Otvorena prijava"
+
+en:
+  slug: "careers"
+  seo:
+    title: "Careers - TEJL Digital | Join Our Team"
+    meta_description: "We're looking for talented people to join our team! View open positions in SEO, web development, and digital marketing."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "Careers"
+
+    - type: "page_header"
+      id: "careers-header-en"
+      content:
+        title: "Careers at TEJL Digital"
+        subtitle: "Building the future of digital marketing"
+        description: "Join a team that creates exceptional digital experiences"
+
+    - type: "intro_section"
+      id: "careers-intro-en"
+      content:
+        title: "Why work with us?"
+        text: |
+          At TEJL Digital, we believe people are our greatest strength. We offer a flexible work environment,
+          continuous learning, and the opportunity to work on exciting projects with clients from across Europe.
+
+          **Our values:**
+          - Transparency and openness
+          - Continuous learning and development
+          - Work-life balance
+          - Team collaboration
+
+    - type: "job_listing"
+      id: "careers-jobs-en"
+      content:
+        title: "Open Positions"
+        subtitle: "Find your next opportunity"
+        jobs:
+          - title: "Senior SEO Specialist"
+            slug: "senior-seo-specialist"
+            description: "We're looking for an experienced SEO specialist to lead optimization for our key clients and mentor juniors."
+            hiring_organization: "TEJL Digital d.o.o."
+            organization_logo: "/images/logos/tejl-logo.svg"
+            job_location: "Zagreb, Croatia"
+            job_location_type: "HYBRID"
+            employment_type:
+              - "FULL_TIME"
+            salary:
+              min_value: 2500
+              max_value: 4000
+              currency: "EUR"
+              unit_text: "MONTH"
+            skills:
+              - "Technical SEO"
+              - "Content Strategy"
+              - "Google Analytics"
+            responsibilities:
+              - "Lead SEO strategy for key clients"
+              - "Conduct technical and content audits"
+            benefits:
+              - "Flexible working hours"
+              - "Work from home 3 days a week"
+              - "1000€ annual education budget"
+            date_posted: "2026-01-10"
+            valid_through: "2026-03-10"
+            application_url: "mailto:jobs@tejl.hr?subject=Application: Senior SEO Specialist"
+
+          - title: "Full-Stack Developer (Astro/React)"
+            slug: "fullstack-developer"
+            description: "Join our dev team and build modern, fast websites using Astro, React, and TypeScript."
+            hiring_organization: "TEJL Digital d.o.o."
+            job_location: "Zagreb, Croatia or Remote"
+            job_location_type: "TELECOMMUTE"
+            employment_type:
+              - "FULL_TIME"
+              - "CONTRACT"
+            salary:
+              min_value: 3000
+              max_value: 5500
+              currency: "EUR"
+              unit_text: "MONTH"
+            skills:
+              - "Astro Framework"
+              - "React/TypeScript"
+              - "Tailwind CSS"
+            benefits:
+              - "100% remote option"
+              - "Latest equipment (MacBook Pro)"
+            date_posted: "2026-01-05"
+            valid_through: "2026-02-28"
+
+    - type: "call_to_action_banner"
+      id: "careers-cta-en"
+      content:
+        title: "Don't see a suitable position? Contact us anyway!"
+        button:
+          type: "primary"
+          text: "Send Open Application"
+          url: "mailto:jobs@tejl.hr?subject=Open Application"

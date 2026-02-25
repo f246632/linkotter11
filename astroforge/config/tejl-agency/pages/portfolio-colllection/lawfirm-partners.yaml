@@ -1,0 +1,146 @@
+# Portfolio: Law Firm Partners - Professional Services
+portfolio_id: lawfirm-partners
+category_id: branding
+completion_date: "2025-06-01"
+
+hr:
+  slug: odvjetnicki-ured-kovac
+  title: "Odvjetnički Ured Kovač & Partneri - Kompletno Brendiranje"
+  short_description: "Kompletna digitalna transformacija za odvjetnički ured uključujući rebrand, web stranicu i SEO strategiju."
+  client: "Odvjetnički ured Kovač & Partneri"
+  industry: "Pravne usluge"
+  featured_image: /images/portfolio/lawfirm-hero.jpg
+  featured_image_alt: "Odvjetnički ured Kovač web stranica"
+  services:
+    - "Brendiranje"
+    - "Web dizajn"
+    - "Web razvoj"
+    - "SEO optimizacija"
+    - "Content strategija"
+  technologies:
+    - "Astro"
+    - "Tailwind CSS"
+    - "Structured Data"
+    - "Local SEO"
+  results:
+    - metric: "Organski promet"
+      value: "+280%"
+    - metric: "Upiti za konzultacije"
+      value: "+150%"
+    - metric: "Lokalni ranking"
+      value: "Top 3"
+  content: |
+    ## O projektu
+
+    Odvjetnički ured Kovač & Partneri je ugledna odvjetnička firma s 25 godina iskustva specijalizirana za gospodarsko pravo i nekretnine. Trebali su moderan digitalni identitet koji odražava njihov profesionalizam.
+
+    ## Izazov
+
+    - Zastarjeli vizualni identitet iz 1990-ih
+    - Web stranica bez mobilne verzije i moderne funkcionalnosti
+    - Niska online vidljivost unatoč izvrsnoj reputaciji
+    - Konkurencija s agresivnim digitalnim marketingom
+
+    ## Rješenje
+
+    Proveli smo kompletnu digitalnu transformaciju:
+
+    **Rebrand:**
+    - Novi logo koji balansira tradiciju i modernost
+    - Definiran brand voice i messaging
+    - Profesionalna fotografija tima i ureda
+
+    **Web stranica:**
+    - Elegantni dizajn koji komunicira kredibilitet
+    - Detaljne stranice za svako područje prava
+    - Klijentski portal za sigurnu razmjenu dokumenata
+    - GDPR compliant kontakt forme
+
+    **SEO strategija:**
+    - Local SEO optimizacija za "odvjetnik Zagreb"
+    - Content marketing kroz pravne savjete blog
+    - Strukturirani podaci za Local Business i Attorney schema
+
+    ## Rezultati
+
+    Nakon 6 mjeseci:
+    - Organski promet porastao za 280%
+    - Broj upita za konzultacije porastao za 150%
+    - #2 na Google za "odvjetnik za nekretnine Zagreb"
+    - Prepoznatljiviji brand u pravnoj zajednici
+
+    Ured sada prima kvalitetnije upite i može birati projekte.
+  live_url: "https://kovac-partneri.hr"
+  seo_title: "Odvjetnički Ured Kovač - Digitalna Transformacija Case Study | TEJL"
+  seo_description: "Kako smo proveli digitalnu transformaciju odvjetničkog ureda. 280% rast organskog prometa i Top 3 lokalni ranking."
+
+en:
+  slug: lawfirm-kovac-partners
+  title: "Kovač & Partners Law Firm - Complete Rebranding"
+  short_description: "Complete digital transformation for law firm including rebrand, website, and SEO strategy."
+  client: "Kovač & Partners Law Office"
+  industry: "Legal Services"
+  featured_image: /images/portfolio/lawfirm-hero.jpg
+  featured_image_alt: "Kovač & Partners law firm website"
+  services:
+    - "Branding"
+    - "Web design"
+    - "Web development"
+    - "SEO optimization"
+    - "Content strategy"
+  technologies:
+    - "Astro"
+    - "Tailwind CSS"
+    - "Structured Data"
+    - "Local SEO"
+  results:
+    - metric: "Organic traffic"
+      value: "+280%"
+    - metric: "Consultation inquiries"
+      value: "+150%"
+    - metric: "Local ranking"
+      value: "Top 3"
+  content: |
+    ## About the Project
+
+    Kovač & Partners Law Office is a reputable law firm with 25 years of experience specializing in business law and real estate. They needed a modern digital identity reflecting their professionalism.
+
+    ## Challenge
+
+    - Outdated visual identity from the 1990s
+    - Website without mobile version and modern functionality
+    - Low online visibility despite excellent reputation
+    - Competition with aggressive digital marketing
+
+    ## Solution
+
+    We conducted a complete digital transformation:
+
+    **Rebrand:**
+    - New logo balancing tradition and modernity
+    - Defined brand voice and messaging
+    - Professional photography of team and office
+
+    **Website:**
+    - Elegant design communicating credibility
+    - Detailed pages for each practice area
+    - Client portal for secure document exchange
+    - GDPR compliant contact forms
+
+    **SEO Strategy:**
+    - Local SEO optimization for "lawyer Zagreb"
+    - Content marketing through legal advice blog
+    - Structured data for Local Business and Attorney schema
+
+    ## Results
+
+    After 6 months:
+    - Organic traffic increased by 280%
+    - Consultation inquiries increased by 150%
+    - #2 on Google for "real estate lawyer Zagreb"
+    - More recognizable brand in legal community
+
+    The firm now receives higher quality inquiries and can choose projects.
+  live_url: "https://kovac-partneri.hr"
+  seo_title: "Kovač & Partners Law Firm - Digital Transformation Case Study | TEJL"
+  seo_description: "How we conducted digital transformation for a law firm. 280% growth in organic traffic and Top 3 local ranking."

@@ -1,0 +1,124 @@
+# Portfolio: GreenLeaf Organic - E-commerce
+portfolio_id: greenleaf-organic
+category_id: ecommerce
+completion_date: "2025-08-20"
+
+hr:
+  slug: greenleaf-organic
+  title: "GreenLeaf - E-commerce za Organsku Hranu"
+  short_description: "Kompletna e-commerce platforma za trgovinu organskom hranom s pretplatničkim modelom i dostavom."
+  client: "GreenLeaf Organic d.o.o."
+  industry: "Maloprodaja / Organska hrana"
+  featured_image: /images/portfolio/greenleaf-hero.jpg
+  featured_image_alt: "GreenLeaf organic e-commerce web trgovina"
+  services:
+    - "E-commerce razvoj"
+    - "Web dizajn"
+    - "Payment integracija"
+    - "SEO optimizacija"
+  technologies:
+    - "Shopify"
+    - "Liquid"
+    - "JavaScript"
+    - "Corvus Pay"
+    - "GLS integracija"
+  results:
+    - metric: "Online prodaja"
+      value: "+420%"
+    - metric: "Pretplatnici"
+      value: "1,200+"
+    - metric: "Prosječna košarica"
+      value: "+35%"
+  content: |
+    ## O projektu
+
+    GreenLeaf Organic je obiteljska tvrtka koja proizvodi i distribuira organsku hranu. Nakon uspjeha na lokalnim tržnicama, odlučili su proširiti poslovanje online prodajom.
+
+    ## Izazov
+
+    Klijent je imao specifične zahtjeve:
+    - Pretplatnički model za tjedne dostave svježeg voća i povrća
+    - Integracija s lokalnim dostavnim službama
+    - Mogućnost preuzimanja na lokaciji
+    - Praćenje sezonske dostupnosti proizvoda
+
+    ## Rješenje
+
+    Implementirali smo Shopify platformu prilagođenu specifičnim potrebama:
+    - **Subscription Box** - Korisnici biraju tjednu/mjesečnu kutiju s personaliziranim sadržajem
+    - **Delivery Zone Manager** - Automatsko izračunavanje dostave po zonama
+    - **Sezonski kalendar** - Prikaz dostupnosti proizvoda po mjesecima
+    - **Loyalty program** - Bodovi za svaku kupnju s popustima za vjerne kupce
+
+    ## Rezultati
+
+    U prvih 6 mjeseci:
+    - Online prodaja porasla za 420% u odnosu na direktnu prodaju
+    - 1,200+ aktivnih pretplatnika na tjedne kutije
+    - Prosječna vrijednost košarice porasla s €28 na €38
+    - 78% pretplatnika zadržano nakon 6 mjeseci (industrija prosjek: 45%)
+
+    GreenLeaf sada ima stabilni recurring revenue i širi dostavu na Sloveniju.
+  live_url: "https://greenleaf-organic.hr"
+  seo_title: "GreenLeaf Organic E-commerce - Case Study Pretplatničkog Modela | TEJL"
+  seo_description: "Kako smo razvili e-commerce za organsku hranu s pretplatničkim modelom. 420% rast online prodaje."
+
+en:
+  slug: greenleaf-organic
+  title: "GreenLeaf - Organic Food E-commerce"
+  short_description: "Complete e-commerce platform for organic food store with subscription model and delivery."
+  client: "GreenLeaf Organic d.o.o."
+  industry: "Retail / Organic Food"
+  featured_image: /images/portfolio/greenleaf-hero.jpg
+  featured_image_alt: "GreenLeaf organic e-commerce web store"
+  services:
+    - "E-commerce development"
+    - "Web design"
+    - "Payment integration"
+    - "SEO optimization"
+  technologies:
+    - "Shopify"
+    - "Liquid"
+    - "JavaScript"
+    - "Corvus Pay"
+    - "GLS integration"
+  results:
+    - metric: "Online sales"
+      value: "+420%"
+    - metric: "Subscribers"
+      value: "1,200+"
+    - metric: "Average cart"
+      value: "+35%"
+  content: |
+    ## About the Project
+
+    GreenLeaf Organic is a family business producing and distributing organic food. After success at local farmers' markets, they decided to expand with online sales.
+
+    ## Challenge
+
+    The client had specific requirements:
+    - Subscription model for weekly fresh produce deliveries
+    - Integration with local delivery services
+    - Local pickup option
+    - Seasonal product availability tracking
+
+    ## Solution
+
+    We implemented a Shopify platform customized to specific needs:
+    - **Subscription Box** - Users choose weekly/monthly boxes with personalized content
+    - **Delivery Zone Manager** - Automatic delivery calculation by zones
+    - **Seasonal calendar** - Product availability display by month
+    - **Loyalty program** - Points for each purchase with discounts for loyal customers
+
+    ## Results
+
+    In the first 6 months:
+    - Online sales grew 420% compared to direct sales
+    - 1,200+ active weekly box subscribers
+    - Average cart value increased from €28 to €38
+    - 78% subscriber retention after 6 months (industry average: 45%)
+
+    GreenLeaf now has stable recurring revenue and is expanding delivery to Slovenia.
+  live_url: "https://greenleaf-organic.hr"
+  seo_title: "GreenLeaf Organic E-commerce - Subscription Model Case Study | TEJL"
+  seo_description: "How we developed organic food e-commerce with subscription model. 420% growth in online sales."

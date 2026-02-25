@@ -1,0 +1,188 @@
+# Ebooks page demonstrating Book schema
+page_id: "ebooks"
+
+hr:
+  slug: "e-knjige"
+  seo:
+    title: "E-Knjige - TEJL Digital | Digitalni marketing vodiči"
+    meta_description: "Preuzmite besplatne i premium e-knjige o SEO-u, web razvoju i digitalnom marketingu. PDF i ePub formati."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "E-knjige"
+
+    - type: "page_header"
+      id: "ebooks-header-hr"
+      content:
+        title: "E-Knjige"
+        subtitle: "Praktični vodiči za digitalni uspjeh"
+        description: "Naučite od stručnjaka - u svom tempu, bilo gdje"
+
+    - type: "book_showcase"
+      id: "ebooks-list-hr"
+      content:
+        title: "Naša biblioteka"
+        subtitle: "Besplatne i premium e-knjige"
+        books:
+          - name: "Vodič za SEO 2026"
+            slug: "seo-vodic-2026"
+            author: "Ivan Kovačević"
+            description: "Kompletan vodič za SEO optimizaciju u 2026. godini. Pokriva tehničke aspekte, sadržaj, link building i napredne strategije."
+            isbn: "978-953-0000-01-1"
+            image_src: "/images/books/seo-guide-2026.jpg"
+            image_alt: "Vodič za SEO 2026 naslovnica"
+            price: 29.00
+            currency: "EUR"
+            book_format: "EBook"
+            number_of_pages: 250
+            publisher: "TEJL Digital Publishing"
+            date_published: "2026-01-01"
+            language: "hr"
+            file_format: "PDF, ePub, MOBI"
+            file_size: "15 MB"
+            aggregate_rating: 4.8
+            review_count: 156
+
+          - name: "Astro Framework: Praktični priručnik"
+            slug: "astro-prirucnik"
+            author: "Ana Marić"
+            description: "Od nule do produkcije - naučite graditi moderne statične web stranice s Astro frameworkom."
+            isbn: "978-953-0000-02-8"
+            image_src: "/images/books/astro-handbook.jpg"
+            image_alt: "Astro Framework priručnik"
+            price: 24.00
+            currency: "EUR"
+            book_format: "EBook"
+            number_of_pages: 180
+            publisher: "TEJL Digital Publishing"
+            date_published: "2025-09-15"
+            language: "hr"
+            file_format: "PDF, ePub"
+            file_size: "12 MB"
+            aggregate_rating: 4.7
+            review_count: 89
+
+          - name: "Besplatni vodič: Content Marketing 101"
+            slug: "content-marketing-101"
+            author: "TEJL Tim"
+            description: "Uvod u content marketing za početnike. Naučite osnovne koncepte i strategije za kreiranje sadržaja koji privlači kupce."
+            image_src: "/images/books/content-marketing-101.jpg"
+            image_alt: "Content Marketing 101 vodič"
+            price: 0
+            is_free: true
+            currency: "EUR"
+            book_format: "EBook"
+            number_of_pages: 45
+            publisher: "TEJL Digital"
+            date_published: "2025-06-01"
+            language: "hr"
+            file_format: "PDF"
+            file_size: "5 MB"
+            aggregate_rating: 4.5
+            review_count: 420
+
+          - name: "Audio verzija: SEO Masterclass"
+            slug: "seo-masterclass-audio"
+            author: "Ivan Kovačević"
+            description: "Audio verzija našeg popularnog SEO vodiča. Savršeno za učenje u pokretu."
+            image_src: "/images/books/seo-audiobook.jpg"
+            image_alt: "SEO Masterclass audiobook"
+            price: 19.00
+            currency: "EUR"
+            book_format: "Audiobook"
+            publisher: "TEJL Digital Publishing"
+            date_published: "2025-11-01"
+            language: "hr"
+            file_format: "MP3"
+            file_size: "450 MB"
+            aggregate_rating: 4.6
+            review_count: 78
+
+    - type: "lead_magnet"
+      id: "ebooks-leadmagnet-hr"
+      content:
+        title: "Preuzmite besplatni e-book!"
+        description: "Prijavite se na naš newsletter i odmah preuzmite Content Marketing 101 vodič potpuno besplatno."
+        image: "/images/books/content-marketing-101.jpg"
+        button_text: "Preuzmi besplatno"
+        button_url: "#newsletter-signup"
+
+en:
+  slug: "ebooks"
+  seo:
+    title: "Ebooks - TEJL Digital | Digital Marketing Guides"
+    meta_description: "Download free and premium ebooks about SEO, web development, and digital marketing. PDF and ePub formats."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "E-books"
+
+    - type: "page_header"
+      id: "ebooks-header-en"
+      content:
+        title: "Ebooks"
+        subtitle: "Practical guides for digital success"
+        description: "Learn from experts - at your own pace, anywhere"
+
+    - type: "book_showcase"
+      id: "ebooks-list-en"
+      content:
+        title: "Our Library"
+        subtitle: "Free and premium ebooks"
+        books:
+          - name: "SEO Guide 2026"
+            slug: "seo-guide-2026"
+            author: "Ivan Kovačević"
+            description: "Complete guide to SEO optimization in 2026. Covers technical aspects, content, link building, and advanced strategies."
+            isbn: "978-953-0000-01-1"
+            image_src: "/images/books/seo-guide-2026.jpg"
+            image_alt: "SEO Guide 2026 cover"
+            price: 29.00
+            currency: "EUR"
+            book_format: "EBook"
+            number_of_pages: 250
+            publisher: "TEJL Digital Publishing"
+            date_published: "2026-01-01"
+            language: "en"
+            file_format: "PDF, ePub, MOBI"
+            file_size: "15 MB"
+            aggregate_rating: 4.8
+            review_count: 156
+
+          - name: "Free Guide: Content Marketing 101"
+            slug: "content-marketing-101"
+            author: "TEJL Team"
+            description: "Introduction to content marketing for beginners. Learn basic concepts and strategies for creating content that attracts customers."
+            image_src: "/images/books/content-marketing-101.jpg"
+            image_alt: "Content Marketing 101 guide"
+            price: 0
+            is_free: true
+            currency: "EUR"
+            book_format: "EBook"
+            number_of_pages: 45
+            publisher: "TEJL Digital"
+            date_published: "2025-06-01"
+            language: "en"
+            file_format: "PDF"
+            file_size: "5 MB"
+            aggregate_rating: 4.5
+            review_count: 420
+
+    - type: "lead_magnet"
+      id: "ebooks-leadmagnet-en"
+      content:
+        title: "Download a free ebook!"
+        description: "Subscribe to our newsletter and immediately download the Content Marketing 101 guide completely free."
+        image: "/images/books/content-marketing-101.jpg"
+        button_text: "Download Free"
+        button_url: "#newsletter-signup"

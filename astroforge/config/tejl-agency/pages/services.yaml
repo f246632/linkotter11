@@ -1,0 +1,223 @@
+page_id: services
+tags:
+  - digital-marketing
+  - seo
+  - web-development
+
+hr:
+  slug: "usluge"
+  seo:
+    title: "Naše Usluge | TEJL Digital - SEO, Web Razvoj i Brendiranje"
+    description: "Profesionalne digitalne usluge: SEO optimizacija, web dizajn i razvoj, digitalni marketing i brendiranje. Pomažemo vašem poslovanju rasti online."
+    keywords:
+      - "SEO optimizacija"
+      - "web dizajn Zagreb"
+      - "digitalni marketing"
+      - "brendiranje"
+      - "web razvoj"
+
+  sections:
+    - type: hero
+      title: "Digitalne Usluge za Rast Vašeg Poslovanja"
+      subtitle: "Od SEO strategije do kompleksnih web rješenja - pomažemo vam postići mjerljive rezultate i dominirati u digitalnom prostoru."
+      cta:
+        text: "Zatražite Ponudu"
+        url: "/kontakt/"
+      cta_secondary:
+        text: "Pogledajte Portfolio"
+        url: "/portfolio/"
+      background_image: "/images/services-hero-bg.jpg"
+      overlay_opacity: 0.6
+
+    - type: services_grid
+      title: "Što Nudimo"
+      subtitle: "Sveobuhvatna digitalna rješenja prilagođena vašim potrebama"
+      services:
+        - title: "SEO Optimizacija"
+          description: "Sveobuhvatna SEO strategija za trajni organski rast. Tehnička optimizacija, content strategija i link building."
+          icon: "search"
+          features:
+            - "Tehnički SEO audit"
+            - "Keyword research i strategija"
+            - "On-page i off-page optimizacija"
+            - "Mjesečni izvještaji i analitika"
+          price: "Od 800 EUR/mjesečno"
+          cta:
+            text: "Saznaj više"
+            url: "#seo"
+
+        - title: "Web Dizajn i Razvoj"
+          description: "Moderni, brzi i SEO-optimizirani web stranice. Od landing pagea do kompleksnih e-commerce platformi."
+          icon: "code"
+          features:
+            - "Responzivni dizajn"
+            - "Custom CMS ili headless rješenja"
+            - "Performance optimizacija"
+            - "Integracije i API razvoj"
+          price: "Od 3.000 EUR/projekt"
+          cta:
+            text: "Saznaj više"
+            url: "#web-development"
+
+        - title: "Digitalni Marketing"
+          description: "Strategija digitalnog marketinga s mjerljivim rezultatima. Google Ads, Meta Ads, email marketing i content marketing."
+          icon: "megaphone"
+          features:
+            - "Paid advertising kampanje"
+            - "Social media marketing"
+            - "Email marketing automatizacija"
+            - "Conversion rate optimizacija"
+          price: "Od 1.500 EUR/mjesečno"
+          cta:
+            text: "Saznaj više"
+            url: "#digital-marketing"
+
+        - title: "Brendiranje i Identitet"
+          description: "Izgradnja snažnog brand identiteta koji vas razlikuje od konkurencije. Logo dizajn, brand strategija i vizualni identitet."
+          icon: "palette"
+          features:
+            - "Brand strategija i pozicioniranje"
+            - "Logo i vizualni identitet"
+            - "Brand guidelines"
+            - "Marketing materijali"
+          price: "Od 2.500 EUR/projekt"
+          cta:
+            text: "Saznaj više"
+            url: "#branding"
+
+    - type: process
+      title: "Naš Proces Rada"
+      subtitle: "Transparentan i strukturiran pristup svakom projektu"
+      steps:
+        - title: "Analiza i Strategija"
+          description: "Detaljno razumijevanje vaših ciljeva, konkurencije i tržišta. Kreiramo strategiju prilagođenu vašim potrebama."
+          icon: "chart-line"
+
+        - title: "Planiranje i Dizajn"
+          description: "Wireframes, mockupi i detaljni plan izvedbe. Sve odobravate prije početka razvoja."
+          icon: "pencil-ruler"
+
+        - title: "Implementacija"
+          description: "Razvoj, testiranje i optimizacija. Redovne demo prezentacije i komunikacija tijekom cijelog procesa."
+          icon: "cogs"
+
+        - title: "Lansiranje i Podrška"
+          description: "Pažljivo lansiranje, monitoring i kontinuirana optimizacija. Tu smo i nakon projekta."
+          icon: "rocket"
+
+    - type: cta_banner
+      title: "Spremni za Sljedeći Korak?"
+      description: "Razgovarajmo o vašem projektu i kako možemo pomoći vašem poslovanju rasti."
+      cta:
+        text: "Zatražite Besplatnu Konzultaciju"
+        url: "/kontakt/"
+      background_color: "primary"
+
+en:
+  slug: "services"
+  seo:
+    title: "Our Services | TEJL Digital - SEO, Web Development & Branding"
+    description: "Professional digital services: SEO optimization, web design and development, digital marketing and branding. We help your business grow online."
+    keywords:
+      - "SEO optimization"
+      - "web design Zagreb"
+      - "digital marketing"
+      - "branding"
+      - "web development"
+
+  sections:
+    - type: hero
+      title: "Digital Services for Your Business Growth"
+      subtitle: "From SEO strategy to complex web solutions - we help you achieve measurable results and dominate the digital space."
+      cta:
+        text: "Request a Quote"
+        url: "/en/contact/"
+      cta_secondary:
+        text: "View Portfolio"
+        url: "/en/portfolio/"
+      background_image: "/images/services-hero-bg.jpg"
+      overlay_opacity: 0.6
+
+    - type: services_grid
+      title: "What We Offer"
+      subtitle: "Comprehensive digital solutions tailored to your needs"
+      services:
+        - title: "SEO Optimization"
+          description: "Comprehensive SEO strategy for sustainable organic growth. Technical optimization, content strategy, and link building."
+          icon: "search"
+          features:
+            - "Technical SEO audit"
+            - "Keyword research and strategy"
+            - "On-page and off-page optimization"
+            - "Monthly reports and analytics"
+          price: "From 800 EUR/month"
+          cta:
+            text: "Learn more"
+            url: "#seo"
+
+        - title: "Web Design & Development"
+          description: "Modern, fast, and SEO-optimized websites. From landing pages to complex e-commerce platforms."
+          icon: "code"
+          features:
+            - "Responsive design"
+            - "Custom CMS or headless solutions"
+            - "Performance optimization"
+            - "Integrations and API development"
+          price: "From 3,000 EUR/project"
+          cta:
+            text: "Learn more"
+            url: "#web-development"
+
+        - title: "Digital Marketing"
+          description: "Digital marketing strategy with measurable results. Google Ads, Meta Ads, email marketing, and content marketing."
+          icon: "megaphone"
+          features:
+            - "Paid advertising campaigns"
+            - "Social media marketing"
+            - "Email marketing automation"
+            - "Conversion rate optimization"
+          price: "From 1,500 EUR/month"
+          cta:
+            text: "Learn more"
+            url: "#digital-marketing"
+
+        - title: "Branding & Identity"
+          description: "Building a strong brand identity that sets you apart from the competition. Logo design, brand strategy, and visual identity."
+          icon: "palette"
+          features:
+            - "Brand strategy and positioning"
+            - "Logo and visual identity"
+            - "Brand guidelines"
+            - "Marketing materials"
+          price: "From 2,500 EUR/project"
+          cta:
+            text: "Learn more"
+            url: "#branding"
+
+    - type: process
+      title: "Our Work Process"
+      subtitle: "Transparent and structured approach to every project"
+      steps:
+        - title: "Analysis & Strategy"
+          description: "Detailed understanding of your goals, competition, and market. We create a strategy tailored to your needs."
+          icon: "chart-line"
+
+        - title: "Planning & Design"
+          description: "Wireframes, mockups, and detailed implementation plan. You approve everything before development starts."
+          icon: "pencil-ruler"
+
+        - title: "Implementation"
+          description: "Development, testing, and optimization. Regular demo presentations and communication throughout the process."
+          icon: "cogs"
+
+        - title: "Launch & Support"
+          description: "Careful launch, monitoring, and continuous optimization. We're here even after the project."
+          icon: "rocket"
+
+    - type: cta_banner
+      title: "Ready for the Next Step?"
+      description: "Let's talk about your project and how we can help your business grow."
+      cta:
+        text: "Request a Free Consultation"
+        url: "/en/contact/"
+      background_color: "primary"

@@ -1,0 +1,159 @@
+---
+import { Calendar, MapPin, Clock, Users, Video, ExternalLink } from '@lucide/astro';
+
+const { id, title, subtitle, events, variant, show_past_events } = Astro.props;
+
+// Date formatting helper
+function formatDate(dateString: string, locale: string = 'hr-HR'): string {
+  const date = new Date(dateString);
+  return date.toLocaleDateString(locale, {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+
+// Time formatting helper
+function formatTime(dateString: string, locale: string = 'hr-HR'): string {
+  const date = new Date(dateString);
+  return date.toLocaleTimeString(locale, {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+// Check if event is in the past
+function isPastEvent(endDate: string): boolean {
+  return new Date(endDate) < new Date();
+}
+
+// Determine if event is virtual/online
+function isVirtualEvent(event: any): boolean {
+  return event.event_mode === 'online' || (event.event_mode === 'mixed' && !event.venue);
+}
+---
+<section id={id} class="event-listing-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    {title && <h2 class="section-title">{title}</h2>}
+    {subtitle && <p class="section-subtitle">{subtitle}</p>}
+
+    <div class="event-list">
+      {events && events.map((event: any) => {
+        const past = isPastEvent(event.end_date || event.start_date);
+        if (!show_past_events && past) return null;
+
+        const isVirtual = isVirtualEvent(event);
+
+        return (
+          <article
+            class={`event-card ${past ? 'event-past' : ''} ${event.is_featured ? 'event-featured' : ''}`}
+            itemscope
+            itemtype="https://schema.org/Event"
+          >
+            {event.image_src && (
+              <div class="event-image-wrapper">
+                <img
+                  src={event.image_src}
+                  alt={event.image_alt || event.name}
+                  class="event-image"
+                  loading="lazy"
+                  itemprop="image"
+                />
+                {event.event_type && (
+                  <span class="event-type-badge">{event.event_type}</span>
+                )}
+              </div>
+            )}
+
+            <div class="event-content">
+              <div class="event-meta">
+                <meta itemprop="startDate" content={event.start_date} />
+                <div class="event-date">
+                  <Calendar size={16} />
+                  <span>{formatDate(event.start_date)}</span>
+                </div>
+
+                <div class="event-time">
+                  <Clock size={16} />
+                  <span>{formatTime(event.start_date)}</span>
+                  {event.end_date && (
+                    <>
+                      <span> - </span>
+                      <span>{formatTime(event.end_date)}</span>
+                    </>
+                  )}
+                </div>
+                <meta itemprop="endDate" content={event.end_date || event.start_date} />
+              </div>
+
+              <h3 class="event-title" itemprop="name">
+                {event.detail_url ? (
+                  <a href={event.detail_url}>{event.name}</a>
+                ) : (
+                  <span>{event.name}</span>
+                )}
+              </h3>
+
+              {event.description && (
+                <p class="event-description" itemprop="description">{event.description}</p>
+              )}
+
+              <div class="event-location" itemprop="location" itemscope itemtype={isVirtual ? 'https://schema.org/VirtualLocation' : 'https://schema.org/Place'}>
+                {isVirtual ? (
+                  <>
+                    <Video size={16} />
+                    <span itemprop="name">{event.virtual_location?.platform || 'Online'}</span>
+                    {event.virtual_url && (
+                      <a href={event.virtual_url} target="_blank" rel="noopener" itemprop="url">
+                        <ExternalLink size={14} />
+                      </a>
+                    )}
+                  </>
+                ) : event.venue ? (
+                  <>
+                    <MapPin size={16} />
+                    <span itemprop="name">{event.venue.name}</span>
+                    {event.venue.address && (
+                      <span itemprop="address">, {event.venue.address}</span>
+                    )}
+                    {event.venue.city && (
+                      <span>, {event.venue.city}</span>
+                    )}
+                  </>
+                ) : null}
+              </div>
+
+              {event.max_attendees && (
+                <div class="event-capacity">
+                  <Users size={16} />
+                  <span>{event.available_spots || event.max_attendees} spots available</span>
+                </div>
+              )}
+
+              <div class="event-actions">
+                {event.registration_url && !past && (
+                  <a href={event.registration_url} class="btn btn-primary btn-register">
+                    Register Now
+                  </a>
+                )}
+                {event.detail_url && (
+                  <a href={event.detail_url} class="btn btn-secondary btn-details">
+                    View Details
+                  </a>
+                )}
+              </div>
+
+              {event.organizer && (
+                <div class="event-organizer" itemprop="organizer" itemscope itemtype="https://schema.org/Organization">
+                  <span>Organized by: </span>
+                  <span itemprop="name">{event.organizer}</span>
+                </div>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

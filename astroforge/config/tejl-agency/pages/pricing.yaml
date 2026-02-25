@@ -1,0 +1,309 @@
+page_id: "pricing"
+
+hr:
+  slug: "cijene"
+  seo:
+    title: "Cijene Usluga - TEJL Digital | SEO, Web Dizajn, Marketing"
+    meta_description: "Transparentne cijene digitalnih usluga. Pogledajte naše pakete za SEO optimizaciju, web dizajn i digitalni marketing."
+    og_image: "/images/og-pricing.jpg"
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "Cijene"
+
+    - type: "page_header"
+      id: "pricing-header-hr"
+      content:
+        title: "Cijene usluga"
+        subtitle: "Transparentne cijene bez skrivenih troškova"
+        description: "Svaki projekt je jedinstven. Ove cijene služe kao orijentir - kontaktirajte nas za prilagođenu ponudu."
+
+    - type: "service_grid"
+      id: "seo-pricing-hr"
+      content:
+        title: "SEO Paketi"
+        subtitle: "Povećajte organsku vidljivost"
+        services:
+          - name: "SEO Starter"
+            slug: "seo-starter"
+            description: "Za manje tvrtke koje žele započeti s SEO-om"
+            icon: "search"
+            price:
+              amount: 500
+              currency: "EUR"
+              unit: "/mjesečno"
+            features:
+              - "Analiza ključnih riječi"
+              - "On-page optimizacija (do 10 stranica)"
+              - "Tehnička SEO revizija"
+              - "Mjesečno izvještavanje"
+            cta_text: "Zatražite ponudu"
+            cta_url: "/kontakt/?usluga=seo-starter"
+          - name: "SEO Professional"
+            slug: "seo-professional"
+            description: "Optimalno za srednje tvrtke"
+            icon: "trending-up"
+            price:
+              amount: 800
+              currency: "EUR"
+              unit: "/mjesečno"
+            features:
+              - "Sve iz Starter paketa"
+              - "Link building strategija"
+              - "Content strategija"
+              - "Konkurentska analiza"
+              - "Tjedni check-in pozivi"
+            cta_text: "Najpopularnije"
+            cta_url: "/kontakt/?usluga=seo-professional"
+          - name: "SEO Enterprise"
+            slug: "seo-enterprise"
+            description: "Za velike organizacije"
+            icon: "zap"
+            price:
+              amount: 1500
+              currency: "EUR"
+              unit: "/mjesečno"
+            features:
+              - "Sve iz Professional paketa"
+              - "Dedicirani SEO menadžer"
+              - "Prilagođena strategija"
+              - "A/B testiranje"
+              - "24/7 podrška"
+            cta_text: "Kontaktirajte nas"
+            cta_url: "/kontakt/?usluga=seo-enterprise"
+
+    - type: "service_grid"
+      id: "web-pricing-hr"
+      content:
+        title: "Web Dizajn i Razvoj"
+        subtitle: "Moderni, brzi web"
+        services:
+          - name: "Landing Page"
+            slug: "landing-page"
+            description: "Jedna stranica za promociju"
+            icon: "layout"
+            price:
+              amount: 1500
+              currency: "EUR"
+              unit: "od"
+            features:
+              - "Responzivan dizajn"
+              - "SEO optimizirana"
+              - "Kontakt forma"
+              - "Analitika"
+            cta_text: "Zatražite ponudu"
+            cta_url: "/kontakt/?usluga=landing-page"
+          - name: "Poslovni Web"
+            slug: "poslovni-web"
+            description: "Kompletan poslovni web"
+            icon: "globe"
+            price:
+              amount: 3000
+              currency: "EUR"
+              unit: "od"
+            features:
+              - "Do 10 stranica"
+              - "CMS sustav"
+              - "Blog integracija"
+              - "SEO optimizacija"
+              - "2 mjeseca podrške"
+            cta_text: "Najpopularnije"
+            cta_url: "/kontakt/?usluga=poslovni-web"
+          - name: "E-commerce"
+            slug: "ecommerce"
+            description: "Online trgovina"
+            icon: "shopping-cart"
+            price:
+              amount: 5000
+              currency: "EUR"
+              unit: "od"
+            features:
+              - "WooCommerce/Shopify"
+              - "Upravljanje proizvodima"
+              - "Plaćanje karticama"
+              - "Integracija dostave"
+              - "3 mjeseca podrške"
+            cta_text: "Kontaktirajte nas"
+            cta_url: "/kontakt/?usluga=ecommerce"
+
+    - type: "faq"
+      id: "pricing-faq-hr"
+      content:
+        title: "Često postavljana pitanja o cijenama"
+        questions:
+          - question: "Zašto su cijene prikazane kao 'od'?"
+            answer: "Svaki projekt je jedinstven. Konačna cijena ovisi o kompleksnosti, broju stranica, potrebnim funkcionalnostima i roku izrade. Kontaktirajte nas za besplatnu procjenu."
+          - question: "Nudite li popuste za dugoročnu suradnju?"
+            answer: "Da! Klijenti koji potpišu godišnji ugovor za SEO dobivaju 2 mjeseca besplatno. Za web projekte nudimo pakete održavanja s popustom."
+          - question: "Koji su načini plaćanja?"
+            answer: "Prihvaćamo bankovna plaćanja, kartice i PayPal. Za veće projekte nudimo plaćanje u ratama (30% avans, 70% po isporuci)."
+          - question: "Što ako nisam zadovoljan rezultatima?"
+            answer: "Vjerujemo u naš rad. Ako u prva 3 mjeseca SEO suradnje ne vidite mjerljive pomake, vratit ćemo vam novac za zadnji mjesec."
+
+    - type: "call_to_action_banner"
+      id: "pricing-cta-hr"
+      content:
+        variant: "centered"
+        title: "Trebate prilagođenu ponudu? Kontaktirajte nas za besplatnu konzultaciju."
+        button:
+          type: "primary"
+          text: "Besplatna konzultacija"
+          url: "/kontakt/"
+
+en:
+  slug: "pricing"
+  seo:
+    title: "Service Pricing - TEJL Digital | SEO, Web Design, Marketing"
+    meta_description: "Transparent digital service pricing. View our packages for SEO optimization, web design and digital marketing."
+    og_image: "/images/og-pricing.jpg"
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "Pricing"
+
+    - type: "page_header"
+      id: "pricing-header-en"
+      content:
+        title: "Service Pricing"
+        subtitle: "Transparent pricing with no hidden fees"
+        description: "Every project is unique. These prices serve as a guide - contact us for a customized quote."
+
+    - type: "service_grid"
+      id: "seo-pricing-en"
+      content:
+        title: "SEO Packages"
+        subtitle: "Increase organic visibility"
+        services:
+          - name: "SEO Starter"
+            slug: "seo-starter"
+            description: "For smaller companies starting with SEO"
+            icon: "search"
+            price:
+              amount: 500
+              currency: "EUR"
+              unit: "/month"
+            features:
+              - "Keyword analysis"
+              - "On-page optimization (up to 10 pages)"
+              - "Technical SEO audit"
+              - "Monthly reporting"
+            cta_text: "Request quote"
+            cta_url: "/en/contact/?service=seo-starter"
+          - name: "SEO Professional"
+            slug: "seo-professional"
+            description: "Optimal for medium businesses"
+            icon: "trending-up"
+            price:
+              amount: 800
+              currency: "EUR"
+              unit: "/month"
+            features:
+              - "Everything in Starter"
+              - "Link building strategy"
+              - "Content strategy"
+              - "Competitor analysis"
+              - "Weekly check-in calls"
+            cta_text: "Most Popular"
+            cta_url: "/en/contact/?service=seo-professional"
+          - name: "SEO Enterprise"
+            slug: "seo-enterprise"
+            description: "For large organizations"
+            icon: "zap"
+            price:
+              amount: 1500
+              currency: "EUR"
+              unit: "/month"
+            features:
+              - "Everything in Professional"
+              - "Dedicated SEO manager"
+              - "Custom strategy"
+              - "A/B testing"
+              - "24/7 support"
+            cta_text: "Contact us"
+            cta_url: "/en/contact/?service=seo-enterprise"
+
+    - type: "service_grid"
+      id: "web-pricing-en"
+      content:
+        title: "Web Design & Development"
+        subtitle: "Modern, fast websites"
+        services:
+          - name: "Landing Page"
+            slug: "landing-page"
+            description: "Single page for promotion"
+            icon: "layout"
+            price:
+              amount: 1500
+              currency: "EUR"
+              unit: "from"
+            features:
+              - "Responsive design"
+              - "SEO optimized"
+              - "Contact form"
+              - "Analytics"
+            cta_text: "Request quote"
+            cta_url: "/en/contact/?service=landing-page"
+          - name: "Business Website"
+            slug: "business-web"
+            description: "Complete business website"
+            icon: "globe"
+            price:
+              amount: 3000
+              currency: "EUR"
+              unit: "from"
+            features:
+              - "Up to 10 pages"
+              - "CMS system"
+              - "Blog integration"
+              - "SEO optimization"
+              - "2 months support"
+            cta_text: "Most Popular"
+            cta_url: "/en/contact/?service=business-web"
+          - name: "E-commerce"
+            slug: "ecommerce"
+            description: "Online store"
+            icon: "shopping-cart"
+            price:
+              amount: 5000
+              currency: "EUR"
+              unit: "from"
+            features:
+              - "WooCommerce/Shopify"
+              - "Product management"
+              - "Card payments"
+              - "Shipping integration"
+              - "3 months support"
+            cta_text: "Contact us"
+            cta_url: "/en/contact/?service=ecommerce"
+
+    - type: "faq"
+      id: "pricing-faq-en"
+      content:
+        title: "Frequently Asked Questions About Pricing"
+        questions:
+          - question: "Why are prices shown as 'from'?"
+            answer: "Every project is unique. Final price depends on complexity, number of pages, required features, and timeline. Contact us for a free estimate."
+          - question: "Do you offer discounts for long-term collaboration?"
+            answer: "Yes! Clients who sign annual SEO contracts get 2 months free. For web projects, we offer discounted maintenance packages."
+          - question: "What payment methods do you accept?"
+            answer: "We accept bank transfers, cards, and PayPal. For larger projects, we offer installment payments (30% deposit, 70% on delivery)."
+          - question: "What if I'm not satisfied with the results?"
+            answer: "We believe in our work. If you don't see measurable improvements in the first 3 months of SEO collaboration, we'll refund your last month."
+
+    - type: "call_to_action_banner"
+      id: "pricing-cta-en"
+      content:
+        variant: "centered"
+        title: "Need a custom quote? Contact us for a free consultation."
+        button:
+          type: "primary"
+          text: "Free consultation"
+          url: "/en/contact/"

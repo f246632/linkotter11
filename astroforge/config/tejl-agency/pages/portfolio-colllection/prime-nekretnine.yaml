@@ -1,0 +1,160 @@
+# Portfolio: Prime Nekretnine - Real Estate Agency
+portfolio_id: prime-nekretnine
+category_id: web
+completion_date: "2025-02-15"
+
+hr:
+  slug: prime-nekretnine
+  title: "Prime Nekretnine - Web Platforma za Agenciju Nekretnina"
+  short_description: "Moderna platforma za agenciju nekretnina s naprednim pretraživanjem, virtualnim turama i CRM integracijom."
+  client: "Prime Nekretnine d.o.o."
+  industry: "Nekretnine"
+  featured_image: /images/portfolio/prime-nekretnine-hero.jpg
+  featured_image_alt: "Prime Nekretnine web platforma"
+  services:
+    - "Web dizajn"
+    - "Web razvoj"
+    - "SEO optimizacija"
+    - "CRM integracija"
+  technologies:
+    - "Astro"
+    - "React"
+    - "Algolia"
+    - "Matterport"
+    - "Salesforce"
+  results:
+    - metric: "Kvalificirani upiti"
+      value: "+220%"
+    - metric: "Prosječno vrijeme prodaje"
+      value: "-35%"
+    - metric: "Organski promet"
+      value: "+180%"
+  content: |
+    ## O projektu
+
+    Prime Nekretnine je premium agencija specijalizirana za luksuzne nekretnine u Zagrebu i na obali. Trebali su web platformu koja će privući zahtjevnu klijentelu i olakšati prodajni proces.
+
+    ## Izazov
+
+    - Zastarjeli web s lošim pretraživanjem
+    - Fotografije niske kvalitete
+    - Upiti često nekvalificirani (samo gledači)
+    - Agenti gubili vrijeme na ručno ažuriranje
+
+    ## Rješenje
+
+    Razvili smo elegantnu platformu:
+
+    **Prezentacija nekretnina:**
+    - Profesionalne fotografije u galeriji
+    - Matterport virtualne ture
+    - Interaktivne karte s okolinom
+    - Video drone snimke
+
+    **Napredno pretraživanje:**
+    - Algolia instant search
+    - Filteri: cijena, lokacija, tip, površina
+    - Spremljene pretrage s obavijestima
+    - Karta s pinovima
+
+    **CRM integracija:**
+    - Salesforce sync za kontakte
+    - Lead scoring na temelju ponašanja
+    - Automatski follow-up
+    - Agent dashboard
+
+    **SEO za nekretnine:**
+    - Stranica za svaku nekretninu
+    - Strukturirani podaci (RealEstateListing)
+    - Lokacijske landing stranice
+
+    ## Rezultati
+
+    U 6 mjeseci:
+    - Kvalificirani upiti porasli za 220%
+    - Prosječno vrijeme prodaje smanjeno s 90 na 58 dana
+    - Organski promet porastao za 180%
+    - #1 za "luksuzne nekretnine Zagreb"
+
+    Prime sada prima upite iz cijele Europe za hrvatske nekretnine.
+  live_url: "https://prime-nekretnine.hr"
+  seo_title: "Prime Nekretnine - Real Estate Web Platform Case Study | TEJL"
+  seo_description: "Kako smo razvili platformu za luksuzne nekretnine. 220% više kvalificiranih upita i 35% brža prodaja."
+
+en:
+  slug: prime-realestate
+  title: "Prime Real Estate - Real Estate Agency Web Platform"
+  short_description: "Modern platform for real estate agency with advanced search, virtual tours, and CRM integration."
+  client: "Prime Nekretnine d.o.o."
+  industry: "Real Estate"
+  featured_image: /images/portfolio/prime-nekretnine-hero.jpg
+  featured_image_alt: "Prime Real Estate web platform"
+  services:
+    - "Web design"
+    - "Web development"
+    - "SEO optimization"
+    - "CRM integration"
+  technologies:
+    - "Astro"
+    - "React"
+    - "Algolia"
+    - "Matterport"
+    - "Salesforce"
+  results:
+    - metric: "Qualified leads"
+      value: "+220%"
+    - metric: "Average sale time"
+      value: "-35%"
+    - metric: "Organic traffic"
+      value: "+180%"
+  content: |
+    ## About the Project
+
+    Prime Real Estate is a premium agency specializing in luxury properties in Zagreb and on the coast. They needed a web platform to attract discerning clientele and streamline the sales process.
+
+    ## Challenge
+
+    - Outdated website with poor search
+    - Low-quality photos
+    - Inquiries often unqualified (just lookers)
+    - Agents wasting time on manual updates
+
+    ## Solution
+
+    We developed an elegant platform:
+
+    **Property presentation:**
+    - Professional photos in gallery
+    - Matterport virtual tours
+    - Interactive maps with surroundings
+    - Drone video footage
+
+    **Advanced search:**
+    - Algolia instant search
+    - Filters: price, location, type, area
+    - Saved searches with notifications
+    - Map with pins
+
+    **CRM integration:**
+    - Salesforce sync for contacts
+    - Lead scoring based on behavior
+    - Automatic follow-up
+    - Agent dashboard
+
+    **Real Estate SEO:**
+    - Page for each property
+    - Structured data (RealEstateListing)
+    - Location landing pages
+
+    ## Results
+
+    In 6 months:
+    - Qualified leads increased by 220%
+    - Average sale time reduced from 90 to 58 days
+    - Organic traffic increased by 180%
+    - #1 for "luxury real estate Zagreb"
+
+    Prime now receives inquiries from all over Europe for Croatian properties.
+  live_url: "https://prime-nekretnine.hr"
+  seo_title: "Prime Real Estate - Web Platform Case Study | TEJL"
+  seo_description: "How we developed a platform for luxury real estate. 220% more qualified leads and 35% faster sales."

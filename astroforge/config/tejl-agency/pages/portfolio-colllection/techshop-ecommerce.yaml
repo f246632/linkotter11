@@ -1,0 +1,122 @@
+# Portfolio: TechShop E-commerce
+portfolio_id: techshop-ecommerce
+category_id: web
+completion_date: "2025-06-10"
+
+hr:
+  slug: techshop-ecommerce
+  title: "TechShop - E-commerce Web Trgovina Elektronike"
+  short_description: "Kompletna web trgovina elektronike s naprednim filtriranjem, pregledom i SEO optimizacijom."
+  client: "TechShop d.o.o."
+  industry: "E-commerce / Maloprodaja"
+  featured_image: /images/portfolio/techshop-hero.jpg
+  featured_image_alt: "TechShop e-commerce web stranica"
+  services:
+    - "E-commerce dizajn"
+    - "WooCommerce razvoj"
+    - "SEO optimizacija"
+    - "Integracije plaćanja"
+  technologies:
+    - "WooCommerce"
+    - "Custom tema"
+    - "Elasticsearch"
+    - "CorvusPay integracija"
+  results:
+    - metric: "Rast prodaje"
+      value: "+320%"
+    - metric: "Konverzijska stopa"
+      value: "3.8%"
+    - metric: "Organski promet"
+      value: "+450%"
+  content: |
+    ## O projektu
+
+    TechShop je hrvatska web trgovina elektronike. Klijent je želio migrirati sa zastarjele platforme na moderno, brzo i SEO-optimizirano rješenje.
+
+    ## Izazov
+
+    - Stara platforma bila je spora (10+ sekundi učitavanja)
+    - Lošo iskustvo na mobitelima
+    - Nema SEO strukture za 3000+ proizvoda
+    - Komplicirano plaćanje
+
+    ## Rješenje
+
+    Razvili smo custom WooCommerce rješenje s:
+    - Elasticsearch pretraživanjem (instant rezultati)
+    - Naprednim filtriranjem po karakteristikama
+    - Schema.org markup za sve proizvode
+    - CorvusPay integracija za kartično plaćanje
+    - Optimiziranim slikama i lazy loadingom
+
+    ## Rezultati
+
+    U prvih 12 mjeseci:
+    - 320% rast ukupne prodaje
+    - Konverzija porasla na 3.8% (industrija: ~2%)
+    - 450% više organskog prometa
+    - Vrijeme učitavanja: 2.1 sekunde (s 10+)
+
+    TechShop je sada jedna od vodećih online trgovina elektronike u Hrvatskoj.
+  live_url: "https://techshop.tejl.hr"
+  seo_title: "TechShop E-commerce - Case Study Web Trgovine | TEJL Digital"
+  seo_description: "Kako smo kreirali e-commerce za TechShop s 320% rastom prodaje. WooCommerce, SEO, integracije."
+
+en:
+  slug: techshop-ecommerce
+  title: "TechShop - Electronics E-commerce Store"
+  short_description: "Complete electronics web store with advanced filtering, reviews, and SEO optimization."
+  client: "TechShop d.o.o."
+  industry: "E-commerce / Retail"
+  featured_image: /images/portfolio/techshop-hero.jpg
+  featured_image_alt: "TechShop e-commerce website"
+  services:
+    - "E-commerce design"
+    - "WooCommerce development"
+    - "SEO optimization"
+    - "Payment integrations"
+  technologies:
+    - "WooCommerce"
+    - "Custom theme"
+    - "Elasticsearch"
+    - "CorvusPay integration"
+  results:
+    - metric: "Sales growth"
+      value: "+320%"
+    - metric: "Conversion rate"
+      value: "3.8%"
+    - metric: "Organic traffic"
+      value: "+450%"
+  content: |
+    ## About the Project
+
+    TechShop is a Croatian electronics web store. The client wanted to migrate from an outdated platform to a modern, fast, and SEO-optimized solution.
+
+    ## Challenge
+
+    - Old platform was slow (10+ seconds loading)
+    - Poor mobile experience
+    - No SEO structure for 3000+ products
+    - Complicated checkout
+
+    ## Solution
+
+    We developed a custom WooCommerce solution with:
+    - Elasticsearch search (instant results)
+    - Advanced filtering by characteristics
+    - Schema.org markup for all products
+    - CorvusPay integration for card payments
+    - Optimized images and lazy loading
+
+    ## Results
+
+    In the first 12 months:
+    - 320% growth in total sales
+    - Conversion increased to 3.8% (industry: ~2%)
+    - 450% more organic traffic
+    - Loading time: 2.1 seconds (from 10+)
+
+    TechShop is now one of the leading online electronics stores in Croatia.
+  live_url: "https://techshop.tejl.hr"
+  seo_title: "TechShop E-commerce - Web Store Case Study | TEJL Digital"
+  seo_description: "How we created e-commerce for TechShop with 320% sales growth. WooCommerce, SEO, integrations."

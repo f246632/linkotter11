@@ -1,0 +1,59 @@
+# Authors listing page with collection configuration
+page_id: "authors"
+
+# Collection configuration (merged from collections/authors/_collection.yaml)
+collection_type: authors
+schema_type: Person
+
+# URL prefixes per language
+url_config:
+  hr:
+    prefix: autor
+  en:
+    prefix: author
+
+# Pagination - disabled for authors (use generate_index_page instead)
+pagination:
+  enabled: false
+  items_per_page: 12
+
+# Layout templates
+item_layout: author
+listing_layout: authors-index
+
+# Breadcrumb labels
+breadcrumb_labels:
+  hr:
+    home: Početna
+    authors: Autori
+  en:
+    home: Home
+    authors: Authors
+
+hr:
+  slug: "autor"
+  seo:
+    title: "Autori - TEJL Digital Blog"
+    meta_description: "Upoznajte autore TEJL bloga. Stručnjaci za SEO, web razvoj i digitalni marketing."
+
+  sections:
+    - type: "page_header"
+      id: "authors-header-hr"
+      content:
+        title: "Naši autori"
+        subtitle: "Stručnjaci koji dijele svoje znanje"
+        description: "Upoznajte tim stručnjaka iza TEJL bloga."
+
+en:
+  slug: "author"
+  seo:
+    title: "Authors - TEJL Digital Blog"
+    meta_description: "Meet the authors of the TEJL blog. Experts in SEO, web development, and digital marketing."
+
+  sections:
+    - type: "page_header"
+      id: "authors-header-en"
+      content:
+        title: "Our Authors"
+        subtitle: "Experts sharing their knowledge"
+        description: "Meet the team of experts behind the TEJL blog."

@@ -1,0 +1,289 @@
+# Product: Content Calendar Template - RICH PRODUCT PAGE
+product_id: content-calendar-template
+category_id: templates
+date_published: "2025-11-15"
+
+# Product details
+sku: "TEJL-TPL-001"
+brand: "TEJL Digital"
+product_type: digital
+
+hr:
+  slug: content-calendar-template
+  title: "Content Calendar Template"
+  excerpt: "Profesionalni predložak za planiranje i praćenje sadržaja."
+
+  description: |
+    Profesionalni predložak za planiranje sadržaja na društvenim mrežama i blogu.
+
+    **Što dobivate:**
+    - Excel/Google Sheets predložak
+    - Godišnji kalendar objava
+    - Praćenje performansi
+    - Banka ideja za sadržaj
+    - Video tutorial za korištenje
+
+  content: |
+    ## Organizirajte Svoj Content Marketing
+
+    Kaotično objavljivanje sadržaja je prošlost. S našim Content Calendar Template
+    imate potpunu kontrolu nad svojom content strategijom.
+
+    ### Što Je Uključeno
+
+    **1. Glavni Kalendar (12 mjeseci)**
+    - Pregled svih planiranih objava
+    - Oznake za platforme (Instagram, Facebook, LinkedIn, Blog)
+    - Status praćenje (Draft, Scheduled, Published)
+    - Automatski podsjetnici
+
+    **2. Content Banka**
+    - 100+ ideja za postove po industriji
+    - Sezonski sadržaj kalendar
+    - Hashtag kolekcije
+    - Caption predlošci
+
+    **3. Analytics Dashboard**
+    - Praćenje engagement rate-a
+    - Best performing content analiza
+    - Optimal posting times
+    - ROI kalkulacija
+
+    **4. Workflow Šablone**
+    - Content brief template
+    - Approval proces
+    - Brand voice guide
+    - Visual style guide
+
+    ## Savršeno Za
+
+    - **Social Media Managere** koji žele uštedjeti vrijeme
+    - **Content Kreatore** koji trebaju organizaciju
+    - **Marketing Timove** s više članova
+    - **Freelancere** koji rade s više klijenata
+
+    ## Bonus Materijali
+
+    - 30-minutni video vodič
+    - Monthly review checklist
+    - Quarterly planning worksheet
+
+  featured_image: /images/products/content-calendar.jpg
+  featured_image_alt: "Content Calendar Template"
+
+  price: 29.00
+  currency: "EUR"
+  availability: InStock
+  delivery_info: "Instant download - Excel i Google Sheets"
+
+  gallery:
+    - image: /images/products/calendar-1.jpg
+      alt: "Glavni kalendar pregled"
+    - image: /images/products/calendar-2.jpg
+      alt: "Content banka"
+    - image: /images/products/calendar-3.jpg
+      alt: "Analytics dashboard"
+
+  features:
+    - title: "12-Mjesečni Pregled"
+      description: "Planirajte cijelu godinu unaprijed"
+      icon: "calendar"
+    - title: "Multi-Platform"
+      description: "Instagram, Facebook, LinkedIn, TikTok"
+      icon: "share-2"
+    - title: "Content Banka"
+      description: "100+ ideja za postove"
+      icon: "lightbulb"
+    - title: "Analytics"
+      description: "Pratite performanse"
+      icon: "bar-chart"
+    - title: "Video Tutorial"
+      description: "30 min vodič za početak"
+      icon: "play-circle"
+    - title: "Timski Rad"
+      description: "Collaboration features"
+      icon: "users"
+
+  aggregate_rating:
+    rating_value: 4.9
+    review_count: 234
+    best_rating: 5
+
+  reviews:
+    - author: "Maja T."
+      role: "Social Media Manager"
+      rating: 5
+      text: "Koristim ovaj template svaki dan. Uštedio mi je najmanje 5 sati tjedno!"
+      date: "2025-12-01"
+    - author: "Luka B."
+      role: "Content Creator"
+      rating: 5
+      text: "Content banka je zlata vrijedna. Nikad više nemam writer's block."
+      date: "2025-11-28"
+
+  faq:
+    - question: "U kojem formatu dolazi?"
+      answer: "Dobivate i Excel (.xlsx) i Google Sheets verziju. Obje su potpuno funkcionalne."
+    - question: "Mogu li prilagoditi template?"
+      answer: "Apsolutno! Template je potpuno prilagodljiv vašim potrebama."
+    - question: "Je li prikladan za agencije?"
+      answer: "Da, imamo i agencijsku verziju s multi-client supportom. Kontaktirajte nas za više."
+
+  related_products:
+    - seo-audit-toolkit
+    - social-media-graphics-pack
+    - tejl-hoodie
+
+  cta:
+    title: "Organizirajte svoj content"
+    button_text: "Kupi za 29 €"
+    button_url: "#buy"
+
+  seo_title: "Content Calendar Template - Planirajte Sadržaj | TEJL Digital"
+  seo_description: "Profesionalni content calendar template. Excel i Google Sheets. 100+ ideja za postove. Samo 29€."
+
+  tags:
+    - template
+    - content-marketing
+    - social-media
+    - planiranje
+
+en:
+  slug: content-calendar-template
+  title: "Content Calendar Template"
+  excerpt: "Professional template for content planning and tracking."
+
+  description: |
+    Professional template for planning content on social media and blog.
+
+    **What you get:**
+    - Excel/Google Sheets template
+    - Annual posting calendar
+    - Performance tracking
+    - Content idea bank
+    - Video tutorial for usage
+
+  content: |
+    ## Organize Your Content Marketing
+
+    Chaotic content publishing is a thing of the past. With our Content Calendar Template
+    you have complete control over your content strategy.
+
+    ### What's Included
+
+    **1. Main Calendar (12 months)**
+    - Overview of all planned posts
+    - Platform labels (Instagram, Facebook, LinkedIn, Blog)
+    - Status tracking (Draft, Scheduled, Published)
+    - Automatic reminders
+
+    **2. Content Bank**
+    - 100+ post ideas by industry
+    - Seasonal content calendar
+    - Hashtag collections
+    - Caption templates
+
+    **3. Analytics Dashboard**
+    - Engagement rate tracking
+    - Best performing content analysis
+    - Optimal posting times
+    - ROI calculation
+
+    **4. Workflow Templates**
+    - Content brief template
+    - Approval process
+    - Brand voice guide
+    - Visual style guide
+
+    ## Perfect For
+
+    - **Social Media Managers** who want to save time
+    - **Content Creators** who need organization
+    - **Marketing Teams** with multiple members
+    - **Freelancers** working with multiple clients
+
+    ## Bonus Materials
+
+    - 30-minute video guide
+    - Monthly review checklist
+    - Quarterly planning worksheet
+
+  featured_image: /images/products/content-calendar.jpg
+  featured_image_alt: "Content Calendar Template"
+
+  price: 29.00
+  currency: "EUR"
+  availability: InStock
+  delivery_info: "Instant download - Excel and Google Sheets"
+
+  gallery:
+    - image: /images/products/calendar-1.jpg
+      alt: "Main calendar overview"
+    - image: /images/products/calendar-2.jpg
+      alt: "Content bank"
+    - image: /images/products/calendar-3.jpg
+      alt: "Analytics dashboard"
+
+  features:
+    - title: "12-Month Overview"
+      description: "Plan the entire year ahead"
+      icon: "calendar"
+    - title: "Multi-Platform"
+      description: "Instagram, Facebook, LinkedIn, TikTok"
+      icon: "share-2"
+    - title: "Content Bank"
+      description: "100+ post ideas"
+      icon: "lightbulb"
+    - title: "Analytics"
+      description: "Track performance"
+      icon: "bar-chart"
+    - title: "Video Tutorial"
+      description: "30 min getting started guide"
+      icon: "play-circle"
+    - title: "Team Work"
+      description: "Collaboration features"
+      icon: "users"
+
+  aggregate_rating:
+    rating_value: 4.9
+    review_count: 234
+    best_rating: 5
+
+  reviews:
+    - author: "Maya T."
+      role: "Social Media Manager"
+      rating: 5
+      text: "I use this template every day. It saved me at least 5 hours a week!"
+      date: "2025-12-01"
+    - author: "Luke B."
+      role: "Content Creator"
+      rating: 5
+      text: "The content bank is worth its weight in gold. Never have writer's block anymore."
+      date: "2025-11-28"
+
+  faq:
+    - question: "What format does it come in?"
+      answer: "You get both Excel (.xlsx) and Google Sheets versions. Both are fully functional."
+    - question: "Can I customize the template?"
+      answer: "Absolutely! The template is fully customizable to your needs."
+    - question: "Is it suitable for agencies?"
+      answer: "Yes, we also have an agency version with multi-client support. Contact us for more."
+
+  related_products:
+    - seo-audit-toolkit
+    - social-media-graphics-pack
+    - tejl-hoodie
+
+  cta:
+    title: "Organize your content"
+    button_text: "Buy for €29"
+    button_url: "#buy"
+
+  seo_title: "Content Calendar Template - Plan Your Content | TEJL Digital"
+  seo_description: "Professional content calendar template. Excel and Google Sheets. 100+ post ideas. Only €29."
+
+  tags:
+    - template
+    - content-marketing
+    - social-media
+    - planning

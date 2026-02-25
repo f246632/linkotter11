@@ -1,0 +1,95 @@
+# Blog Post: Web Dizajn Trendovi
+date_published: "2026-01-12"
+date_modified: "2026-01-12"
+post_type: article
+is_featured: false
+is_draft: false
+category_id: web-development
+
+hr:
+  slug: web-dizajn-trendovi-2026
+  title: "Web Dizajn Trendovi za 2026: Što Očekivati"
+  excerpt: "Otkrijte najvažnije trendove u web dizajnu za 2026. godinu - od AI personalizacije do dark mode-a i mikro animacija."
+  featured_image: /images/blog/web-design-trends.jpg
+  featured_image_alt: "Web dizajn trendovi 2026"
+  author: nikola-milovic
+  tags:
+    - web-dizajn
+    - trendovi
+    - ui-ux
+  content: |
+    ## Uvod
+
+    Web dizajn se neprestano razvija. U 2026. vidimo pomak prema personaliziranim iskustvima i performansama.
+
+    ## Ključni trendovi
+
+    ### 1. AI-Powered Personalizacija
+    Stranice koje se prilagođavaju ponašanju korisnika u realnom vremenu.
+
+    ### 2. Dark Mode kao Standard
+    Više nije opcija - očekuje se podrška za oba načina prikaza.
+
+    ### 3. Mikro Animacije
+    Suptilne animacije koje poboljšavaju UX bez usporavanja stranice.
+
+    ### 4. Mobile-First je Prošlost
+    Sada je mobile-only za većinu industrija.
+
+    ### 5. Accessibility First
+    WCAG usklađenost postaje zakonski zahtjev u EU.
+
+    ## Kako mi pristupamo dizajnu
+
+    U TEJL Digitalu kombiniramo estetiku s performansama. Svaka stranica koju izrađujemo je:
+    - SEO optimizirana od prvog dana
+    - Pristupačna svim korisnicima
+    - Brza na svim uređajima
+
+    Pogledajte naše [portfolio projekte](/portfolio/) ili zatražite [ponudu za web](/kontakt/?usluga=web-dizajn).
+  seo_title: "Web Dizajn Trendovi 2026 - AI, Dark Mode, Animacije | TEJL"
+  seo_description: "Saznajte koji web dizajn trendovi dominiraju 2026. AI personalizacija, dark mode, mikro animacije i više."
+
+en:
+  slug: web-design-trends-2026
+  title: "Web Design Trends for 2026: What to Expect"
+  excerpt: "Discover the most important web design trends for 2026 - from AI personalization to dark mode and micro animations."
+  featured_image: /images/blog/web-design-trends.jpg
+  featured_image_alt: "Web design trends 2026"
+  author: nikola-milovic
+  tags:
+    - web-design
+    - trends
+    - ui-ux
+  content: |
+    ## Introduction
+
+    Web design is constantly evolving. In 2026, we see a shift towards personalized experiences and performance.
+
+    ## Key Trends
+
+    ### 1. AI-Powered Personalization
+    Pages that adapt to user behavior in real-time.
+
+    ### 2. Dark Mode as Standard
+    No longer optional - support for both display modes is expected.
+
+    ### 3. Micro Animations
+    Subtle animations that improve UX without slowing down the page.
+
+    ### 4. Mobile-First is Past
+    It's now mobile-only for most industries.
+
+    ### 5. Accessibility First
+    WCAG compliance becomes a legal requirement in the EU.
+
+    ## How We Approach Design
+
+    At TEJL Digital, we combine aesthetics with performance. Every page we create is:
+    - SEO optimized from day one
+    - Accessible to all users
+    - Fast on all devices
+
+    Check out our [portfolio projects](/en/portfolio/) or request a [web quote](/en/contact/?service=web-design).
+  seo_title: "Web Design Trends 2026 - AI, Dark Mode, Animations | TEJL"
+  seo_description: "Learn which web design trends dominate 2026. AI personalization, dark mode, micro animations, and more."

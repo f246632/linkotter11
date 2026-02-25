@@ -1,0 +1,282 @@
+# =============================================================================
+# TEJL DIGITAL AGENCY - About Page
+# =============================================================================
+page_id: "about"
+
+# Page-level tags for cross-page recommendations
+tags:
+  - about-us
+  - team
+  - company-culture
+  - digital-agency
+
+# --- CROATIAN VERSION ---
+hr:
+  slug: "o-nama"
+  seo:
+    title: "O nama - TEJL Digital | Digitalna Agencija Zagreb"
+    meta_description: "Upoznajte TEJL tim. Strastveni stručnjaci za SEO, web razvoj i digitalni marketing."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "O nama"
+
+    - type: "hero"
+      id: "hero-hr"
+      content:
+        variant: "minimal"
+        headline: "Strast za digitalnim uspjehom"
+        subheadline: "Tim stručnjaka posvećenih vašem rastu"
+
+    - type: "intro_section"
+      id: "story-hr"
+      content:
+        variant: "split"
+        subtitle: "Naša priča"
+        title: "Od strasti do profesije"
+        text: |
+          TEJL Digital osnovan je 2020. godine s jasnom vizijom - pomoći hrvatskim tvrtkama da iskoriste puni potencijal digitalne prisutnosti.
+
+          Započeli smo kao mali tim s velikim ambicijama. Danas smo ponosni na tim stručnjaka koji svakodnevno rade na tome da naši klijenti ostvare svoje poslovne ciljeve.
+        image_src: "/images/about/team.jpg"
+        image_alt: "TEJL tim na sastanku"
+
+    - type: "feature_grid"
+      id: "values-hr"
+      content:
+        super_title: "Naše vrijednosti"
+        title: "Principi koji nas vode"
+        features:
+          - name: "Fokus na rezultate"
+            description: "Svaka strategija je usmjerena prema mjerljivim ciljevima"
+            icon: "target"
+          - name: "Partnerski pristup"
+            description: "Vaš uspjeh je naš uspjeh"
+            icon: "users"
+          - name: "Inovativnost"
+            description: "Kontinuirano pratimo trendove"
+            icon: "lightbulb"
+          - name: "Transparentnost"
+            description: "Otvorena komunikacija i redoviti izvještaji"
+            icon: "shield"
+
+    - type: "team_showcase"
+      id: "team-hr"
+      content:
+        title: "Upoznajte naš tim"
+        subtitle: "Stručnjaci iza vašeg digitalnog uspjeha"
+        # Section-level tags
+        tags:
+          - team
+          - leadership
+          - experts
+        team_members:
+          - name: "Ivan Kovačević"
+            role: "Direktor i SEO stručnjak"
+            bio: "10+ godina iskustva u digitalnom marketingu"
+            image_src: "/images/team/ivan.jpg"
+            image_alt: "Ivan Kovačević"
+            social_links:
+              - platform: "linkedin"
+                url: "https://linkedin.com/in/ivan"
+            # Team member tags for opportunity detection
+            tags:
+              - seo-expert
+              - leadership
+              - digital-marketing
+          - name: "Ana Marić"
+            role: "Lead Web Developer"
+            bio: "Full-stack developer specijaliziran za Astro i React"
+            image_src: "/images/team/ana.jpg"
+            image_alt: "Ana Marić"
+            tags:
+              - web-development
+              - frontend
+              - astro
+              - react
+          - name: "Marko Horvat"
+            role: "Digital Marketing Manager"
+            bio: "Stručnjak za Google Ads i društvene mreže"
+            image_src: "/images/team/marko.jpg"
+            image_alt: "Marko Horvat"
+            tags:
+              - google-ads
+              - social-media-marketing
+              - ppc
+
+    - type: "stats_counter"
+      id: "stats-hr"
+      content:
+        variant: "boxed"
+        stats:
+          - value: 150
+            label: "Završenih projekata"
+            suffix: "+"
+          - value: 47
+            label: "Zadovoljnih klijenata"
+          - value: 5
+            label: "Godina iskustva"
+          - value: 4.9
+            label: "Prosječna ocjena"
+            suffix: "/5"
+
+    - type: "faq"
+      id: "faq-hr"
+      content:
+        variant: "simple"
+        title: "Imate pitanja?"
+        # Section-level tags
+        tags:
+          - faq
+          - customer-support
+        questions:
+          - question: "Koliko traje tipičan projekt?"
+            answer: "Trajanje projekta ovisi o složenosti. Web stranice obično završavamo u 4-8 tjedana."
+            # FAQ item tags for opportunity detection
+            tags:
+              - project-timeline
+              - web-development
+          - question: "Radite li s malim tvrtkama?"
+            answer: "Apsolutno! Imamo pakete prilagođene tvrtkama svih veličina."
+            tags:
+              - small-business
+              - pricing
+          - question: "Kako početi suradnju?"
+            answer: "Kontaktirajte nas za besplatnu konzultaciju putem obrasca ili telefona."
+            tags:
+              - contact
+              - consultation
+
+    - type: "call_to_action_banner"
+      id: "cta-hr"
+      content:
+        variant: "gradient"
+        title: "Spremni za digitalnu transformaciju? Kontaktirajte nas danas!"
+        button:
+          type: "primary"
+          text: "Zatražite ponudu"
+          url: "/kontakt/"
+
+# --- ENGLISH VERSION ---
+en:
+  slug: "about"
+  seo:
+    title: "About Us - TEJL Digital | Digital Agency Zagreb"
+    meta_description: "Meet the TEJL team. Passionate experts in SEO, web development, and digital marketing."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "About"
+
+    - type: "hero"
+      id: "hero-en"
+      content:
+        variant: "minimal"
+        headline: "Passion for digital success"
+        subheadline: "A team of experts dedicated to your growth"
+
+    - type: "intro_section"
+      id: "story-en"
+      content:
+        variant: "split"
+        subtitle: "Our Story"
+        title: "From passion to profession"
+        text: |
+          TEJL Digital was founded in 2020 with a clear vision - to help Croatian businesses harness the full potential of digital presence.
+
+          We started as a small team with big ambitions. Today, we're proud of our team of specialists who work daily to help our clients achieve their business goals.
+        image_src: "/images/about/team.jpg"
+        image_alt: "TEJL team meeting"
+
+    - type: "feature_grid"
+      id: "values-en"
+      content:
+        super_title: "Our Values"
+        title: "Principles that guide us"
+        features:
+          - name: "Results-focused"
+            description: "Every strategy is aimed at measurable goals"
+            icon: "target"
+          - name: "Partnership approach"
+            description: "Your success is our success"
+            icon: "users"
+          - name: "Innovation"
+            description: "We continuously follow trends"
+            icon: "lightbulb"
+          - name: "Transparency"
+            description: "Open communication and regular reports"
+            icon: "shield"
+
+    - type: "team_showcase"
+      id: "team-en"
+      content:
+        title: "Meet our team"
+        subtitle: "Experts behind your digital success"
+        team_members:
+          - name: "Ivan Kovačević"
+            role: "Director & SEO Expert"
+            bio: "10+ years of digital marketing experience"
+            image_src: "/images/team/ivan.jpg"
+            image_alt: "Ivan Kovačević"
+            social_links:
+              - platform: "linkedin"
+                url: "https://linkedin.com/in/ivan"
+          - name: "Ana Marić"
+            role: "Lead Web Developer"
+            bio: "Full-stack developer specialized in Astro and React"
+            image_src: "/images/team/ana.jpg"
+            image_alt: "Ana Marić"
+          - name: "Marko Horvat"
+            role: "Digital Marketing Manager"
+            bio: "Google Ads and social media expert"
+            image_src: "/images/team/marko.jpg"
+            image_alt: "Marko Horvat"
+
+    - type: "stats_counter"
+      id: "stats-en"
+      content:
+        variant: "boxed"
+        stats:
+          - value: 150
+            label: "Completed projects"
+            suffix: "+"
+          - value: 47
+            label: "Satisfied clients"
+          - value: 5
+            label: "Years of experience"
+          - value: 4.9
+            label: "Average rating"
+            suffix: "/5"
+
+    - type: "faq"
+      id: "faq-en"
+      content:
+        variant: "simple"
+        title: "Have questions?"
+        questions:
+          - question: "How long does a typical project take?"
+            answer: "Project duration depends on complexity. We usually complete websites in 4-8 weeks."
+          - question: "Do you work with small businesses?"
+            answer: "Absolutely! We have packages tailored to businesses of all sizes."
+          - question: "How do I start working with you?"
+            answer: "Contact us for a free consultation via form or phone."
+
+    - type: "call_to_action_banner"
+      id: "cta-en"
+      content:
+        variant: "gradient"
+        title: "Ready for digital transformation? Contact us today!"
+        button:
+          type: "primary"
+          text: "Request a quote"
+          url: "/en/contact/"

@@ -1,0 +1,271 @@
+---
+import { MapPin, Clock, Building, Briefcase, DollarSign, GraduationCap, Home, Laptop, Check, ExternalLink } from '@lucide/astro';
+
+const { id, title, subtitle, jobs, variant } = Astro.props;
+
+// Date formatting helper
+function formatDate(dateString: string): string {
+  const date = new Date(dateString);
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+}
+
+// Check if job is still valid
+function isJobValid(validThrough: string | null): boolean {
+  if (!validThrough) return true;
+  return new Date(validThrough) > new Date();
+}
+
+// Salary formatting
+function formatSalary(salary: any): string {
+  if (!salary) return 'Competitive';
+  const { min_value, max_value, currency, unit_text } = salary;
+  const formatter = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currency || 'EUR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  });
+
+  const unitMap: Record<string, string> = {
+    'HOUR': '/hr',
+    'DAY': '/day',
+    'WEEK': '/week',
+    'MONTH': '/mo',
+    'YEAR': '/yr',
+  };
+
+  if (min_value && max_value) {
+    return `${formatter.format(min_value)} - ${formatter.format(max_value)}${unitMap[unit_text] || ''}`;
+  }
+  if (min_value) {
+    return `From ${formatter.format(min_value)}${unitMap[unit_text] || ''}`;
+  }
+  if (max_value) {
+    return `Up to ${formatter.format(max_value)}${unitMap[unit_text] || ''}`;
+  }
+  return 'Competitive';
+}
+
+// Location type icon
+function getLocationIcon(locationType: string) {
+  switch (locationType) {
+    case 'TELECOMMUTE': return Home;
+    case 'HYBRID': return Laptop;
+    default: return Building;
+  }
+}
+
+// Employment type formatting
+const employmentTypeMap: Record<string, string> = {
+  'FULL_TIME': 'Full-time',
+  'PART_TIME': 'Part-time',
+  'CONTRACT': 'Contract',
+  'TEMPORARY': 'Temporary',
+  'INTERN': 'Internship',
+};
+
+// Get job URL - use application_url, then url, then # placeholder
+function getJobUrl(job: any): string {
+  if (job.application_url) return job.application_url;
+  if (job.url) return job.url;
+  return "#";
+}
+---
+<section id={id} class="job-listing-section" data-variant={variant || "list"}>
+  <div class="container-global">
+    {title && <h2 class="section-title">{title}</h2>}
+    {subtitle && <p class="section-subtitle">{subtitle}</p>}
+
+    <div class="job-list" itemscope itemtype="https://schema.org/ItemList">
+      <meta itemprop="numberOfItems" content={jobs?.length?.toString() || '0'} />
+      {jobs && jobs.map((job: any, index: number) => {
+        const valid = isJobValid(job.valid_through);
+        const LocationIcon = getLocationIcon(job.job_location_type);
+
+        if (!valid) return null;
+
+        return (
+          <article
+            class={`job-card ${!valid ? 'job-expired' : ''}`}
+            itemscope
+            itemtype="https://schema.org/JobPosting"
+            itemprop="itemListElement"
+          >
+            <meta itemprop="position" content={(index + 1).toString()} />
+
+            <div class="job-header">
+              {job.organization_logo && (
+                <div class="job-company-logo">
+                  <img
+                    src={job.organization_logo}
+                    alt={job.hiring_organization}
+                    loading="lazy"
+                  />
+                </div>
+              )}
+
+              <div class="job-title-group">
+                <h3 class="job-title">
+                  <a href={getJobUrl(job)} itemprop="title">{job.title}</a>
+                </h3>
+
+                <div class="job-company" itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization">
+                  <Building size={14} />
+                  <span itemprop="name">{job.hiring_organization}</span>
+                  {job.organization_logo && (
+                    <meta itemprop="logo" content={job.organization_logo} />
+                  )}
+                </div>
+              </div>
+
+              <div class="job-badges">
+                {job.employment_type && job.employment_type.map((type: string) => (
+                  <span class="employment-badge" itemprop="employmentType">{employmentTypeMap[type] || type}</span>
+                ))}
+              </div>
+            </div>
+
+            <div class="job-content">
+              <p class="job-description" itemprop="description">{job.description}</p>
+
+              {/* Job Meta */}
+              <div class="job-meta">
+                {job.job_location && (
+                  <div class="meta-item" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place">
+                    <MapPin size={14} />
+                    <span itemprop="address">{job.job_location}</span>
+                  </div>
+                )}
+
+                <div class="meta-item">
+                  <LocationIcon size={14} />
+                  <span itemprop="jobLocationType">{
+                    job.job_location_type === 'TELECOMMUTE' ? 'Remote' :
+                    job.job_location_type === 'HYBRID' ? 'Hybrid' : 'On-site'
+                  }</span>
+                </div>
+
+                {job.salary && (
+                  <div class="meta-item job-salary" itemprop="baseSalary" itemscope itemtype="https://schema.org/MonetaryAmount">
+                    <DollarSign size={14} />
+                    <span>{formatSalary(job.salary)}</span>
+                    {job.salary.currency && (
+                      <meta itemprop="currency" content={job.salary.currency} />
+                    )}
+                    {job.salary.min_value && (
+                      <span itemprop="value" itemscope itemtype="https://schema.org/QuantitativeValue">
+                        <meta itemprop="minValue" content={job.salary.min_value.toString()} />
+                        {job.salary.max_value && (
+                          <meta itemprop="maxValue" content={job.salary.max_value.toString()} />
+                        )}
+                        <meta itemprop="unitText" content={job.salary.unit_text} />
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                <div class="meta-item">
+                  <Clock size={14} />
+                  <span>Posted: </span>
+                  <time itemprop="datePosted" datetime={job.date_posted}>
+                    {formatDate(job.date_posted)}
+                  </time>
+                </div>
+
+                {job.valid_through && (
+                  <meta itemprop="validThrough" content={job.valid_through} />
+                )}
+              </div>
+
+              {/* Requirements */}
+              {(job.education_requirements || job.experience_requirements) && (
+                <div class="job-requirements">
+                  {job.education_requirements && (
+                    <div class="requirement-item" itemprop="educationRequirements" itemscope itemtype="https://schema.org/EducationalOccupationalCredential">
+                      <GraduationCap size={14} />
+                      <span itemprop="credentialCategory">{job.education_requirements}</span>
+                    </div>
+                  )}
+                  {job.experience_requirements && (
+                    <div class="requirement-item" itemprop="experienceRequirements" itemscope itemtype="https://schema.org/OccupationalExperienceRequirements">
+                      <Briefcase size={14} />
+                      <span itemprop="monthsOfExperience">{job.experience_requirements}</span>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Skills */}
+              {job.skills && job.skills.length > 0 && (
+                <div class="job-skills">
+                  <h4>Required Skills</h4>
+                  <div class="skills-list">
+                    {job.skills.map((skill: string) => (
+                      <span class="skill-tag" itemprop="skills">{skill}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Responsibilities */}
+              {job.responsibilities && job.responsibilities.length > 0 && (
+                <div class="job-responsibilities">
+                  <h4>Responsibilities</h4>
+                  <ul itemprop="responsibilities">
+                    {job.responsibilities.slice(0, 4).map((resp: string) => (
+                      <li>
+                        <Check size={14} />
+                        <span>{resp}</span>
+                      </li>
+                    ))}
+                    {job.responsibilities.length > 4 && (
+                      <li class="responsibilities-more">+{job.responsibilities.length - 4} more</li>
+                    )}
+                  </ul>
+                </div>
+              )}
+
+              {/* Benefits */}
+              {job.benefits && job.benefits.length > 0 && (
+                <div class="job-benefits">
+                  <h4>Benefits</h4>
+                  <ul itemprop="jobBenefits">
+                    {job.benefits.slice(0, 4).map((benefit: string) => (
+                      <li>
+                        <Check size={14} />
+                        <span>{benefit}</span>
+                      </li>
+                    ))}
+                    {job.benefits.length > 4 && (
+                      <li class="benefits-more">+{job.benefits.length - 4} more</li>
+                    )}
+                  </ul>
+                </div>
+              )}
+
+              {/* Apply Button */}
+              <div class="job-footer">
+                <a
+                  href={getJobUrl(job)}
+                  class="btn btn-primary btn-apply"
+                  target={job.application_url ? "_blank" : undefined}
+                  rel={job.application_url ? "noopener" : undefined}
+                >
+                  <span>Apply Now</span>
+                  {job.application_url && <ExternalLink size={14} />}
+                </a>
+                <a href={getJobUrl(job)} class="btn btn-secondary btn-details">
+                  View Details
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

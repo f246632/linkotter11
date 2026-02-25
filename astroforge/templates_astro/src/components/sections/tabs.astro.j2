@@ -1,0 +1,104 @@
+---
+import Icon from '../ui/Icon.astro';
+import { parseMarkdown } from '../../utils/markdown';
+
+const { id, title, items = [], variant } = Astro.props;
+---
+<section id={id} class="tabs-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    {title && <h2 class="tabs-title">{title}</h2>}
+
+    <div class="tabs-container">
+      {/* Tab List */}
+      <div class="tabs-list" role="tablist" aria-label="Tabs">
+        {items && items.map((item: any, index: number) => (
+          <button
+            class={`tab-button ${index === 0 ? 'is-active' : ''}`}
+            role="tab"
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls={`tabpanel-${index}`}
+            id={`tab-${index}`}
+            tabindex={index === 0 ? 0 : -1}
+          >
+            {item.icon && (
+              <span class="tab-icon">
+                <Icon name={item.icon} size={18} />
+              </span>
+            )}
+            <span class="tab-label">{item.label}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Tab Panels */}
+      <div class="tabs-panels">
+        {items && items.map((item: any, index: number) => {
+          const contentHtml = parseMarkdown(item.content);
+          return (
+            <div
+              class={`tab-panel ${index === 0 ? 'is-active' : ''}`}
+              role="tabpanel"
+              id={`tabpanel-${index}`}
+              aria-labelledby={`tab-${index}`}
+              hidden={index !== 0}
+              tabindex="0"
+            >
+              <div class="tab-content" set:html={contentHtml} />
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.tabs-section').forEach(section => {
+    const tabs = section.querySelectorAll('.tab-button');
+    const panels = section.querySelectorAll('.tab-panel');
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        // Deactivate all
+        tabs.forEach(t => {
+          t.classList.remove('is-active');
+          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('tabindex', '-1');
+        });
+        panels.forEach(p => {
+          p.classList.remove('is-active');
+          p.setAttribute('hidden', '');
+        });
+
+        // Activate clicked
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+        tab.setAttribute('tabindex', '0');
+        panels[index]?.classList.add('is-active');
+        panels[index]?.removeAttribute('hidden');
+      });
+
+      // Keyboard navigation
+      tab.addEventListener('keydown', (e: KeyboardEvent) => {
+        let targetIndex = index;
+
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          targetIndex = (index + 1) % tabs.length;
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          targetIndex = (index - 1 + tabs.length) % tabs.length;
+        } else if (e.key === 'Home') {
+          targetIndex = 0;
+        } else if (e.key === 'End') {
+          targetIndex = tabs.length - 1;
+        } else {
+          return;
+        }
+
+        e.preventDefault();
+        (tabs[targetIndex] as HTMLElement)?.click();
+        (tabs[targetIndex] as HTMLElement)?.focus();
+      });
+    });
+  });
+</script>
+

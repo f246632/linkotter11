@@ -1,0 +1,10 @@
+ASTROFORGE Performance Baseline
+================================================================================
+
+Config Loading (YAML parse)                 0.273s ( 34.8%)
+Config Loading (YAML cached)                0.267s ( 34.0%)
+MCP Sync Generation                         0.244s ( 31.1%)
+Schema Catalog Build                        0.001s (  0.1%)
+Model Imports                               0.000s (  0.0%)
+--------------------------------------------------------------------------------
+TOTAL TIME                                  0.786s

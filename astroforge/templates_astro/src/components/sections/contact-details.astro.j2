@@ -1,0 +1,49 @@
+---
+import { Mail, Phone, MapPin } from '@lucide/astro';
+
+const { id, title, email, phone, address, variant } = Astro.props;
+---
+<section id={id} class="contact-details-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    <div class="contact-details-wrapper">
+      {title && <h2 class="contact-details-title">{title}</h2>}
+
+      <div class="contact-info-list">
+        {email && (
+          <div class="contact-item type-email">
+            <span class="contact-icon">
+              <Mail size={24} />
+            </span>
+            <div class="contact-text-group">
+                <span class="contact-label">Email</span>
+                <a href={`mailto:${email}`} class="contact-link">{email}</a>
+            </div>
+          </div>
+        )}
+        {phone && (
+          <div class="contact-item type-phone">
+            <span class="contact-icon">
+              <Phone size={24} />
+            </span>
+            <div class="contact-text-group">
+                <span class="contact-label">Phone</span>
+                <a href={`tel:${phone}`} class="contact-link">{phone}</a>
+            </div>
+          </div>
+        )}
+        {address && (
+          <div class="contact-item type-address">
+            <span class="contact-icon">
+              <MapPin size={24} />
+            </span>
+            <div class="contact-text-group">
+                <span class="contact-label">Address</span>
+                <span class="contact-text">{address}</span>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,285 @@
+# E-Commerce Store page demonstrating Product schema
+page_id: "store"
+
+# Collection configuration (merged from collections/shop/_collection.yaml)
+collection_type: shop
+schema_type: Product
+
+# URL prefixes per language
+url_config:
+  hr:
+    prefix: trgovina
+    category_slugs:
+      software: software
+      merch: merch
+      templates: predlosci
+  en:
+    prefix: shop
+    category_slugs:
+      software: software
+      merch: merchandise
+      templates: templates
+
+# Product categories
+categories:
+  - id: software
+    schema_type: Product
+    hr:
+      name: Software
+      slug: software
+      description: "Digitalni proizvodi i alati za vaše poslovanje"
+    en:
+      name: Software
+      slug: software
+      description: "Digital products and tools for your business"
+  - id: merch
+    schema_type: Product
+    hr:
+      name: Merch
+      slug: merch
+      description: "Brendirani proizvodi i merchandise"
+    en:
+      name: Merchandise
+      slug: merchandise
+      description: "Branded products and merchandise"
+  - id: templates
+    schema_type: Product
+    hr:
+      name: Predlosci
+      slug: predlosci
+      description: "Gotovi predlosci za web i marketing"
+    en:
+      name: Templates
+      slug: templates
+      description: "Ready-made templates for web and marketing"
+
+# Pagination
+pagination:
+  enabled: true
+  items_per_page: 12
+  sort_by: date_published
+  sort_order: desc
+
+# Layout templates
+item_layout: product
+listing_layout: shop-listing
+category_layout: blog-category
+
+# Breadcrumb labels (key must match collection_type)
+breadcrumb_labels:
+  hr:
+    home: Početna
+    shop: Trgovina
+  en:
+    home: Home
+    shop: Shop
+
+hr:
+  slug: "trgovina"
+  seo:
+    title: "TEJL Trgovina - Digitalni proizvodi i alati"
+    meta_description: "Kupite premium digitalne proizvode, predloške i alate za vaš digitalni marketing i web razvoj."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "Trgovina"
+
+    - type: "page_header"
+      id: "store-header-hr"
+      content:
+        title: "TEJL Trgovina"
+        subtitle: "Premium digitalni proizvodi i alati"
+        description: "Pronađite sve što vam treba za uspješan digitalni marketing"
+
+    - type: "product_showcase"
+      id: "store-products-hr"
+      content:
+        title: "Naši proizvodi"
+        subtitle: "Odaberite alate koji će ubrzati vaš rast"
+        show_filters: true
+        filter_by:
+          - "category"
+          - "price"
+        products:
+          - name: "SEO Audit Toolkit"
+            slug: "seo-audit-toolkit"
+            url: "/seo-audit-toolkit/"
+            description: "Kompletan set alata za SEO audit vaše web stranice. Uključuje checklistu, Excel predloške i video upute."
+            sku: "TEJL-SEO-001"
+            brand: "TEJL Digital"
+            category: "Software"
+            image_src: "/images/products/seo-toolkit.jpg"
+            image_alt: "SEO Audit Toolkit paket"
+            product_type: "digital"
+            file_format: "ZIP (PDF, XLSX, MP4)"
+            file_size: "250 MB"
+            offer:
+              price: 97.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital d.o.o."
+            aggregate_rating: 4.8
+            review_count: 124
+            reviews:
+              - author: "Marko P."
+                rating: 5
+                review_body: "Odličan toolkit! Uštedio sam sate rada."
+                date_published: "2025-12-15"
+
+          - name: "Website Speed Optimizer"
+            slug: "website-speed-optimizer"
+            url: "/website-speed-optimizer/"
+            description: "Ubrzajte svoju web stranicu s naprednim alatom za optimizaciju brzine i performansi."
+            sku: "TEJL-SPEED-001"
+            brand: "TEJL Digital"
+            category: "Software"
+            image_src: "/images/products/speed-optimizer.jpg"
+            image_alt: "Website Speed Optimizer"
+            product_type: "digital"
+            file_format: "ZIP"
+            file_size: "45 MB"
+            offer:
+              price: 79.00
+              currency: "EUR"
+              availability: "InStock"
+            aggregate_rating: 4.7
+            review_count: 89
+
+          - name: "Social Media Graphics Pack"
+            slug: "social-media-graphics-pack"
+            url: "/social-media-graphics-pack/"
+            description: "200+ gotovih predložaka za Instagram, Facebook i LinkedIn. Canva i Figma formati."
+            sku: "TEJL-TPL-002"
+            brand: "TEJL Digital"
+            category: "Templates"
+            image_src: "/images/products/social-graphics.jpg"
+            image_alt: "Social Media Graphics Pack"
+            product_type: "digital"
+            file_format: "Canva + Figma"
+            file_size: "120 MB"
+            offer:
+              price: 49.00
+              currency: "EUR"
+              availability: "InStock"
+            aggregate_rating: 4.8
+            review_count: 156
+
+    - type: "call_to_action_banner"
+      id: "store-cta-hr"
+      content:
+        variant: "centered"
+        title: "Trebate prilagođeno rješenje? Kontaktirajte nas!"
+        button:
+          type: "primary"
+          text: "Zatražite ponudu"
+          url: "/kontakt/"
+
+en:
+  slug: "shop"
+  seo:
+    title: "TEJL Store - Digital Products and Tools"
+    meta_description: "Buy premium digital products, templates, and tools for your digital marketing and web development."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "Store"
+
+    - type: "page_header"
+      id: "store-header-en"
+      content:
+        title: "TEJL Store"
+        subtitle: "Premium digital products and tools"
+        description: "Find everything you need for successful digital marketing"
+
+    - type: "product_showcase"
+      id: "store-products-en"
+      content:
+        title: "Our Products"
+        subtitle: "Choose the tools that will accelerate your growth"
+        show_filters: true
+        filter_by:
+          - "category"
+          - "price"
+        products:
+          - name: "SEO Audit Toolkit"
+            slug: "seo-audit-toolkit"
+            url: "/en/seo-audit-toolkit/"
+            description: "Complete set of tools for SEO audit of your website. Includes checklist, Excel templates, and video instructions."
+            sku: "TEJL-SEO-001"
+            brand: "TEJL Digital"
+            category: "Software"
+            image_src: "/images/products/seo-toolkit.jpg"
+            image_alt: "SEO Audit Toolkit package"
+            product_type: "digital"
+            file_format: "ZIP (PDF, XLSX, MP4)"
+            file_size: "250 MB"
+            offer:
+              price: 97.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital d.o.o."
+            aggregate_rating: 4.8
+            review_count: 124
+            reviews:
+              - author: "Mark P."
+                rating: 5
+                review_body: "Excellent toolkit! Saved me hours of work."
+                date_published: "2025-12-15"
+
+          - name: "Website Speed Optimizer"
+            slug: "website-speed-optimizer"
+            url: "/en/website-speed-optimizer/"
+            description: "Speed up your website with advanced optimization tool for performance improvements."
+            sku: "TEJL-SPEED-001"
+            brand: "TEJL Digital"
+            category: "Software"
+            image_src: "/images/products/speed-optimizer.jpg"
+            image_alt: "Website Speed Optimizer"
+            product_type: "digital"
+            file_format: "ZIP"
+            file_size: "45 MB"
+            offer:
+              price: 79.00
+              currency: "EUR"
+              availability: "InStock"
+            aggregate_rating: 4.7
+            review_count: 89
+
+          - name: "Social Media Graphics Pack"
+            slug: "social-media-graphics-pack"
+            url: "/en/social-media-graphics-pack/"
+            description: "200+ ready-made templates for Instagram, Facebook, and LinkedIn. Canva and Figma formats."
+            sku: "TEJL-TPL-002"
+            brand: "TEJL Digital"
+            category: "Templates"
+            image_src: "/images/products/social-graphics.jpg"
+            image_alt: "Social Media Graphics Pack"
+            product_type: "digital"
+            file_format: "Canva + Figma"
+            file_size: "120 MB"
+            offer:
+              price: 49.00
+              currency: "EUR"
+              availability: "InStock"
+            aggregate_rating: 4.8
+            review_count: 156
+
+    - type: "call_to_action_banner"
+      id: "store-cta-en"
+      content:
+        variant: "centered"
+        title: "Need a custom solution? Contact us!"
+        button:
+          type: "primary"
+          text: "Request a Quote"
+          url: "/en/contact/"

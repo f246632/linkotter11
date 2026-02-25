@@ -1,0 +1,279 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.2, pytest-8.4.2, pluggy-1.6.0 -- /Users/kovachevich/DEV-25/ASTROFORGE-V2/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/kovachevich/DEV-25/ASTROFORGE-V2
+configfile: pytest.ini
+testpaths: tests, scripts/tests
+plugins: anyio-4.12.1, cov-4.1.0
+collecting ... collected 447 items / 21 errors
+
+==================================== ERRORS ====================================
+____ ERROR collecting tests/unit/generator/helpers/test_collection_pages.py ____
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/generator/helpers/test_collection_pages.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/generator/helpers/test_collection_pages.py:15: in <module>
+    from src_py.generator.helpers.collection_pages import (
+E   ModuleNotFoundError: No module named 'src_py.generator'
+_____ ERROR collecting tests/unit/generator/helpers/test_related_items.py ______
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/generator/helpers/test_related_items.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/generator/helpers/test_related_items.py:18: in <module>
+    from src_py.generator.helpers.related_items import (
+E   ModuleNotFoundError: No module named 'src_py.generator'
+____ ERROR collecting tests/unit/generator/helpers/test_social_profiles.py _____
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/generator/helpers/test_social_profiles.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/generator/helpers/test_social_profiles.py:18: in <module>
+    from src_py.generator.helpers.social_profiles import (
+E   ModuleNotFoundError: No module named 'src_py.generator'
+______ ERROR collecting tests/unit/generator/helpers/test_url_builder.py _______
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/generator/helpers/test_url_builder.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/generator/helpers/test_url_builder.py:20: in <module>
+    from src_py.generator.helpers.url_builder import (
+E   ModuleNotFoundError: No module named 'src_py.generator'
+_____ ERROR collecting tests/unit/generator/test_astro_context_preparer.py _____
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/generator/test_astro_context_preparer.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/generator/test_astro_context_preparer.py:22: in <module>
+    from src_py.generator.astro_context_preparer import (
+E   ModuleNotFoundError: No module named 'src_py.generator'
+__________ ERROR collecting tests/unit/generator/test_build_utils.py ___________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/generator/test_build_utils.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/generator/test_build_utils.py:9: in <module>
+    from src_py.generator.build_utils import (
+E   ModuleNotFoundError: No module named 'src_py.generator'
+______ ERROR collecting tests/unit/generator/test_collection_processor.py ______
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/generator/test_collection_processor.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/generator/test_collection_processor.py:18: in <module>
+    from src_py.generator.collection_processor import (
+E   ModuleNotFoundError: No module named 'src_py.generator'
+___________ ERROR collecting tests/unit/generator/test_path_utils.py ___________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/generator/test_path_utils.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/generator/test_path_utils.py:14: in <module>
+    from src_py.generator.path_utils import determine_page_output_path
+E   ModuleNotFoundError: No module named 'src_py.generator'
+___________ ERROR collecting tests/unit/generator/test_templating.py ___________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/generator/test_templating.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/generator/test_templating.py:6: in <module>
+    from src_py.generator.templating import (
+E   ModuleNotFoundError: No module named 'src_py.generator'
+___________ ERROR collecting tests/unit/jsonld/types/test_barcode.py ___________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/jsonld/types/test_barcode.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/jsonld/types/test_barcode.py:9: in <module>
+    from src_py.jsonld.types.barcode import BarcodeSchema
+E   ModuleNotFoundError: No module named 'src_py.jsonld'
+____________ ERROR collecting tests/unit/jsonld/types/test_civic.py ____________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/jsonld/types/test_civic.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/jsonld/types/test_civic.py:10: in <module>
+    from src_py.jsonld.types.civic import CivicSchema
+E   ModuleNotFoundError: No module named 'src_py.jsonld'
+__________ ERROR collecting tests/unit/jsonld/types/test_financial.py __________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/jsonld/types/test_financial.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/jsonld/types/test_financial.py:9: in <module>
+    from src_py.jsonld.types.financial import FinancialSchema
+E   ModuleNotFoundError: No module named 'src_py.jsonld'
+____________ ERROR collecting tests/unit/jsonld/types/test_legal.py ____________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/jsonld/types/test_legal.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/jsonld/types/test_legal.py:9: in <module>
+    from src_py.jsonld.types.legal import LegalSchema
+E   ModuleNotFoundError: No module named 'src_py.jsonld'
+_________ ERROR collecting tests/unit/jsonld/types/test_navigation.py __________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/jsonld/types/test_navigation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/jsonld/types/test_navigation.py:9: in <module>
+    from src_py.jsonld.types.navigation import NavigationSchema
+E   ModuleNotFoundError: No module named 'src_py.jsonld'
+_________ ERROR collecting tests/unit/precompiler/test_broken_links.py _________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/precompiler/test_broken_links.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/precompiler/test_broken_links.py:20: in <module>
+    from src_py.precompiler.link_validator import (
+E   ModuleNotFoundError: No module named 'src_py.precompiler'
+_________ ERROR collecting tests/unit/precompiler/test_precompiler.py __________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/precompiler/test_precompiler.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/precompiler/test_precompiler.py:15: in <module>
+    from src_py.precompiler import (
+E   ModuleNotFoundError: No module named 'src_py.precompiler'
+__________ ERROR collecting tests/unit/schema_registry/test_types.py ___________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/schema_registry/test_types.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/schema_registry/test_types.py:13: in <module>
+    from src_py.schema_registry.types import (
+E   ModuleNotFoundError: No module named 'src_py.schema_registry'
+________ ERROR collecting tests/unit/schema_registry/test_validator.py _________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/tests/unit/schema_registry/test_validator.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/unit/schema_registry/test_validator.py:13: in <module>
+    from src_py.schema_registry.validator import (
+E   ModuleNotFoundError: No module named 'src_py.schema_registry'
+___________ ERROR collecting scripts/tests/unit/test_id_generator.py ___________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/scripts/tests/unit/test_id_generator.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/tests/unit/test_id_generator.py:15: in <module>
+    from src_py.jsonld.id_generator import SchemaIdGenerator
+E   ModuleNotFoundError: No module named 'src_py.jsonld'
+__________ ERROR collecting scripts/tests/unit/test_jsonld_builder.py __________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/scripts/tests/unit/test_jsonld_builder.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/tests/unit/test_jsonld_builder.py:16: in <module>
+    from src_py.jsonld import JsonLdBuilder
+E   ModuleNotFoundError: No module named 'src_py.jsonld'
+_________ ERROR collecting scripts/tests/unit/test_schema_validator.py _________
+ImportError while importing test module '/Users/kovachevich/DEV-25/ASTROFORGE-V2/scripts/tests/unit/test_schema_validator.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/tests/unit/test_schema_validator.py:15: in <module>
+    from src_py.schema_registry.validator import (
+E   ModuleNotFoundError: No module named 'src_py.schema_registry'
+=============================== warnings summary ===============================
+scripts/tests/output_html/structured_data_test.py:35
+  /Users/kovachevich/DEV-25/ASTROFORGE-V2/scripts/tests/output_html/structured_data_test.py:35: PytestCollectionWarning: cannot collect test class 'TestResult' because it has a __init__ constructor (from: scripts/tests/output_html/structured_data_test.py)
+    @dataclass
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+---------- coverage: platform darwin, python 3.14.2-final-0 ----------
+Name                                               Stmts   Miss  Cover
+----------------------------------------------------------------------
+src_py/__init__.py                                     0      0   100%
+src_py/config_models/__init__.py                       6      0   100%
+src_py/config_models/collections.py                  198     36    82%
+src_py/config_models/common.py                        56     16    71%
+src_py/config_models/page.py                          63      8    87%
+src_py/config_models/sections/__init__.py             11      0   100%
+src_py/config_models/sections/base.py                 11      0   100%
+src_py/config_models/sections/commerce.py             89      0   100%
+src_py/config_models/sections/content.py              87      0   100%
+src_py/config_models/sections/core.py                 88      0   100%
+src_py/config_models/sections/engagement.py          102      0   100%
+src_py/config_models/sections/navigation.py           53      0   100%
+src_py/config_models/sections/recommendations.py      56      0   100%
+src_py/config_models/sections/schema_rich.py         170      0   100%
+src_py/config_models/sections/section.py              36     14    61%
+src_py/config_models/sections/venue.py                43      0   100%
+src_py/config_models/site.py                         142     45    68%
+src_py/mcp_server/__init__.py                          1      1     0%
+src_py/mcp_server/model_registry.py                   18     18     0%
+src_py/mcp_server/server.py                          156    156     0%
+src_py/mcp_server/sync_generator.py                  171    171     0%
+----------------------------------------------------------------------
+TOTAL                                               1557    465    70%
+Coverage JSON written to file coverage.json
+
+=========================== short test summary info ============================
+ERROR tests/unit/generator/helpers/test_collection_pages.py
+ERROR tests/unit/generator/helpers/test_related_items.py
+ERROR tests/unit/generator/helpers/test_social_profiles.py
+ERROR tests/unit/generator/helpers/test_url_builder.py
+ERROR tests/unit/generator/test_astro_context_preparer.py
+ERROR tests/unit/generator/test_build_utils.py
+ERROR tests/unit/generator/test_collection_processor.py
+ERROR tests/unit/generator/test_path_utils.py
+ERROR tests/unit/generator/test_templating.py
+ERROR tests/unit/jsonld/types/test_barcode.py
+ERROR tests/unit/jsonld/types/test_civic.py
+ERROR tests/unit/jsonld/types/test_financial.py
+ERROR tests/unit/jsonld/types/test_legal.py
+ERROR tests/unit/jsonld/types/test_navigation.py
+ERROR tests/unit/precompiler/test_broken_links.py
+ERROR tests/unit/precompiler/test_precompiler.py
+ERROR tests/unit/schema_registry/test_types.py
+ERROR tests/unit/schema_registry/test_validator.py
+ERROR scripts/tests/unit/test_id_generator.py
+ERROR scripts/tests/unit/test_jsonld_builder.py
+ERROR scripts/tests/unit/test_schema_validator.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 21 errors during collection !!!!!!!!!!!!!!!!!!!
+======================== 1 warning, 21 errors in 1.11s =========================

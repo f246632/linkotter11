@@ -1,0 +1,105 @@
+# Blog Post: E-commerce SEO Strategija
+date_published: "2026-01-03"
+date_modified: "2026-01-03"
+post_type: article
+is_featured: false
+is_draft: false
+category_id: seo
+
+hr:
+  slug: ecommerce-seo-strategija
+  title: "E-commerce SEO: Kompletna Strategija za Web Trgovine"
+  excerpt: "Kako optimizirati web trgovinu za Google? Strategija za kategorizaciju proizvoda, tehničku optimizaciju i link building."
+  featured_image: /images/blog/ecommerce-seo.jpg
+  featured_image_alt: "E-commerce SEO strategija"
+  author: eris-margeta
+  tags:
+    - seo
+    - ecommerce
+    - web-trgovina
+  content: |
+    ## Specifičnosti E-commerce SEO-a
+
+    Web trgovine imaju jedinstvene SEO izazove: tisuće stranica proizvoda, duplirani sadržaj, kompleksna navigacija.
+
+    ## Ključne strategije
+
+    ### 1. Arhitektura stranice
+    - Logična kategorizacija
+    - Breadcrumb navigacija
+    - Filtri koji ne stvaraju duplicate
+
+    ### 2. Optimizacija stranica proizvoda
+    - Jedinstveni opisi (ne copy-paste od proizvođača!)
+    - Schema markup za proizvode
+    - Kvalitetne slike s alt tekstom
+
+    ### 3. Tehnička optimizacija
+    - Canonical tagovi za varijante proizvoda
+    - Pagination best practices
+    - Site speed optimizacija
+
+    ### 4. Link building za e-commerce
+    - Recenzije influencera
+    - Gostujući postovi
+    - Resursi linkova
+
+    ## Case study: Lokalna web trgovina
+
+    Radili smo s lokalnom modnom web trgovinom i postigli:
+    - 250% rast organskog prometa
+    - 80% više konverzija iz organskog prometa
+    - Top 3 pozicije za 50+ ključnih riječi
+
+    Trebate pomoć s e-commerce SEO? [Pogledajte naše cijene](/cijene/) ili [zakažite konzultaciju](/kontakt/).
+  seo_title: "E-commerce SEO Strategija 2026 - Vodič za Web Trgovine | TEJL"
+  seo_description: "Kompletna SEO strategija za web trgovine. Arhitektura, optimizacija proizvoda, tehnički SEO i link building."
+
+en:
+  slug: ecommerce-seo-strategy
+  title: "E-commerce SEO: Complete Strategy for Online Stores"
+  excerpt: "How to optimize your online store for Google? Strategy for product categorization, technical optimization, and link building."
+  featured_image: /images/blog/ecommerce-seo.jpg
+  featured_image_alt: "E-commerce SEO strategy"
+  author: eris-margeta
+  tags:
+    - seo
+    - ecommerce
+    - online-store
+  content: |
+    ## E-commerce SEO Specifics
+
+    Online stores have unique SEO challenges: thousands of product pages, duplicate content, complex navigation.
+
+    ## Key Strategies
+
+    ### 1. Site Architecture
+    - Logical categorization
+    - Breadcrumb navigation
+    - Filters that don't create duplicates
+
+    ### 2. Product Page Optimization
+    - Unique descriptions (no copy-paste from manufacturers!)
+    - Schema markup for products
+    - Quality images with alt text
+
+    ### 3. Technical Optimization
+    - Canonical tags for product variants
+    - Pagination best practices
+    - Site speed optimization
+
+    ### 4. Link Building for E-commerce
+    - Influencer reviews
+    - Guest posts
+    - Resource links
+
+    ## Case Study: Local Online Store
+
+    We worked with a local fashion store and achieved:
+    - 250% growth in organic traffic
+    - 80% more conversions from organic traffic
+    - Top 3 positions for 50+ keywords
+
+    Need help with e-commerce SEO? [Check our pricing](/en/pricing/) or [schedule a consultation](/en/contact/).
+  seo_title: "E-commerce SEO Strategy 2026 - Guide for Online Stores | TEJL"
+  seo_description: "Complete SEO strategy for online stores. Architecture, product optimization, technical SEO, and link building."

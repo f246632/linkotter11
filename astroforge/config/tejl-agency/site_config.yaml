@@ -1,0 +1,195 @@
+# =============================================================================
+# TEJL DIGITAL AGENCY - Site Configuration
+# =============================================================================
+# Croatian digital agency specializing in SEO, web development, and branding
+# =============================================================================
+
+project_name: tejl_agency
+site_domain: https://www.tejl.hr
+site_name: "TEJL Digital"
+author: "TEJL d.o.o."
+default_og_locale: hr_HR
+theme: "tejl"
+
+# =============================================================================
+# SITE-WIDE IMAGE ASSETS
+# =============================================================================
+# These define default images used across the site. If not set, placeholder
+# images from /placeholder/ will be used automatically.
+#
+# To use your own images:
+#   1. Place images in config/<project>/public/ or a shared images folder
+#   2. Update paths below with absolute paths from root (e.g., "/images/logo.png")
+#   3. For external CDN: use full URL (e.g., "https://cdn.example.com/logo.png")
+#
+# Recommended image specifications:
+#   - Logo: PNG/SVG, 200x200 minimum, transparent background preferred
+#   - OG Image: PNG/JPG, 1200x630 (1.91:1 ratio) for Facebook/LinkedIn
+#   - Favicon: ICO (multi-resolution) or PNG (32x32)
+# =============================================================================
+
+# Site logo - used in header, footer, and structured data
+# Leave empty to use placeholder: /placeholder/logo.png
+logo_url: ""
+
+# Default Open Graph image - used when pages don't specify their own
+# Appears on Facebook, LinkedIn, WhatsApp, etc.
+# Leave empty to use placeholder: /placeholder/og-default.png
+default_og_image_url: ""
+
+# Favicon - browser tab icon
+# Leave empty to use placeholder: /placeholder/favicon.ico
+favicon_url: ""
+
+# Demo mode disabled - showcase pages now use # placeholders for broken links
+is_demo: false
+
+# --- Structured Data Validation ---
+# Level 3 (strict) - Full Schema.org compliance with all recommended properties
+structured_data:
+  strictness: 3
+
+# --- Site Identity (Schema.org) ---
+# Primary entity: ProfessionalService (Digital Agency)
+site_identity:
+  type: "ProfessionalService"
+  name: "TEJL Digital"
+  legal_name: "TEJL d.o.o."
+  description: "Vodeća hrvatska digitalna agencija specijalizirana za SEO optimizaciju, web razvoj i brendiranje. Pomažemo tvrtkama rasti online prisutnost i ostvariti mjerljive rezultate."
+  description_en: "Leading Croatian digital agency specializing in SEO optimization, web development, and branding. We help businesses grow their online presence and achieve measurable results."
+  logo_url: "/images/tejl-logo.svg"
+  founding_date: "2020-03-15"
+  address:
+    streetAddress: "Ilica 123"
+    addressLocality: "Zagreb"
+    addressRegion: "Grad Zagreb"
+    postalCode: "10000"
+    addressCountry: "HR"
+  contact_point:
+    telephone: "+385-1-555-0123"
+    contactType: "customer service"
+    email: "info@tejl.hr"
+  geo:
+    "@type": "GeoCoordinates"
+    latitude: "45.8150"
+    longitude: "15.9819"
+  priceRange: "$$"
+  areaServed:
+    - "@type": "Country"
+      name: "Croatia"
+    - "@type": "Country"
+      name: "Slovenia"
+    - "@type": "Country"
+      name: "Serbia"
+  knowsAbout:
+    - "SEO optimizacija"
+    - "Web dizajn"
+    - "Web razvoj"
+    - "Digitalni marketing"
+    - "Brendiranje"
+    - "E-commerce"
+  aggregateRating:
+    "@type": "AggregateRating"
+    ratingValue: "4.9"
+    reviewCount: "47"
+    bestRating: "5"
+  hasOfferCatalog:
+    "@type": "OfferCatalog"
+    name: "Digitalne Usluge"
+    itemListElement:
+      - "@type": "Offer"
+        itemOffered:
+          "@type": "Service"
+          name: "SEO Optimizacija"
+          description: "Sveobuhvatna SEO strategija za trajni organski rast"
+        price: "800"
+        priceCurrency: "EUR"
+        priceSpecification:
+          "@type": "UnitPriceSpecification"
+          unitText: "mjesečno"
+      - "@type": "Offer"
+        itemOffered:
+          "@type": "Service"
+          name: "Web Dizajn i Razvoj"
+          description: "Moderni, brzi i SEO-optimizirani web"
+        price: "3000"
+        priceCurrency: "EUR"
+        priceSpecification:
+          "@type": "UnitPriceSpecification"
+          unitText: "projekt od"
+      - "@type": "Offer"
+        itemOffered:
+          "@type": "Service"
+          name: "Digitalni Marketing"
+          description: "Strategija digitalnog marketinga s mjerljivim rezultatima"
+        price: "1500"
+        priceCurrency: "EUR"
+        priceSpecification:
+          "@type": "UnitPriceSpecification"
+          unitText: "mjesečno"
+
+# --- Social Profiles ---
+social_profiles:
+  twitter_username: "tejldigital"
+  facebook_page_url: https://facebook.com/tejldigital
+  instagram_username: "tejldigital"
+  linkedin_url: https://linkedin.com/company/tejl-digital
+  github_url: https://github.com/tejl-digital
+
+# --- Footer Configuration ---
+footer:
+  newsletter:
+    enabled: true
+    title:
+      hr: "Pretplatite se na naš newsletter"
+      en: "Subscribe to our newsletter"
+    placeholder:
+      hr: "Vaša email adresa"
+      en: "Your email address"
+    button_text:
+      hr: "Pretplati se"
+      en: "Subscribe"
+    privacy_text:
+      hr: "Vaši podaci su sigurni. Poštujemo vašu privatnost."
+      en: "Your data is safe. We respect your privacy."
+  show_credits: true
+
+# --- Languages (Croatian primary) ---
+languages:
+  - code: hr
+    name: Hrvatski
+    og_locale: hr_HR
+  - code: en
+    name: English
+    og_locale: en_US
+
+# --- Navigation CTA ---
+navbar_ctas:
+  primary:
+    type: page_id
+    value: contact
+    default_text:
+      hr: "Kontaktirajte nas"
+      en: "Contact Us"
+
+# --- Navigation Links ---
+global_nav_links:
+  hr:
+    home: home
+    services: services
+    portfolio: portfolio
+    about: about
+    contact: contact
+    faq: faq
+  en:
+    home: home
+    services: services
+    portfolio: portfolio
+    about: about
+    contact: contact
+    faq: faq
+
+# --- Astro Config ---
+astro_config_defaults:
+  base_path: /
+  output_mode: static

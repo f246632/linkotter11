@@ -1,0 +1,292 @@
+# Store Category: Merch
+page_id: "store_merch"
+
+hr:
+  slug: "trgovina/merch"
+  seo:
+    title: "TEJL Merch - Brendirana Odjeća i Dodaci | TEJL Trgovina"
+    meta_description: "Premium TEJL Digital merch - hoodieja, šalice, kape i više. Nosite digitalni ponos s kvalitetnim brendiranim proizvodima."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "Trgovina"
+            url: "/trgovina/"
+          - label: "Merch"
+
+    - type: "page_header"
+      id: "merch-header-hr"
+      content:
+        title: "TEJL Merch"
+        subtitle: "Nosite digitalni ponos"
+        description: "Premium kvaliteta brendiranih proizvoda za digitalce. Od hoodieja do šalica - pronađite svoj omiljeni TEJL proizvod."
+
+    - type: "product_showcase"
+      id: "merch-products-hr"
+      content:
+        title: "Naši Merch Proizvodi"
+        subtitle: "Kvaliteta koju možete osjetiti"
+        show_filters: false
+        products:
+          - name: "TEJL Digital Hoodie"
+            slug: "tejl-hoodie"
+            description: "Premium hoodie s vezenim TEJL Digital logom. 80/20 pamuk/poliester blend za maksimalnu udobnost i dugotrajnost."
+            sku: "TEJL-MERCH-001"
+            brand: "TEJL Digital"
+            category: "Merch"
+            image_src: "/images/products/tejl-hoodie.jpg"
+            image_alt: "TEJL Digital Hoodie"
+            product_type: "physical"
+            offer:
+              price: 59.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital"
+            aggregate_rating: 4.7
+            review_count: 89
+            reviews:
+              - author: "Tomislav M."
+                rating: 5
+                review_body: "Najudobniji hoodie koji sam ikad imao!"
+                date_published: "2025-11-01"
+
+          - name: "TEJL Digital Šalica"
+            slug: "tejl-mug"
+            description: "Keramička šalica s TEJL Digital logom. Savršena za jutarnju kavu dok radiš na digitalnim projektima."
+            sku: "TEJL-MERCH-002"
+            brand: "TEJL Digital"
+            category: "Merch"
+            image_src: "/images/products/tejl-mug.jpg"
+            image_alt: "TEJL Digital Šalica"
+            product_type: "physical"
+            offer:
+              price: 15.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital"
+            aggregate_rating: 4.9
+            review_count: 156
+
+          - name: "TEJL Digital Kapa"
+            slug: "tejl-cap"
+            description: "Kvalitetna kapa s vezenim TEJL Digital logom. Podesiva veličina, savršena za sunčane dane."
+            sku: "TEJL-MERCH-003"
+            brand: "TEJL Digital"
+            category: "Merch"
+            image_src: "/images/products/tejl-cap.jpg"
+            image_alt: "TEJL Digital Kapa"
+            product_type: "physical"
+            offer:
+              price: 25.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital"
+            aggregate_rating: 4.8
+            review_count: 67
+
+    - type: "features_with_icons"
+      id: "merch-features-hr"
+      content:
+        title: "Kvaliteta Na Prvom Mjestu"
+        subtitle: "Zašto odabrati TEJL Merch"
+        columns: 3
+        features:
+          - title: "Premium Materijali"
+            description: "Koristimo samo najbolje materijale za dugotrajnost."
+            icon: "star"
+          - title: "Vezeni Logo"
+            description: "Profesionalno vezeni logo koji ne blijedi."
+            icon: "award"
+          - title: "Proizvedeno u EU"
+            description: "Svi proizvodi proizvedeni u Europskoj uniji."
+            icon: "map-pin"
+          - title: "Besplatna Dostava"
+            description: "Besplatna dostava za narudžbe iznad 100 EUR."
+            icon: "truck"
+          - title: "30 Dana Povrat"
+            description: "Prihvaćamo povrate unutar 30 dana."
+            icon: "refresh-cw"
+          - title: "Siguran Plaćanje"
+            description: "SSL zaštićeno plaćanje karticom."
+            icon: "shield-check"
+
+    - type: "rich_text"
+      id: "merch-shipping-hr"
+      content:
+        title: "Informacije o Dostavi"
+        text: |
+          ### Vrijeme Dostave
+
+          - **Hrvatska**: 2-3 radna dana
+          - **EU**: 5-7 radnih dana
+          - **Ostatak svijeta**: 10-14 radnih dana
+
+          ### Troškovi Dostave
+
+          | Destinacija | Do 100 EUR | Iznad 100 EUR |
+          |-------------|------------|---------------|
+          | Hrvatska    | 4.99 EUR   | Besplatno     |
+          | EU          | 9.99 EUR   | Besplatno     |
+          | Svijet      | 19.99 EUR  | 9.99 EUR      |
+
+          Svi paketi dolaze s tracking brojem za praćenje pošiljke.
+
+    - type: "call_to_action_banner"
+      id: "merch-cta-hr"
+      content:
+        variant: "centered"
+        title: "Pridruži se digitalnoj obitelji"
+        text: "Nosite TEJL s ponosom i pokažite svoju pripadnost digitalnoj zajednici."
+        button:
+          type: "primary"
+          text: "Pogledaj sve proizvode"
+          url: "/trgovina/"
+
+en:
+  slug: "shop/merch"
+  seo:
+    title: "TEJL Merch - Branded Clothing & Accessories | TEJL Store"
+    meta_description: "Premium TEJL Digital merch - hoodies, mugs, caps, and more. Wear digital pride with quality branded products."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "Store"
+            url: "/en/shop/"
+          - label: "Merch"
+
+    - type: "page_header"
+      id: "merch-header-en"
+      content:
+        title: "TEJL Merch"
+        subtitle: "Wear digital pride"
+        description: "Premium quality branded products for digital professionals. From hoodies to mugs - find your favorite TEJL product."
+
+    - type: "product_showcase"
+      id: "merch-products-en"
+      content:
+        title: "Our Merch Products"
+        subtitle: "Quality you can feel"
+        show_filters: false
+        products:
+          - name: "TEJL Digital Hoodie"
+            slug: "tejl-hoodie"
+            description: "Premium hoodie with embroidered TEJL Digital logo. 80/20 cotton/polyester blend for maximum comfort and durability."
+            sku: "TEJL-MERCH-001"
+            brand: "TEJL Digital"
+            category: "Merch"
+            image_src: "/images/products/tejl-hoodie.jpg"
+            image_alt: "TEJL Digital Hoodie"
+            product_type: "physical"
+            offer:
+              price: 59.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital"
+            aggregate_rating: 4.7
+            review_count: 89
+            reviews:
+              - author: "Tom M."
+                rating: 5
+                review_body: "Most comfortable hoodie I've ever had!"
+                date_published: "2025-11-01"
+
+          - name: "TEJL Digital Mug"
+            slug: "tejl-mug"
+            description: "Ceramic mug with TEJL Digital logo. Perfect for your morning coffee while working on digital projects."
+            sku: "TEJL-MERCH-002"
+            brand: "TEJL Digital"
+            category: "Merch"
+            image_src: "/images/products/tejl-mug.jpg"
+            image_alt: "TEJL Digital Mug"
+            product_type: "physical"
+            offer:
+              price: 15.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital"
+            aggregate_rating: 4.9
+            review_count: 156
+
+          - name: "TEJL Digital Cap"
+            slug: "tejl-cap"
+            description: "Quality cap with embroidered TEJL Digital logo. Adjustable size, perfect for sunny days."
+            sku: "TEJL-MERCH-003"
+            brand: "TEJL Digital"
+            category: "Merch"
+            image_src: "/images/products/tejl-cap.jpg"
+            image_alt: "TEJL Digital Cap"
+            product_type: "physical"
+            offer:
+              price: 25.00
+              currency: "EUR"
+              availability: "InStock"
+              seller: "TEJL Digital"
+            aggregate_rating: 4.8
+            review_count: 67
+
+    - type: "features_with_icons"
+      id: "merch-features-en"
+      content:
+        title: "Quality First"
+        subtitle: "Why choose TEJL Merch"
+        columns: 3
+        features:
+          - title: "Premium Materials"
+            description: "We use only the best materials for durability."
+            icon: "star"
+          - title: "Embroidered Logo"
+            description: "Professionally embroidered logo that doesn't fade."
+            icon: "award"
+          - title: "Made in EU"
+            description: "All products manufactured in the European Union."
+            icon: "map-pin"
+          - title: "Free Shipping"
+            description: "Free shipping for orders over 100 EUR."
+            icon: "truck"
+          - title: "30 Day Returns"
+            description: "We accept returns within 30 days."
+            icon: "refresh-cw"
+          - title: "Secure Payment"
+            description: "SSL protected card payment."
+            icon: "shield-check"
+
+    - type: "rich_text"
+      id: "merch-shipping-en"
+      content:
+        title: "Shipping Information"
+        text: |
+          ### Delivery Times
+
+          - **Croatia**: 2-3 business days
+          - **EU**: 5-7 business days
+          - **Rest of World**: 10-14 business days
+
+          ### Shipping Costs
+
+          | Destination | Under 100 EUR | Over 100 EUR |
+          |-------------|---------------|--------------|
+          | Croatia     | 4.99 EUR      | Free         |
+          | EU          | 9.99 EUR      | Free         |
+          | World       | 19.99 EUR     | 9.99 EUR     |
+
+          All packages come with a tracking number for shipment tracking.
+
+    - type: "call_to_action_banner"
+      id: "merch-cta-en"
+      content:
+        variant: "centered"
+        title: "Join the digital family"
+        text: "Wear TEJL with pride and show your belonging to the digital community."
+        button:
+          type: "primary"
+          text: "View all products"
+          url: "/en/shop/"

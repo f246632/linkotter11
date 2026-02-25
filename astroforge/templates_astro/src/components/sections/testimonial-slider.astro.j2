@@ -1,0 +1,31 @@
+---
+import { Quote } from '@lucide/astro';
+
+const { id, title, testimonials, variant } = Astro.props;
+---
+<section id={id} class="testimonial-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    {title && <h2 class="testimonial-section-title">{title}</h2>}
+
+    <div class="testimonial-layout">
+      {testimonials && testimonials.map((t: any) => (
+        <div class="testimonial-card">
+          <div class="testimonial-body">
+            <span class="testimonial-icon">
+              <Quote size={32} />
+            </span>
+            <blockquote class="testimonial-quote">{t.quote}</blockquote>
+          </div>
+          <div class="testimonial-meta">
+            <div class="testimonial-avatar-placeholder"></div>
+            <div class="testimonial-info">
+              <p class="testimonial-author">{t.author_name}</p>
+              {t.author_title && <p class="testimonial-role">{t.author_title}</p>}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+

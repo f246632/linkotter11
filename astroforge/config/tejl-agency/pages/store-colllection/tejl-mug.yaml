@@ -1,0 +1,298 @@
+# Product: TEJL Digital Mug - RICH PRODUCT PAGE
+product_id: tejl-mug
+category_id: merch
+date_published: "2025-09-15"
+
+sku: "TEJL-MERCH-002"
+brand: "TEJL Digital"
+product_type: physical
+
+# Physical product attributes
+material: "Keramika"
+weight: "350g"
+dimensions: "9.5cm x 8cm"
+capacity: "330ml"
+
+hr:
+  slug: tejl-mug
+  title: "TEJL Digital Šalica"
+  excerpt: "Premium keramička šalica s TEJL Digital logom. Savršena za vašu jutarnju kavu."
+
+  description: |
+    Premium kvaliteta keramičke šalice s TEJL Digital logom.
+
+    **Karakteristike:**
+    - Kvalitetna keramika
+    - Kapacitet 330ml
+    - Periva u perilici posuđa
+    - Pogodna za mikrovalnu pećnicu
+
+  content: |
+    ## Početak Svakog Digitalnog Dana
+
+    Vaša jutarnja kava zaslužuje savršenu šalicu. Naša TEJL Digital šalica nije samo
+    posuda za piće - to je izjava o pripadnosti digitalnoj zajednici.
+
+    ### Zašto Je Posebna
+
+    **Premium Keramika**
+    Koristimo visokokvalitetnu keramiku koja:
+    - Dugo zadržava toplinu
+    - Ne upija mirise
+    - Otporna je na ogrebotine
+    - Ima savršen balans u ruci
+
+    **Profesionalni Print**
+    Logo je tiskan tehnologijom koja osigurava:
+    - Postojanost boja nakon 1000+ pranja
+    - Otpornost na bljeđenje
+    - Glatku površinu bez neravnina
+
+    **Praktična Veličina**
+    - 330ml kapaciteta - idealno za kavu ili čaj
+    - Odgovara standardnim držačima za šalice
+    - Stabilan dizajn koji se ne lako prevrne
+
+    ## Savršen Poklon
+
+    Tražite poklon za kolegu, prijatelja ili sebe? TEJL Digital šalica je
+    idealan izbor za sve koji rade u digitalnoj industriji.
+
+    ## Upute za Korištenje
+
+    - Pogodna za perilicu posuđa
+    - Pogodna za mikrovalnu pećnicu
+    - Ne koristiti abrazivna sredstva
+    - Izbjegavati nagle promjene temperature
+
+  featured_image: /images/products/tejl-mug.jpg
+  featured_image_alt: "TEJL Digital Šalica"
+
+  price: 15.00
+  currency: "EUR"
+  availability: InStock
+
+  # Variants
+  variants:
+    - name: "Boja"
+      options:
+        - "Bijela s crnim logom"
+        - "Crna s bijelim logom"
+
+  gallery:
+    - image: /images/products/mug-white.jpg
+      alt: "Bijela šalica s crnim logom"
+    - image: /images/products/mug-black.jpg
+      alt: "Crna šalica s bijelim logom"
+    - image: /images/products/mug-detail.jpg
+      alt: "Detalj loga na šalici"
+    - image: /images/products/mug-lifestyle.jpg
+      alt: "Šalica na radnom stolu"
+
+  # Shipping
+  shipping_info: "Besplatna dostava iznad 100 EUR"
+  shipping_weight: "0.5 kg (s pakiranjem)"
+  shipping_dimensions: "12x12x12 cm"
+
+  features:
+    - title: "Premium Keramika"
+      description: "Visokokvalitetna keramika"
+      icon: "coffee"
+    - title: "330ml"
+      description: "Idealan kapacitet"
+      icon: "droplet"
+    - title: "Perilica Posuđa"
+      description: "Pogodna za strojno pranje"
+      icon: "check"
+    - title: "Mikrovalna"
+      description: "Sigurna za mikrovlanu"
+      icon: "zap"
+
+  aggregate_rating:
+    rating_value: 4.9
+    review_count: 156
+    best_rating: 5
+
+  reviews:
+    - author: "Petra K."
+      role: "Frontend Developer"
+      rating: 5
+      text: "Koristim je svaki dan! Savršena veličina i super izgleda na stolu."
+      date: "2025-11-15"
+    - author: "Marko S."
+      role: "Digital Marketer"
+      rating: 5
+      text: "Kupio sam 3 - za doma, ured i kao poklon. Kvaliteta je odlična."
+      date: "2025-11-01"
+    - author: "Ana L."
+      role: "UX Designer"
+      rating: 5
+      text: "Logo ne blijedi čak ni nakon perilice. Preporučujem!"
+      date: "2025-10-20"
+
+  faq:
+    - question: "Je li pogodna za perilicu posuđa?"
+      answer: "Da, šalica je potpuno sigurna za pranje u perilici posuđa."
+    - question: "Mogu li zagrijati u mikrovalnoj?"
+      answer: "Da, šalica je sigurna za korištenje u mikrovalnoj pećnici."
+    - question: "Hoće li logo izblijediti?"
+      answer: "Ne, koristimo profesionalnu tehnologiju tiska koja osigurava postojanost boja."
+
+  related_products:
+    - tejl-hoodie
+    - tejl-cap
+    - content-calendar-template
+
+  cta:
+    title: "Započni dan s TEJL-om"
+    button_text: "Naruči za 15 €"
+    button_url: "#buy"
+
+  seo_title: "TEJL Digital Šalica - Premium Merch | TEJL Digital"
+  seo_description: "Premium keramička šalica s TEJL Digital logom. 330ml, pogodna za perilicu i mikrovlanu. Samo 15€."
+
+  tags:
+    - merch
+    - šalica
+    - poklon
+
+en:
+  slug: tejl-mug
+  title: "TEJL Digital Mug"
+  excerpt: "Premium ceramic mug with TEJL Digital logo. Perfect for your morning coffee."
+
+  description: |
+    Premium quality ceramic mug with TEJL Digital logo.
+
+    **Features:**
+    - Quality ceramic
+    - 330ml capacity
+    - Dishwasher safe
+    - Microwave safe
+
+  content: |
+    ## Start Every Digital Day
+
+    Your morning coffee deserves the perfect mug. Our TEJL Digital mug isn't just
+    a container for drinks - it's a statement of belonging to the digital community.
+
+    ### Why It's Special
+
+    **Premium Ceramic**
+    We use high-quality ceramic that:
+    - Retains heat for longer
+    - Doesn't absorb odors
+    - Is scratch resistant
+    - Has perfect balance in hand
+
+    **Professional Print**
+    The logo is printed using technology that ensures:
+    - Color permanence after 1000+ washes
+    - Fade resistance
+    - Smooth surface without bumps
+
+    **Practical Size**
+    - 330ml capacity - ideal for coffee or tea
+    - Fits standard cup holders
+    - Stable design that doesn't tip easily
+
+    ## Perfect Gift
+
+    Looking for a gift for a colleague, friend, or yourself? TEJL Digital mug is
+    the ideal choice for anyone working in the digital industry.
+
+    ## Usage Instructions
+
+    - Dishwasher safe
+    - Microwave safe
+    - Do not use abrasive cleaners
+    - Avoid sudden temperature changes
+
+  featured_image: /images/products/tejl-mug.jpg
+  featured_image_alt: "TEJL Digital Mug"
+
+  price: 15.00
+  currency: "EUR"
+  availability: InStock
+
+  variants:
+    - name: "Color"
+      options:
+        - "White with black logo"
+        - "Black with white logo"
+
+  gallery:
+    - image: /images/products/mug-white.jpg
+      alt: "White mug with black logo"
+    - image: /images/products/mug-black.jpg
+      alt: "Black mug with white logo"
+    - image: /images/products/mug-detail.jpg
+      alt: "Logo detail on mug"
+    - image: /images/products/mug-lifestyle.jpg
+      alt: "Mug on desk"
+
+  shipping_info: "Free shipping over 100 EUR"
+  shipping_weight: "0.5 kg (with packaging)"
+  shipping_dimensions: "12x12x12 cm"
+
+  features:
+    - title: "Premium Ceramic"
+      description: "High-quality ceramic"
+      icon: "coffee"
+    - title: "330ml"
+      description: "Ideal capacity"
+      icon: "droplet"
+    - title: "Dishwasher Safe"
+      description: "Machine washable"
+      icon: "check"
+    - title: "Microwave Safe"
+      description: "Safe for microwave"
+      icon: "zap"
+
+  aggregate_rating:
+    rating_value: 4.9
+    review_count: 156
+    best_rating: 5
+
+  reviews:
+    - author: "Petra K."
+      role: "Frontend Developer"
+      rating: 5
+      text: "I use it every day! Perfect size and looks great on the desk."
+      date: "2025-11-15"
+    - author: "Mark S."
+      role: "Digital Marketer"
+      rating: 5
+      text: "Bought 3 - for home, office, and as a gift. Quality is excellent."
+      date: "2025-11-01"
+    - author: "Anna L."
+      role: "UX Designer"
+      rating: 5
+      text: "Logo doesn't fade even after dishwasher. Highly recommend!"
+      date: "2025-10-20"
+
+  faq:
+    - question: "Is it dishwasher safe?"
+      answer: "Yes, the mug is completely safe for dishwasher cleaning."
+    - question: "Can I heat it in the microwave?"
+      answer: "Yes, the mug is safe for use in the microwave."
+    - question: "Will the logo fade?"
+      answer: "No, we use professional printing technology that ensures color permanence."
+
+  related_products:
+    - tejl-hoodie
+    - tejl-cap
+    - content-calendar-template
+
+  cta:
+    title: "Start the day with TEJL"
+    button_text: "Order for €15"
+    button_url: "#buy"
+
+  seo_title: "TEJL Digital Mug - Premium Merch | TEJL Digital"
+  seo_description: "Premium ceramic mug with TEJL Digital logo. 330ml, dishwasher and microwave safe. Only €15."
+
+  tags:
+    - merch
+    - mug
+    - gift

@@ -1,0 +1,234 @@
+---
+import { ShoppingCart, Star, Tag, Package, Download } from '@lucide/astro';
+
+interface ProductRating {
+  value: number;
+  count: number;
+}
+
+interface FilterCategory {
+  id: string;
+  label: string;
+}
+
+interface Product {
+  name: string;
+  slug: string;
+  description?: string;
+  image_src?: string;
+  image_alt?: string;
+  category?: string;
+  price: number;
+  sale_price?: number;
+  currency?: string;
+  availability?: string;
+  rating?: ProductRating;
+  features?: string[];
+  cta_text?: string;
+  cta_url?: string;
+  is_featured?: boolean;
+  is_digital?: boolean;
+}
+
+interface Props {
+  id: string;
+  title?: string;
+  subtitle?: string;
+  products?: Product[];
+  filter_categories?: FilterCategory[];
+  show_filters?: boolean;
+  variant?: string;
+}
+
+const { id, title, subtitle, products, filter_categories, show_filters, variant } = Astro.props;
+
+// Currency formatting helper
+function formatPrice(amount: number, currency: string = 'EUR'): string {
+  return new Intl.NumberFormat('hr-HR', {
+    style: 'currency',
+    currency: currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
+// Calculate discount percentage
+function getDiscountPercent(original: number, sale: number): number {
+  return Math.round(((original - sale) / original) * 100);
+}
+---
+<section id={id} class="product-listing-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    {title && <h2 class="section-title">{title}</h2>}
+    {subtitle && <p class="section-subtitle">{subtitle}</p>}
+
+    {show_filters && filter_categories && filter_categories.length > 0 && (
+      <div class="product-listing-filters">
+        <div class="filter-buttons" role="tablist" aria-label="Filter by category">
+          {filter_categories.map((cat, index) => (
+            <button
+              class={`filter-btn ${index === 0 ? 'active' : ''}`}
+              data-filter={cat.id}
+              role="tab"
+              aria-selected={index === 0 ? 'true' : 'false'}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <div class="product-listing-grid">
+      {products && products.map((product: Product) => (
+        <article
+          class={`product-listing-card ${product.is_featured ? 'product-featured' : ''}`}
+          data-category={product.category || 'all'}
+          itemscope
+          itemtype="https://schema.org/Product"
+        >
+          <div class="product-listing-image-wrapper">
+            <a href={product.cta_url} class="product-listing-image-link">
+              {product.image_src ? (
+                <img
+                  src={product.image_src}
+                  alt={product.image_alt || product.name}
+                  class="product-listing-image"
+                  loading="lazy"
+                  itemprop="image"
+                />
+              ) : (
+                <div class="product-listing-image-placeholder">
+                  <Package size={48} />
+                </div>
+              )}
+            </a>
+            {product.sale_price && (
+              <span class="product-listing-badge product-listing-badge-sale">
+                -{getDiscountPercent(product.price, product.sale_price)}%
+              </span>
+            )}
+            {product.is_digital && (
+              <span class="product-listing-badge product-listing-badge-digital">
+                <Download size={12} />
+                Digital
+              </span>
+            )}
+          </div>
+
+          <div class="product-listing-content">
+            {product.category && (
+              <span class="product-listing-category">
+                <Tag size={12} />
+                {product.category}
+              </span>
+            )}
+
+            <h3 class="product-listing-name">
+              <a href={product.cta_url} itemprop="name">{product.name}</a>
+            </h3>
+
+            {product.description && (
+              <p class="product-listing-description" itemprop="description">
+                {product.description}
+              </p>
+            )}
+
+            {product.rating && (
+              <div class="product-listing-rating" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+                <div class="rating-stars">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      size={14}
+                      class={star <= Math.round(product.rating!.value) ? 'star-filled' : 'star-empty'}
+                    />
+                  ))}
+                </div>
+                <span class="rating-value" itemprop="ratingValue">{product.rating.value}</span>
+                <span class="rating-count">
+                  (<span itemprop="reviewCount">{product.rating.count}</span>)
+                </span>
+              </div>
+            )}
+
+            {product.features && product.features.length > 0 && (
+              <ul class="product-listing-features">
+                {product.features.slice(0, 3).map((feature) => (
+                  <li>{feature}</li>
+                ))}
+              </ul>
+            )}
+
+            <div class="product-listing-footer">
+              <div class="product-listing-price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                <meta itemprop="priceCurrency" content={product.currency || 'EUR'} />
+                {product.sale_price ? (
+                  <>
+                    <meta itemprop="price" content={product.sale_price.toString()} />
+                    <span class="price-sale">
+                      {formatPrice(product.sale_price, product.currency)}
+                    </span>
+                    <span class="price-original">
+                      {formatPrice(product.price, product.currency)}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <meta itemprop="price" content={product.price.toString()} />
+                    <span class="price-regular">
+                      {formatPrice(product.price, product.currency)}
+                    </span>
+                  </>
+                )}
+                <link itemprop="availability" href={product.availability === 'OutOfStock' ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock'} />
+              </div>
+
+              {product.cta_url && (
+                <a
+                  href={product.cta_url}
+                  class="btn btn-primary btn-product-cta"
+                  itemprop="url"
+                >
+                  <ShoppingCart size={16} />
+                  <span>{product.cta_text || 'Buy Now'}</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Category filter functionality
+  document.querySelectorAll('.product-listing-filters').forEach(filterContainer => {
+    const buttons = filterContainer.querySelectorAll('.filter-btn');
+    const section = filterContainer.closest('.product-listing-section');
+    const cards = section?.querySelectorAll('.product-listing-card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update active state
+        buttons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        // Filter products
+        const filter = btn.getAttribute('data-filter');
+        cards?.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            (card as HTMLElement).style.display = '';
+          } else {
+            (card as HTMLElement).style.display = 'none';
+          }
+        });
+      });
+    });
+  });
+</script>

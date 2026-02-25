@@ -1,0 +1,225 @@
+---
+// templates_astro/src/components/base-head.astro.j2
+// This component generates the entire <head> section.
+
+import { getRelativeLocaleUrl, getAbsoluteLocaleUrl } from 'astro:i18n';
+
+// Props passed from BaseLayout, originating from the specific page's frontmatter
+export interface Props {
+	// Core Page Info (from page's seo block, after fallbacks by Python if any)
+	title: string; 
+	description: string; 
+	keywords?: string[]; // From page's seo.keywords
+
+	// URLs and Language (calculated in BaseLayout, passed as props)
+	canonicalUrl: string;
+	alternateLinks: Array<{ lang: string; href: string }>;
+	xDefaultHref: string;
+	currentLocale: string; // e.g., "en", "hr"
+
+	// Page-specific SEO settings (from page's seo block)
+	ogType: string; // e.g., "website", "article", from page's seo.og_type
+	ogTitle?: string; // Specific OG title, Python will have applied fallback from seo.title if null
+	ogDescription?: string; // Specific OG desc, Python will have applied fallback from seo.meta_description if null
+	
+	twitterCard: "summary" | "summary_large_image"; // From page's seo.twitter_card
+	twitterTitle?: string; // Specific Twitter title, Python will have applied fallbacks
+	twitterDescription?: string; // Specific Twitter desc, Python will have applied fallbacks
+    twitterCreatorUsername?: string; // From page's seo.twitter_creator_username
+
+    // Image Generation Flags & Overrides (from page's seo block)
+    hasOgImage: boolean;
+    hasTwitterLargeImage: boolean;
+    hasTwitterSummaryImage: boolean;
+    imageFileExtension: string;
+    ogImagesOverride?: Array<{url: string; alt: string; width?: number; height?: number; type?: string; secure_url?: string}>; // Matches OpenGraphImageModel
+    twitterImagesOverride?: Array<{url: string; alt: string; width?: number; height?: number;}>; // Matches TwitterImageModel
+
+    // Control flags (from page's top-level config)
+    noIndex: boolean;
+}
+
+const { 
+    title, description, keywords,
+    canonicalUrl, alternateLinks, xDefaultHref, currentLocale,
+    ogType, ogTitle, ogDescription,
+    twitterCard, twitterTitle, twitterDescription, twitterCreatorUsername,
+    hasOgImage, hasTwitterLargeImage, hasTwitterSummaryImage, imageFileExtension,
+    ogImagesOverride = [], twitterImagesOverride = [], // Default to empty arrays
+    noIndex
+} = Astro.props;
+
+
+// --- Global Site Config (Baked in by Python/Jinja when this .j2 is rendered) ---
+const siteConfig = {{ site_config | tojson | safe }};
+const projectName = "{{ project_name }}"; // Baked in by Python
+
+// --- Derived Values ---
+const effectiveOgTitle = ogTitle || title;
+const effectiveOgDescription = ogDescription || description;
+const effectiveTwitterTitle = twitterTitle || effectiveOgTitle;
+const effectiveTwitterDescription = twitterDescription || effectiveOgDescription;
+
+const siteNameForMeta = siteConfig.site_name || projectName;
+const twitterSiteUsername = siteConfig.social_profiles?.twitter_username ? `@${siteConfig.social_profiles.twitter_username.replace('@', '')}` : null;
+const currentOgLocale = siteConfig.languages.find(l => l.code === currentLocale)?.og_locale || siteConfig.default_og_locale;
+
+// --- Placeholder image paths (used when no custom images configured) ---
+const PLACEHOLDER_OG_IMAGE = "/placeholder/og-default.png";
+const PLACEHOLDER_TWITTER_LARGE = "/placeholder/og-twitter-large.png";
+const PLACEHOLDER_TWITTER_SUMMARY = "/placeholder/og-twitter-summary.png";
+const PLACEHOLDER_LOGO = "/placeholder/logo.png";
+const PLACEHOLDER_FAVICON = "/placeholder/favicon.ico";
+
+// Get configured or placeholder paths
+const effectiveFaviconUrl = siteConfig.favicon_url || PLACEHOLDER_FAVICON;
+const effectiveLogoUrl = siteConfig.logo_url || siteConfig.site_identity?.logo_url || PLACEHOLDER_LOGO;
+const siteDefaultOgImage = siteConfig.default_og_image_url || PLACEHOLDER_OG_IMAGE;
+
+
+// --- Image URL Construction Logic ---
+// This logic needs the page_id. Since BaseHead doesn't know page_id directly,
+// Python must pre-generate these image URLs if auto-generation is used,
+// or BaseLayout must calculate and pass them if it knows the page_id.
+// For now, let's assume Python will pre-calculate these and pass them via props if auto-generated.
+// To simplify BaseHead, we'll assume the image URLs are either in overrides or Python has prepared them.
+// Let's create placeholder functions here, but ideally Python does this.
+
+// This function would ideally be a Python utility callable by the generator,
+// or BaseLayout would do this if it has page_id.
+function getConventionalImageUrl(pageIdForImage: string, imageTypeSuffix: string): string | null {
+    if (!pageIdForImage) return null; // Need page_id for convention
+    const langPart = currentLocale !== siteConfig.languages[0].code ? `_${currentLocale}` : "";
+    const safePageId = pageIdForImage.replace('_', '-');
+    const path = `/og-images/${safePageId}${langPart}${imageTypeSuffix}.${imageFileExtension}`;
+    // This returns a relative path from /public. Astro.site will make it absolute.
+    return new URL(path, siteConfig.site_domain).href; // Make it absolute
+}
+
+let finalOgImages: Array<{url: string; alt: string; width?: number; height?: number; type?: string; secure_url?: string}> = [];
+if (ogImagesOverride && ogImagesOverride.length > 0) {
+    // Use explicit override images from page config
+    finalOgImages = ogImagesOverride.map(img => ({
+        ...img,
+        secure_url: img.secure_url || (img.url.startsWith("https://") ? img.url : undefined)
+    }));
+} else {
+    // Use site-wide default OG image or placeholder
+    // This ensures every page has an OG image even without explicit configuration
+    finalOgImages.push({
+        url: siteDefaultOgImage,
+        alt: effectiveOgTitle,
+        width: 1200,
+        height: 630,
+        type: "image/png"
+    });
+}
+
+let finalTwitterImages: Array<{url: string; alt: string; width?: number; height?: number;}> = [];
+if (twitterImagesOverride && twitterImagesOverride.length > 0) {
+    // Use explicit override images from page config
+    finalTwitterImages = twitterImagesOverride;
+} else if (twitterCard === "summary_large_image") {
+    // Use site default or placeholder for Twitter large image
+    const twitterLargeUrl = siteConfig.default_og_image_url || PLACEHOLDER_TWITTER_LARGE;
+    finalTwitterImages.push({
+        url: twitterLargeUrl,
+        alt: effectiveTwitterTitle,
+        width: 1200,
+        height: 628
+    });
+} else if (twitterCard === "summary") {
+    // Use square placeholder for Twitter summary card
+    finalTwitterImages.push({
+        url: PLACEHOLDER_TWITTER_SUMMARY,
+        alt: effectiveTwitterTitle,
+        width: 800,
+        height: 800
+    });
+} else if (finalOgImages.length > 0) {
+    // Fallback: use the first OG image for Twitter
+    finalTwitterImages.push({ url: finalOgImages[0].url, alt: finalOgImages[0].alt || effectiveTwitterTitle });
+}
+
+// Favicon path with fallback to placeholder
+const faviconPath = effectiveFaviconUrl;
+
+---
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    
+    <title>{title}</title> {/* Page-specific title already includes site name if desired */}
+    <meta name="description" content={description} />
+    {keywords && keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+
+    {/* Robots (handled by Astro's injectRoute or this meta tag) */}
+    {noIndex ? (
+        <meta name="robots" content="noindex, follow" />
+    ) : (
+        <meta name="robots" content="index, follow" />
+    )}
+
+    {/* Canonical and Language Links */}
+    <link rel="canonical" href={canonicalUrl} />
+    {alternateLinks.map(link => (
+        <link rel="alternate" hreflang={link.lang} href={link.href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={xDefaultHref} />
+
+    {/* Open Graph Meta Tags */}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} /> {/* OG URL is the canonical URL */}
+    <meta property="og:title" content={effectiveOgTitle} />
+    <meta property="og:description" content={effectiveOgDescription} />
+    {siteNameForMeta && <meta property="og:site_name" content={siteNameForMeta} />}
+    {currentOgLocale && <meta property="og:locale" content={currentOgLocale} />}
+    {/* Loop through finalOgImages (which would be prepared by Python or BaseLayout if auto-generated) */}
+    {finalOgImages.map(image => (
+        <>
+            <meta property="og:image" content={new URL(image.url, siteConfig.site_domain).href} />
+            {image.secure_url && <meta property="og:image:secure_url" content={new URL(image.secure_url, siteConfig.site_domain).href} />}
+            {image.type && <meta property="og:image:type" content={image.type} />}
+            {image.width && <meta property="og:image:width" content={image.width.toString()} />}
+            {image.height && <meta property="og:image:height" content={image.height.toString()} />}
+            {image.alt && <meta property="og:image:alt" content={image.alt} />}
+        </>
+    ))}
+
+    {/* Twitter Card Meta Tags */}
+    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={effectiveTwitterTitle} />
+    <meta name="twitter:description" content={effectiveTwitterDescription} />
+    {twitterSiteUsername && <meta name="twitter:site" content={twitterSiteUsername} />}
+    {twitterCreatorUsername && <meta name="twitter:creator" content={`@${twitterCreatorUsername.replace('@','')}`} />}
+    {/* Loop through finalTwitterImages */}
+    {finalTwitterImages.map(image => (
+        <>
+            <meta name="twitter:image" content={new URL(image.url, siteConfig.site_domain).href} />
+            {image.alt && <meta name="twitter:image:alt" content={image.alt} />}
+            {/* Twitter specific width/height for certain cards if needed, though often inferred or less critical */}
+            {/* image.width && <meta name="twitter:image:width" content={image.width.toString()} /> */}
+            {/* image.height && <meta name="twitter:image:height" content={image.height.toString()} /> */}
+        </>
+    ))}
+    
+    {/* Favicon and Generator */}
+    {faviconPath.endsWith('.svg') ? (
+        <link rel="icon" type="image/svg+xml" href={faviconPath} />
+    ) : faviconPath.endsWith('.ico') ? (
+        <link rel="icon" type="image/x-icon" href={faviconPath} />
+    ) : (
+        <link rel="icon" type="image/png" href={faviconPath} />
+    )}
+    {/* Additional favicon formats for better compatibility */}
+    <link rel="apple-touch-icon" sizes="180x180" href="/placeholder/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/placeholder/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/placeholder/favicon-16x16.png" />
+    <meta name="generator" content={Astro.generator} />
+
+    {/* Global styles are imported (e.g., "../styles/global.css") */}
+    {/* Removed inline <style is:global> block. */}
+
+    <slot name="head" /> {/* For page-specific JSON-LD, additional CSS/JS links */}
+</head>

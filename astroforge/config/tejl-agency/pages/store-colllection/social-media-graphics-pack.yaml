@@ -1,0 +1,200 @@
+# Product: Social Media Graphics Pack
+product_id: social-media-graphics-pack
+category_id: templates
+date_published: "2025-10-20"
+
+sku: "TEJL-TPL-002"
+brand: "TEJL Digital"
+product_type: digital
+
+hr:
+  slug: social-media-graphics-pack
+  title: "Social Media Graphics Pack"
+  excerpt: "200+ gotovih grafika za Instagram, Facebook i LinkedIn."
+
+  description: |
+    Kompletni paket profesionalnih grafika za društvene mreže.
+    Potpuno prilagodljive u Canva-i - bez potrebe za dizajnerskim vještinama!
+
+  content: |
+    ## Profesionalne Grafike za Svaku Priliku
+
+    Zamislite da imate pristup profesionalnim dizajnima za svaki post koji trebate
+    objaviti. S našim Social Media Graphics Pack, to postaje stvarnost.
+
+    ### Što Dobivate
+
+    **Instagram (100+ dizajna)**
+    - Feed postovi (1080x1080)
+    - Stories (1080x1920)
+    - Reels cover
+    - Carousel templates
+    - Highlights icons
+
+    **Facebook (50+ dizajna)**
+    - Post templates
+    - Cover photos
+    - Event covers
+    - Ad templates
+
+    **LinkedIn (50+ dizajna)**
+    - Post templates
+    - Banner images
+    - Article covers
+    - Carousel documents
+
+    ### Stilovi Uključeni
+
+    - Minimalistički
+    - Bold & Colorful
+    - Professional/Corporate
+    - Lifestyle/Aesthetic
+    - E-commerce/Sales
+
+    ## Zašto Canva?
+
+    Canva je besplatna i jednostavna za korištenje. Svi naši dizajni su optimizirani
+    za Canva editor, tako da možete prilagoditi boje, fontove i slike u samo par klikova.
+
+  featured_image: /images/products/social-graphics.jpg
+  featured_image_alt: "Social Media Graphics Pack"
+
+  price: 49.00
+  currency: "EUR"
+  availability: InStock
+  delivery_info: "Canva link za instant pristup"
+
+  features:
+    - title: "200+ Dizajna"
+      description: "Sve platforme pokrivene"
+      icon: "image"
+    - title: "Canva Ready"
+      description: "Uredi u par klikova"
+      icon: "edit"
+    - title: "5 Stilova"
+      description: "Za svaku brand osobnost"
+      icon: "palette"
+    - title: "Besplatna Ažuriranja"
+      description: "Novi dizajni svaki mjesec"
+      icon: "refresh-cw"
+
+  aggregate_rating:
+    rating_value: 4.8
+    review_count: 156
+    best_rating: 5
+
+  reviews:
+    - author: "Sara J."
+      role: "Instagram Influencer"
+      rating: 5
+      text: "Moj feed nikad nije izgledao bolje! Preporučujem svima."
+      date: "2025-11-15"
+
+  related_products:
+    - content-calendar-template
+    - seo-audit-toolkit
+
+  seo_title: "Social Media Graphics Pack - 200+ Dizajna | TEJL Digital"
+  seo_description: "200+ profesionalnih grafika za Instagram, Facebook i LinkedIn. Canva ready. Samo 49€."
+
+  tags:
+    - template
+    - social-media
+    - grafike
+    - canva
+
+en:
+  slug: social-media-graphics-pack
+  title: "Social Media Graphics Pack"
+  excerpt: "200+ ready-made graphics for Instagram, Facebook and LinkedIn."
+
+  description: |
+    Complete pack of professional social media graphics.
+    Fully customizable in Canva - no design skills required!
+
+  content: |
+    ## Professional Graphics for Every Occasion
+
+    Imagine having access to professional designs for every post you need
+    to publish. With our Social Media Graphics Pack, that becomes reality.
+
+    ### What You Get
+
+    **Instagram (100+ designs)**
+    - Feed posts (1080x1080)
+    - Stories (1080x1920)
+    - Reels cover
+    - Carousel templates
+    - Highlights icons
+
+    **Facebook (50+ designs)**
+    - Post templates
+    - Cover photos
+    - Event covers
+    - Ad templates
+
+    **LinkedIn (50+ designs)**
+    - Post templates
+    - Banner images
+    - Article covers
+    - Carousel documents
+
+    ### Styles Included
+
+    - Minimalist
+    - Bold & Colorful
+    - Professional/Corporate
+    - Lifestyle/Aesthetic
+    - E-commerce/Sales
+
+    ## Why Canva?
+
+    Canva is free and easy to use. All our designs are optimized
+    for Canva editor, so you can customize colors, fonts and images in just a few clicks.
+
+  featured_image: /images/products/social-graphics.jpg
+  featured_image_alt: "Social Media Graphics Pack"
+
+  price: 49.00
+  currency: "EUR"
+  availability: InStock
+  delivery_info: "Canva link for instant access"
+
+  features:
+    - title: "200+ Designs"
+      description: "All platforms covered"
+      icon: "image"
+    - title: "Canva Ready"
+      description: "Edit in a few clicks"
+      icon: "edit"
+    - title: "5 Styles"
+      description: "For every brand personality"
+      icon: "palette"
+    - title: "Free Updates"
+      description: "New designs every month"
+      icon: "refresh-cw"
+
+  aggregate_rating:
+    rating_value: 4.8
+    review_count: 156
+    best_rating: 5
+
+  reviews:
+    - author: "Sarah J."
+      role: "Instagram Influencer"
+      rating: 5
+      text: "My feed has never looked better! Recommend to everyone."
+      date: "2025-11-15"
+
+  related_products:
+    - content-calendar-template
+    - seo-audit-toolkit
+
+  seo_title: "Social Media Graphics Pack - 200+ Designs | TEJL Digital"
+  seo_description: "200+ professional graphics for Instagram, Facebook and LinkedIn. Canva ready. Only €49."
+
+  tags:
+    - template
+    - social-media
+    - graphics
+    - canva

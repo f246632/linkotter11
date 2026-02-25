@@ -1,0 +1,44 @@
+---
+const {
+  id,
+  title,
+  tags = [],
+  show_count = false,
+  variant
+} = Astro.props;
+
+// Variant can be: "chips", "pills", "links", "badges"
+const variantClass = variant || "chips";
+---
+<section id={id} class="collection-tags-section" data-variant={variantClass}>
+  <div class="container-global">
+    {title && (
+      <div class="collection-tags-header">
+        <h3 class="collection-tags-title">{title}</h3>
+      </div>
+    )}
+
+    <div class="collection-tags-list">
+      {tags && tags.map((tagItem: any) => {
+        const displayLabel = tagItem.label || tagItem.tag;
+        const tagUrl = tagItem.url;
+
+        return tagUrl ? (
+          <a href={tagUrl} class={`collection-tag tag-${variantClass}`}>
+            <span class="tag-label">{displayLabel}</span>
+            {show_count && tagItem.count !== undefined && (
+              <span class="tag-count">({tagItem.count})</span>
+            )}
+          </a>
+        ) : (
+          <span class={`collection-tag tag-${variantClass}`}>
+            <span class="tag-label">{displayLabel}</span>
+            {show_count && tagItem.count !== undefined && (
+              <span class="tag-count">({tagItem.count})</span>
+            )}
+          </span>
+        );
+      })}
+    </div>
+  </div>
+</section>

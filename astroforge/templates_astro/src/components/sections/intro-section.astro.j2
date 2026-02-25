@@ -1,0 +1,58 @@
+---
+import { parseMarkdown } from '../../utils/markdown';
+
+const { id, title, subtitle, text, image_src, image_alt, video_url, cta, variant } = Astro.props;
+const htmlContent = parseMarkdown(text);
+---
+<section id={id} class="intro-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    <div class="intro-inner">
+      {/* Content Column */}
+      <div class="intro-content">
+        {subtitle && <span class="intro-subtitle">{subtitle}</span>}
+        {title && <h2 class="intro-title">{title}</h2>}
+        {htmlContent && <div class="intro-text" set:html={htmlContent} />}
+        {cta && (
+          <a href={cta.url} class="intro-cta btn btn-primary">
+            {cta.text}
+          </a>
+        )}
+      </div>
+
+      {/* Media Column */}
+      {(image_src || video_url) && (
+        <div class="intro-media">
+          {video_url ? (
+            <div class="intro-video-wrapper">
+              {video_url.includes('youtube.com') || video_url.includes('youtu.be') ? (
+                <iframe
+                  src={`https://www.youtube.com/embed/${video_url.split('v=')[1]?.split('&')[0] || video_url.split('/').pop()}`}
+                  class="intro-video"
+                  title="Video"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                />
+              ) : video_url.includes('vimeo.com') ? (
+                <iframe
+                  src={`https://player.vimeo.com/video/${video_url.split('/').pop()}`}
+                  class="intro-video"
+                  title="Video"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowfullscreen
+                />
+              ) : (
+                <video class="intro-video" controls>
+                  <source src={video_url} />
+                  Your browser does not support the video tag.
+                </video>
+              )}
+            </div>
+          ) : image_src && (
+            <img src={image_src} alt={image_alt || ""} class="intro-image" loading="lazy" />
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+

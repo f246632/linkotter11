@@ -1,0 +1,76 @@
+# ==========================================
+# PROJECT IDENTITY
+# ==========================================
+
+# 1. CORE METADATA
+name: "ASTROFORGE"
+description: "Enterprise precompiler framework that transforms YAML configs into production-ready Astro websites with full SEO, multilingual support, and Schema.org structured data"
+status: "Active Development"
+version: "2.0.0"
+created_at: "2024-01-01"
+last_updated: "2026-01-19"
+
+operator:
+  name: "Eris-Margeta"
+  email: "eris.margeta@gmail.com"
+  team: "TEJL Development Team"
+client: "Internal / Open Source"
+
+structure:
+  work_orders: "./PROJECT-INTERNAL/WORK-ORDERS/"
+  docs: "./PROJECT-INTERNAL/DOCUMENTS/"
+  guides: "./PROJECT-INTERNAL/GUIDES/"
+  architecture: "./PROJECT-INTERNAL/ARCHITECTURE/"
+  checkpoints: "./PROJECT-INTERNAL/CHECKPOINTS/"
+
+tech_stack:
+  backend: "Python 3.13"
+  frontend: "Astro 5+, Tailwind CSS 4+"
+  templating: "Jinja2"
+  validation: "Pydantic v2"
+  build: "pnpm, Docker"
+  testing: "pytest"
+
+tags:
+  - "Static Site Generator"
+  - "SEO"
+  - "Schema.org"
+  - "Multilingual"
+  - "Astro"
+  - "Python"
+  - "Enterprise"
+  - "Precompiler"
+
+# LINKS
+repo: "https://github.com/tejl/astroforge"
+homepage: ""
+license: "Proprietary"
+
+# PROJECT-SPECIFIC
+frameworks:
+  - name: "Astro"
+    version: "5+"
+    purpose: "Static site generation"
+  - name: "Pydantic"
+    version: "2.x"
+    purpose: "YAML config validation"
+  - name: "Jinja2"
+    version: "3.x"
+    purpose: "Template rendering"
+
+key_features:
+  - "Multi-tenant website generation"
+  - "Universal collection system (any schema type)"
+  - "150+ Schema.org types supported"
+  - "Full SEO automation (canonical, hreflang, meta)"
+  - "Multilingual content management"
+  - "Sales funnel integration"
+  - "Opportunity detection via precompiler"
+
+entry_points:
+  generator: "src_py/generator/main.py"
+  validator: "src_py/validator/"
+  models: "src_py/config_models/"
+  jsonld: "src_py/jsonld/"
+  templates: "templates_astro/"
+  configs: "config/"

@@ -1,0 +1,15 @@
+---
+import { parseMarkdown } from '../../utils/markdown';
+
+const { id, subheading, text, variant } = Astro.props;
+const htmlContent = parseMarkdown(text);
+---
+<section id={id} class="rich-text-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    <div class="rich-text-wrapper">
+      {subheading && <h2 class="rich-text-subheading">{subheading}</h2>}
+      <div class="rich-text-prose" set:html={htmlContent} />
+    </div>
+  </div>
+</section>
+

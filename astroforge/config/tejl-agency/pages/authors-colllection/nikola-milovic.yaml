@@ -1,0 +1,46 @@
+# Author: Nikola Milovic
+author_id: nikola-milovic
+
+hr:
+  slug: nikola-milovic
+  title: "Nikola Milović - CTO & Lead Developer"
+  name: "Nikola Milović"
+  role: "CTO & Lead Developer"
+  bio: |
+    Nikola je tehnički direktor TEJL Digitala i strastven web developer s iskustvom u modernim tehnologijama. Vodi razvojni tim i osigurava da svaki projekt bude izgrađen prema najvišim standardima performansi i sigurnosti.
+
+    Sa stručnošću u Astro, React, Node.js i modernim web frameworkcima, Nikola gradi web stranice koje su brze, sigurne i optimizirane za pretraživače.
+  expertise:
+    - "Web razvoj"
+    - "Astro & React"
+    - "Performanse i Core Web Vitals"
+    - "Web sigurnost"
+  image: "/images/authors/nikola-milovic.jpg"
+  email: "nikola@tejl.hr"
+  social:
+    linkedin: "https://linkedin.com/in/nikolamilovic"
+    github: "https://github.com/nikolamilovic"
+  seo_title: "Nikola Milović - CTO & Lead Developer | TEJL Digital"
+  seo_description: "Upoznajte Nikolu Milovića, tehničkog direktora TEJL Digitala. Stručnjak za web razvoj i moderne web tehnologije."
+
+en:
+  slug: nikola-milovic
+  title: "Nikola Milović - CTO & Lead Developer"
+  name: "Nikola Milović"
+  role: "CTO & Lead Developer"
+  bio: |
+    Nikola is the CTO of TEJL Digital and a passionate web developer with experience in modern technologies. He leads the development team and ensures every project is built to the highest standards of performance and security.
+
+    With expertise in Astro, React, Node.js, and modern web frameworks, Nikola builds websites that are fast, secure, and optimized for search engines.
+  expertise:
+    - "Web development"
+    - "Astro & React"
+    - "Performance & Core Web Vitals"
+    - "Web security"
+  image: "/images/authors/nikola-milovic.jpg"
+  email: "nikola@tejl.hr"
+  social:
+    linkedin: "https://linkedin.com/in/nikolamilovic"
+    github: "https://github.com/nikolamilovic"
+  seo_title: "Nikola Milović - CTO & Lead Developer | TEJL Digital"
+  seo_description: "Meet Nikola Milović, CTO of TEJL Digital. Expert in web development and modern web technologies."

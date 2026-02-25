@@ -1,0 +1,122 @@
+name: Code Quality & Security
+
+# Trigger on push to dev branch and pull requests to main branch
+on:
+  push:
+    branches: ['dev']
+  pull_request:
+    branches: ['main']
+
+# Cancel in-progress runs when a new run is triggered
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Single combined job - fails fast, saves CI minutes
+  quality-and-security:
+    name: Quality & Security Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      # Checkout code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Setup Python 3.14 (project requires ^3.14)
+      - name: Setup Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: 'pip'
+
+      # Install Poetry
+      - name: Install Poetry
+        run: |
+          curl -sSL https://install.python-poetry.org | python3 -
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+      # Configure Poetry
+      - name: Configure Poetry
+        run: |
+          poetry config virtualenvs.create true
+          poetry config virtualenvs.in-project true
+
+      # Cache Poetry dependencies
+      - name: Cache Poetry dependencies
+        uses: actions/cache@v4
+        with:
+          path: .venv
+          key: venv-${{ runner.os }}-py314-${{ hashFiles('**/poetry.lock') }}
+          restore-keys: |
+            venv-${{ runner.os }}-py314-
+
+      # Install dependencies
+      - name: Install dependencies
+        run: poetry install --no-interaction --no-root
+
+      # ========================================================================
+      # QUALITY CHECKS (fail fast - each step blocks the next)
+      # ========================================================================
+
+      # Step 1: Ruff linter
+      - name: Run Ruff linter
+        run: poetry run ruff check src_py/ --output-format=github
+
+      # Step 2: Ruff formatter check
+      - name: Check code formatting
+        run: poetry run ruff format src_py/ --check
+
+      # Step 3: MyPy type checker
+      - name: Run MyPy type checker
+        run: |
+          cd src_py
+          poetry run mypy -p config_models -p mcp_server --pretty
+
+      # Step 4: Pytest with coverage (skip e2e tests - require full site generation)
+      - name: Run tests with coverage
+        run: |
+          poetry run pytest \
+            --ignore=scripts/tests/e2e/ \
+            --cov=src_py \
+            --cov-report=term-missing \
+            --cov-report=xml \
+            --cov-fail-under=80 \
+            -q
+
+      # ========================================================================
+      # SECURITY CHECKS (only run if quality checks pass)
+      # ========================================================================
+
+      # Step 5: Poetry check (dependency integrity)
+      - name: Run Poetry audit
+        run: poetry check
+
+      # Step 6: Bandit security scan
+      - name: Run Bandit security scan
+        run: poetry run bandit -c pyproject.toml -r src_py/ editor/ -q
+
+      # ========================================================================
+      # REPORTING (only if checks pass or fail)
+      # ========================================================================
+
+      # Upload coverage to Codecov (optional - requires setup)
+      - name: Upload coverage reports
+        if: always()
+        uses: codecov/codecov-action@v4
+        with:
+          file: ./coverage.xml
+          flags: unittests
+          fail_ci_if_error: false
+          token: ${{ secrets.CODECOV_TOKEN }}
+        continue-on-error: true
+
+      # Upload Bandit report
+      - name: Upload Bandit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bandit-security-report
+          path: bandit-report.json
+        continue-on-error: true

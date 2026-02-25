@@ -1,0 +1,413 @@
+# Portfolio listing page with collection configuration
+page_id: "portfolio"
+
+# Page-level tags
+tags:
+  - portfolio
+  - case-studies
+  - projects
+  - web-development
+  - branding
+
+# Collection configuration (merged from collections/portfolio/_collection.yaml)
+collection_type: portfolio
+schema_type: CreativeWork
+
+# URL prefixes per language
+url_config:
+  hr:
+    prefix: portfolio
+  en:
+    prefix: portfolio
+
+# Categories
+categories:
+  - id: web
+    hr:
+      name: Web stranice
+      slug: web
+    en:
+      name: Websites
+      slug: web
+  - id: ecommerce
+    hr:
+      name: E-commerce
+      slug: e-commerce
+    en:
+      name: E-commerce
+      slug: ecommerce
+  - id: seo
+    hr:
+      name: SEO
+      slug: seo-projekti
+    en:
+      name: SEO
+      slug: seo-projects
+  - id: branding
+    hr:
+      name: Brendiranje
+      slug: brendiranje
+    en:
+      name: Branding
+      slug: branding
+
+# Pagination
+pagination:
+  enabled: true
+  items_per_page: 12
+
+# Layout templates
+item_layout: portfolio-item
+listing_layout: portfolio-listing
+category_layout: blog-category
+
+# Breadcrumb labels
+breadcrumb_labels:
+  hr:
+    home: Početna
+    portfolio: Portfolio
+  en:
+    home: Home
+    portfolio: Portfolio
+
+hr:
+  slug: "portfolio"
+  seo:
+    title: "Portfolio - TEJL Digital | Naši projekti i rezultati"
+    meta_description: "Pogledajte naše uspješne projekte - od web stranica do SEO kampanja. Case studije s mjerljivim rezultatima."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "Portfolio"
+
+    - type: "page_header"
+      id: "portfolio-header-hr"
+      content:
+        title: "Naš portfolio"
+        intro_text: "Pogledajte case studije naših klijenata i rezultate koje smo postigli zajedno."
+
+    - type: "portfolio_grid"
+      id: "portfolio-grid-hr"
+      content:
+        show_filter: true
+        categories:
+          - "Web Dizajn"
+          - "E-commerce"
+          - "Brendiranje"
+          - "SaaS"
+          - "Zdravstvo"
+          - "Turizam"
+          - "Obrazovanje"
+          - "Nekretnine"
+        projects:
+          - title: "MediPlus Poliklinika"
+            slug: "mediplus-poliklinika"
+            description: "Medicinska platforma s online naručivanjem i telemedicinom"
+            category: "Zdravstvo"
+            thumbnail_src: "/images/portfolio/mediplus-thumb.jpg"
+            thumbnail_alt: "MediPlus poliklinika web platforma"
+            client: "MediPlus Poliklinika"
+            date: "2025-05-15"
+            url: "/mediplus-poliklinika/"
+          - title: "TechStart Hub"
+            slug: "techstart"
+            description: "Web platforma za startup inkubator s mentor matchingom"
+            category: "SaaS"
+            thumbnail_src: "/images/portfolio/techstart-thumb.jpg"
+            thumbnail_alt: "TechStart startup inkubator"
+            client: "TechStart Hub d.o.o."
+            date: "2025-09-15"
+            url: "/techstart/"
+          - title: "GreenLeaf Organic"
+            slug: "greenleaf-organic"
+            description: "E-commerce za organsku hranu s pretplatničkim modelom"
+            category: "E-commerce"
+            thumbnail_src: "/images/portfolio/greenleaf-thumb.jpg"
+            thumbnail_alt: "GreenLeaf organic e-commerce"
+            client: "GreenLeaf Organic d.o.o."
+            date: "2025-08-20"
+            url: "/greenleaf-organic/"
+          - title: "Odvjetnički Ured Kovač"
+            slug: "odvjetnicki-ured-kovac"
+            description: "Digitalna transformacija za uglednu odvjetničku firmu"
+            category: "Brendiranje"
+            thumbnail_src: "/images/portfolio/lawfirm-thumb.jpg"
+            thumbnail_alt: "Odvjetnički ured Kovač web"
+            client: "Kovač & Partneri"
+            date: "2025-06-01"
+            url: "/odvjetnicki-ured-kovac/"
+          - title: "Prime Nekretnine"
+            slug: "prime-nekretnine"
+            description: "Platforma za luksuzne nekretnine s virtualnim turama"
+            category: "Nekretnine"
+            thumbnail_src: "/images/portfolio/prime-thumb.jpg"
+            thumbnail_alt: "Prime Nekretnine platforma"
+            client: "Prime Nekretnine d.o.o."
+            date: "2025-02-15"
+            url: "/prime-nekretnine/"
+          - title: "Adriatic Adventures"
+            slug: "adriatic-adventures"
+            description: "Booking platforma za pustolovni turizam"
+            category: "Turizam"
+            thumbnail_src: "/images/portfolio/adriatic-thumb.jpg"
+            thumbnail_alt: "Adriatic Adventures booking"
+            client: "Adriatic Adventures d.o.o."
+            date: "2025-04-20"
+            url: "/adriatic-adventures/"
+          - title: "EduPro Academy"
+            slug: "edupro-academy"
+            description: "LMS platforma za online obrazovanje"
+            category: "Obrazovanje"
+            thumbnail_src: "/images/portfolio/edupro-thumb.jpg"
+            thumbnail_alt: "EduPro Academy platforma"
+            client: "EduPro Academy d.o.o."
+            date: "2025-03-10"
+            url: "/edupro-academy/"
+          - title: "FitStudio Zagreb"
+            slug: "fit-studio"
+            description: "Web stranica za fitness studio s online rezervacijama"
+            category: "Web Dizajn"
+            thumbnail_src: "/images/portfolio/fitstudio-thumb.jpg"
+            thumbnail_alt: "FitStudio fitness web"
+            client: "FitStudio Zagreb"
+            date: "2025-07-10"
+            url: "/fit-studio/"
+          - title: "CloudStack SaaS"
+            slug: "cloudstack-saas"
+            description: "Konverzijski optimizirana landing stranica za SaaS startup"
+            category: "SaaS"
+            thumbnail_src: "/images/portfolio/cloudstack-thumb.jpg"
+            thumbnail_alt: "CloudStack SaaS web"
+            client: "CloudStack d.o.o."
+            date: "2025-10-01"
+            url: "/cloudstack-saas/"
+          - title: "Moderna Interiors"
+            slug: "moderna-interiors"
+            description: "Elegantna portfolio web stranica za studio dizajna interijera"
+            category: "Web Dizajn"
+            thumbnail_src: "/images/portfolio/moderna-thumb.jpg"
+            thumbnail_alt: "Moderna Interiors portfolio"
+            client: "Moderna Studio"
+            date: "2025-01-20"
+            url: "/moderna-interiors/"
+          - title: "PetPal Salon"
+            slug: "petpal-salon"
+            description: "Web stranica za salon za kućne ljubimce s online rezervacijama"
+            category: "Web Dizajn"
+            thumbnail_src: "/images/portfolio/petpal-thumb.jpg"
+            thumbnail_alt: "PetPal Salon web"
+            client: "PetPal Salon"
+            date: "2024-12-15"
+            url: "/petpal-salon/"
+          - title: "TechShop E-commerce"
+            slug: "techshop-ecommerce"
+            description: "E-commerce platforma za tehnološke proizvode"
+            category: "E-commerce"
+            thumbnail_src: "/images/portfolio/techshop-thumb.jpg"
+            thumbnail_alt: "TechShop e-commerce"
+            client: "TechShop d.o.o."
+            date: "2024-11-10"
+            url: "/techshop-ecommerce/"
+          - title: "Gusto Bistro"
+            slug: "gusto-bistro"
+            description: "Kompletno brendiranje i web za novi restoran"
+            category: "Brendiranje"
+            thumbnail_src: "/images/portfolio/gusto-bistro-thumb.jpg"
+            thumbnail_alt: "Gusto Bistro brendiranje"
+            client: "Gusto Bistro"
+            date: "2024-09-15"
+            url: "/gusto-bistro/"
+          - title: "Zen Yoga Studio"
+            slug: "zen-yoga"
+            description: "Moderna web stranica za yoga studio s online rezervacijama"
+            category: "Web Dizajn"
+            thumbnail_src: "/images/portfolio/zen-yoga-thumb.jpg"
+            thumbnail_alt: "Zen Yoga Studio web"
+            client: "Zen Yoga"
+            date: "2024-08-20"
+            url: "/zen-yoga/"
+
+    - type: "call_to_action_banner"
+      id: "portfolio-cta-hr"
+      content:
+        title: "Želite sličan projekt? Razgovarajmo o vašim idejama."
+        button:
+          type: "primary"
+          text: "Kontaktirajte nas"
+          url: "/kontakt/"
+
+en:
+  slug: "portfolio"
+  seo:
+    title: "Portfolio - TEJL Digital | Our projects and results"
+    meta_description: "View our successful projects - from websites to SEO campaigns. Case studies with measurable results."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "Portfolio"
+
+    - type: "page_header"
+      id: "portfolio-header-en"
+      content:
+        title: "Our Portfolio"
+        intro_text: "View case studies of our clients and the results we achieved together."
+
+    - type: "portfolio_grid"
+      id: "portfolio-grid-en"
+      content:
+        show_filter: true
+        categories:
+          - "Web Design"
+          - "E-commerce"
+          - "Branding"
+          - "SaaS"
+          - "Healthcare"
+          - "Tourism"
+          - "Education"
+          - "Real Estate"
+        projects:
+          - title: "MediPlus Clinic"
+            slug: "mediplus-clinic"
+            description: "Medical platform with online scheduling and telemedicine"
+            category: "Healthcare"
+            thumbnail_src: "/images/portfolio/mediplus-thumb.jpg"
+            thumbnail_alt: "MediPlus clinic web platform"
+            client: "MediPlus Polyclinic"
+            date: "2025-05-15"
+            url: "/en/mediplus-clinic/"
+          - title: "TechStart Hub"
+            slug: "techstart"
+            description: "Web platform for startup incubator with mentor matching"
+            category: "SaaS"
+            thumbnail_src: "/images/portfolio/techstart-thumb.jpg"
+            thumbnail_alt: "TechStart startup incubator"
+            client: "TechStart Hub d.o.o."
+            date: "2025-09-15"
+            url: "/en/techstart/"
+          - title: "GreenLeaf Organic"
+            slug: "greenleaf-organic"
+            description: "E-commerce for organic food with subscription model"
+            category: "E-commerce"
+            thumbnail_src: "/images/portfolio/greenleaf-thumb.jpg"
+            thumbnail_alt: "GreenLeaf organic e-commerce"
+            client: "GreenLeaf Organic d.o.o."
+            date: "2025-08-20"
+            url: "/en/greenleaf-organic/"
+          - title: "Kovač & Partners Law Firm"
+            slug: "lawfirm-kovac-partners"
+            description: "Digital transformation for prestigious law firm"
+            category: "Branding"
+            thumbnail_src: "/images/portfolio/lawfirm-thumb.jpg"
+            thumbnail_alt: "Kovač & Partners law firm website"
+            client: "Kovač & Partners"
+            date: "2025-06-01"
+            url: "/en/lawfirm-kovac-partners/"
+          - title: "Prime Real Estate"
+            slug: "prime-realestate"
+            description: "Platform for luxury real estate with virtual tours"
+            category: "Real Estate"
+            thumbnail_src: "/images/portfolio/prime-thumb.jpg"
+            thumbnail_alt: "Prime Real Estate platform"
+            client: "Prime Nekretnine d.o.o."
+            date: "2025-02-15"
+            url: "/en/prime-realestate/"
+          - title: "Adriatic Adventures"
+            slug: "adriatic-adventures"
+            description: "Booking platform for adventure tourism"
+            category: "Tourism"
+            thumbnail_src: "/images/portfolio/adriatic-thumb.jpg"
+            thumbnail_alt: "Adriatic Adventures booking"
+            client: "Adriatic Adventures d.o.o."
+            date: "2025-04-20"
+            url: "/en/adriatic-adventures/"
+          - title: "EduPro Academy"
+            slug: "edupro-academy"
+            description: "LMS platform for online education"
+            category: "Education"
+            thumbnail_src: "/images/portfolio/edupro-thumb.jpg"
+            thumbnail_alt: "EduPro Academy platform"
+            client: "EduPro Academy d.o.o."
+            date: "2025-03-10"
+            url: "/en/edupro-academy/"
+          - title: "FitStudio Zagreb"
+            slug: "fit-studio"
+            description: "Website for fitness studio with online bookings"
+            category: "Web Design"
+            thumbnail_src: "/images/portfolio/fitstudio-thumb.jpg"
+            thumbnail_alt: "FitStudio fitness website"
+            client: "FitStudio Zagreb"
+            date: "2025-07-10"
+            url: "/en/fit-studio/"
+          - title: "CloudStack SaaS"
+            slug: "cloudstack-saas"
+            description: "Conversion-optimized landing page for SaaS startup"
+            category: "SaaS"
+            thumbnail_src: "/images/portfolio/cloudstack-thumb.jpg"
+            thumbnail_alt: "CloudStack SaaS website"
+            client: "CloudStack d.o.o."
+            date: "2025-10-01"
+            url: "/en/cloudstack-saas/"
+          - title: "Moderna Interiors"
+            slug: "moderna-interiors"
+            description: "Elegant portfolio website for interior design studio"
+            category: "Web Design"
+            thumbnail_src: "/images/portfolio/moderna-thumb.jpg"
+            thumbnail_alt: "Moderna Interiors portfolio"
+            client: "Moderna Studio"
+            date: "2025-01-20"
+            url: "/en/moderna-interiors/"
+          - title: "PetPal Salon"
+            slug: "petpal-salon"
+            description: "Website for pet grooming salon with online bookings"
+            category: "Web Design"
+            thumbnail_src: "/images/portfolio/petpal-thumb.jpg"
+            thumbnail_alt: "PetPal Salon website"
+            client: "PetPal Salon"
+            date: "2024-12-15"
+            url: "/en/petpal-salon/"
+          - title: "TechShop E-commerce"
+            slug: "techshop-ecommerce"
+            description: "E-commerce platform for technology products"
+            category: "E-commerce"
+            thumbnail_src: "/images/portfolio/techshop-thumb.jpg"
+            thumbnail_alt: "TechShop e-commerce"
+            client: "TechShop d.o.o."
+            date: "2024-11-10"
+            url: "/en/techshop-ecommerce/"
+          - title: "Gusto Bistro"
+            slug: "gusto-bistro"
+            description: "Complete branding and website for a new restaurant"
+            category: "Branding"
+            thumbnail_src: "/images/portfolio/gusto-bistro-thumb.jpg"
+            thumbnail_alt: "Gusto Bistro branding"
+            client: "Gusto Bistro"
+            date: "2024-09-15"
+            url: "/en/gusto-bistro/"
+          - title: "Zen Yoga Studio"
+            slug: "zen-yoga"
+            description: "Modern website for yoga studio with online bookings"
+            category: "Web Design"
+            thumbnail_src: "/images/portfolio/zen-yoga-thumb.jpg"
+            thumbnail_alt: "Zen Yoga Studio website"
+            client: "Zen Yoga"
+            date: "2024-08-20"
+            url: "/en/zen-yoga/"
+
+    - type: "call_to_action_banner"
+      id: "portfolio-cta-en"
+      content:
+        title: "Want a similar project? Let's talk about your ideas."
+        button:
+          type: "primary"
+          text: "Contact us"
+          url: "/en/contact/"

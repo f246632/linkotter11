@@ -1,0 +1,38 @@
+---
+const {
+  id,
+  title,
+  button,           // Legacy: button object with url and text properties
+  button_text,      // New: individual props for button text
+  button_url,       // New: individual props for button URL
+  variant,
+  is_draft = false,  // ADR-005: Draft links redirect to homepage
+  lang = 'en'
+} = Astro.props;
+import Button from '@/components/ui/button.astro';
+
+// Support both button object and individual props
+const btnText = button?.text || button_text;
+const btnUrl = button?.url || button_url;
+const btnIsDraft = button?.is_draft || is_draft;
+---
+<section id={id} class="cta-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    <div class="cta-content-wrapper">
+      <h2 class="cta-title">{title}</h2>
+
+      {btnText && btnUrl && (
+        <div class="cta-actions">
+          <Button
+            href={btnUrl}
+            label={btnText}
+            variant="primary"
+            is_draft={btnIsDraft}
+            lang={lang}
+          />
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+

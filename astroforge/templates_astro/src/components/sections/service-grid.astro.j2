@@ -1,0 +1,75 @@
+---
+import Icon from '../ui/Icon.astro';
+import { Check } from '@lucide/astro';
+
+const { id, title, subtitle, services, variant } = Astro.props;
+
+function formatPrice(price: any): string {
+  if (!price) return '';
+  const formatted = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: price.currency || 'USD',
+    minimumFractionDigits: 0,
+  }).format(price.amount);
+  return price.unit ? `${formatted} ${price.unit}` : formatted;
+}
+---
+<section id={id} class="service-grid-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    {(title || subtitle) && (
+      <div class="service-grid-header">
+        {title && <h2 class="service-grid-title">{title}</h2>}
+        {subtitle && <p class="service-grid-subtitle">{subtitle}</p>}
+      </div>
+    )}
+
+    <div class="service-grid-layout">
+      {services && services.map((service: any) => (
+        <article class="service-card" data-service={service.slug}>
+          {service.image_src && (
+            <div class="service-card-image">
+              <img src={service.image_src} alt={service.image_alt || service.name} loading="lazy" />
+            </div>
+          )}
+
+          <div class="service-card-content">
+            {service.icon && (
+              <div class="service-card-icon">
+                <Icon name={service.icon} size={32} />
+              </div>
+            )}
+
+            <h3 class="service-card-name">{service.name}</h3>
+            <p class="service-card-desc">{service.description}</p>
+
+            {service.features && service.features.length > 0 && (
+              <ul class="service-card-features">
+                {service.features.map((feature: string) => (
+                  <li class="service-feature-item">
+                    <span class="feature-check">
+                      <Check size={16} />
+                    </span>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {service.price && (
+              <div class="service-card-price">
+                {formatPrice(service.price)}
+              </div>
+            )}
+
+            {service.cta_url && (
+              <a href={service.cta_url} class="btn btn-secondary service-card-cta">
+                {service.cta_text || 'Learn More'}
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+

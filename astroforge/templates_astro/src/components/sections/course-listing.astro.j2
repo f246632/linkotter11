@@ -1,0 +1,256 @@
+---
+import { Clock, Users, Award, BookOpen, Play, Star, Globe, CheckCircle } from '@lucide/astro';
+
+const { id, title, subtitle, courses, variant, show_filters } = Astro.props;
+
+// Duration formatting helper (ISO 8601 duration to readable)
+function formatDuration(isoDuration: string): string {
+  if (!isoDuration) return '';
+  // Handle PT10H30M format
+  const match = isoDuration.match(/PT(\d+H)?(\d+M)?/);
+  if (!match) return isoDuration;
+  const hours = match[1] ? parseInt(match[1]) : 0;
+  const minutes = match[2] ? parseInt(match[2]) : 0;
+  if (hours && minutes) return `${hours}h ${minutes}m`;
+  if (hours) return `${hours} hours`;
+  if (minutes) return `${minutes} min`;
+  return isoDuration;
+}
+
+// Currency formatting helper
+function formatPrice(amount: number, currency: string = 'EUR'): string {
+  if (amount === 0) return 'Free';
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
+// Level colors
+const levelColors: Record<string, string> = {
+  'Beginner': 'level-beginner',
+  'Intermediate': 'level-intermediate',
+  'Advanced': 'level-advanced',
+  'All Levels': 'level-all',
+};
+
+// Get course URL - use explicit url if provided, otherwise # placeholder
+function getCourseUrl(course: any): string {
+  if (course.url) return course.url;
+  return "#";
+}
+---
+<section id={id} class="course-listing-section" data-variant={variant || "grid"}>
+  <div class="container-global">
+    {title && <h2 class="section-title">{title}</h2>}
+    {subtitle && <p class="section-subtitle">{subtitle}</p>}
+
+    {show_filters && (
+      <div class="course-filters">
+        <select class="filter-select" id={`${id}-level-filter`}>
+          <option value="">All Levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+        <select class="filter-select" id={`${id}-format-filter`}>
+          <option value="">All Formats</option>
+          <option value="online">Online</option>
+          <option value="in-person">In-Person</option>
+          <option value="hybrid">Hybrid</option>
+        </select>
+        <select class="filter-select" id={`${id}-price-filter`}>
+          <option value="">All Prices</option>
+          <option value="free">Free</option>
+          <option value="paid">Paid</option>
+        </select>
+      </div>
+    )}
+
+    <div class="course-grid" itemscope itemtype="https://schema.org/ItemList">
+      <meta itemprop="numberOfItems" content={courses?.length?.toString() || '0'} />
+      {courses && courses.map((course: any, index: number) => (
+        <article
+          class={`course-card course-format-${course.course_format || 'online'}`}
+          itemscope
+          itemtype="https://schema.org/Course"
+          itemprop="itemListElement"
+        >
+          <meta itemprop="position" content={(index + 1).toString()} />
+
+          <div class="course-image-wrapper">
+            <a href={getCourseUrl(course)} class="course-image-link">
+              <img
+                src={course.image_src}
+                alt={course.image_alt || course.name}
+                class="course-image"
+                loading="lazy"
+                itemprop="image"
+              />
+            </a>
+
+            <span class={`course-level-badge ${levelColors[course.skill_level] || ''}`}>
+              {course.skill_level}
+            </span>
+
+            {course.has_certificate && (
+              <span class="course-badge course-badge-certificate" title="Certificate included">
+                <Award size={16} />
+              </span>
+            )}
+
+            {course.is_free && (
+              <span class="course-badge course-badge-free">Free</span>
+            )}
+          </div>
+
+          <div class="course-content">
+            {/* Provider/Organization */}
+            {course.provider && (
+              <span class="course-provider" itemprop="provider" itemscope itemtype="https://schema.org/Organization">
+                <span itemprop="name">{course.provider}</span>
+              </span>
+            )}
+
+            <h3 class="course-name">
+              <a href={getCourseUrl(course)} itemprop="name">{course.name}</a>
+            </h3>
+
+            <p class="course-description" itemprop="description">{course.description}</p>
+
+            {/* Instructor */}
+            {course.instructor && (
+              <div class="course-instructor" itemprop="hasCourseInstance" itemscope itemtype="https://schema.org/CourseInstance">
+                <span itemprop="instructor" itemscope itemtype="https://schema.org/Person">
+                  {course.instructor.image && (
+                    <img
+                      src={course.instructor.image}
+                      alt={course.instructor.name}
+                      class="instructor-avatar"
+                      itemprop="image"
+                    />
+                  )}
+                  <span class="instructor-info">
+                    <span itemprop="name">{course.instructor.name}</span>
+                    {course.instructor.job_title && (
+                      <span class="instructor-title" itemprop="jobTitle">{course.instructor.job_title}</span>
+                    )}
+                  </span>
+                </span>
+              </div>
+            )}
+
+            {/* Course Meta */}
+            <div class="course-meta">
+              {course.duration && (
+                <div class="meta-item" itemprop="hasCourseInstance" itemscope itemtype="https://schema.org/CourseInstance">
+                  <Clock size={14} />
+                  <span itemprop="duration">{formatDuration(course.duration)}</span>
+                </div>
+              )}
+
+              {course.modules && course.modules.length > 0 && (
+                <div class="meta-item">
+                  <BookOpen size={14} />
+                  <span>{course.modules.length} modules</span>
+                </div>
+              )}
+
+              {course.enrollment_count && (
+                <div class="meta-item">
+                  <Users size={14} />
+                  <span>{course.enrollment_count.toLocaleString()} students</span>
+                </div>
+              )}
+
+              <div class="meta-item">
+                <Globe size={14} />
+                <span itemprop="inLanguage">{course.language?.toUpperCase() || 'EN'}</span>
+              </div>
+            </div>
+
+            {/* Rating */}
+            {course.aggregate_rating && course.review_count && (
+              <div class="course-rating" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+                <span class="rating-value" itemprop="ratingValue">{course.aggregate_rating.toFixed(1)}</span>
+                <div class="rating-stars">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      size={14}
+                      class={star <= Math.round(course.aggregate_rating) ? 'star-filled' : 'star-empty'}
+                    />
+                  ))}
+                </div>
+                <span class="rating-count">
+                  (<span itemprop="reviewCount">{course.review_count.toLocaleString()}</span>)
+                </span>
+                <meta itemprop="bestRating" content="5" />
+              </div>
+            )}
+
+            {/* Learning Outcomes */}
+            {course.learning_outcomes && course.learning_outcomes.length > 0 && (
+              <ul class="course-outcomes">
+                {course.learning_outcomes.slice(0, 3).map((outcome: string) => (
+                  <li>
+                    <CheckCircle size={14} />
+                    <span>{outcome}</span>
+                  </li>
+                ))}
+                {course.learning_outcomes.length > 3 && (
+                  <li class="outcomes-more">+{course.learning_outcomes.length - 3} more</li>
+                )}
+              </ul>
+            )}
+
+            {/* Modules Preview */}
+            {course.modules && course.modules.length > 0 && (
+              <div class="course-modules-preview">
+                <details>
+                  <summary>Course Curriculum ({course.modules.length} modules)</summary>
+                  <ul class="modules-list" itemprop="hasPart" itemscope itemtype="https://schema.org/Syllabus">
+                    {course.modules.slice(0, 5).map((module: any) => (
+                      <li class="module-item">
+                        <span class="module-title">{module.title}</span>
+                        {module.duration && (
+                          <span class="module-duration">{formatDuration(module.duration)}</span>
+                        )}
+                        {module.is_free_preview && (
+                          <span class="module-preview-badge">
+                            <Play size={12} /> Preview
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                    {course.modules.length > 5 && (
+                      <li class="modules-more">+{course.modules.length - 5} more modules</li>
+                    )}
+                  </ul>
+                </details>
+              </div>
+            )}
+
+            {/* Footer with price and CTA */}
+            <div class="course-footer">
+              <div class="course-price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                <meta itemprop="price" content={course.price?.toString() || '0'} />
+                <meta itemprop="priceCurrency" content={course.currency || 'EUR'} />
+                <link itemprop="availability" href="https://schema.org/InStock" />
+
+                <span class="price-current">
+                  {course.is_free ? 'Free' : formatPrice(course.price || 0, course.currency || 'EUR')}
+                </span>
+              </div>
+
+              <a href={getCourseUrl(course)} class="btn btn-primary btn-enroll">
+                {course.is_free ? 'Start Free Course' : 'Enroll Now'}
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

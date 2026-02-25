@@ -1,0 +1,92 @@
+---
+const { id, title, subtitle, currency, pdf_url, categories, variant } = Astro.props;
+
+function formatPrice(amount: number, currencyCode: string): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currencyCode,
+    minimumFractionDigits: 2,
+  }).format(amount);
+}
+
+const dietaryIcons: Record<string, string> = {
+  'vegetarian': '🥬',
+  'vegan': '🌱',
+  'gluten-free': 'GF',
+  'spicy': '🌶️',
+  'halal': '☪️',
+  'kosher': '✡️',
+};
+---
+<section id={id} class="menu-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    {(title || subtitle) && (
+      <div class="menu-header">
+        {title && <h2 class="menu-title">{title}</h2>}
+        {subtitle && <p class="menu-subtitle">{subtitle}</p>}
+        {pdf_url && (
+          <a href={pdf_url} class="btn btn-secondary menu-pdf-link" target="_blank" rel="noopener">
+            Download PDF Menu
+          </a>
+        )}
+      </div>
+    )}
+
+    <div class="menu-categories">
+      {categories && categories.map((category: any) => (
+        <div class="menu-category" data-category={category.name.toLowerCase().replace(/\s+/g, '-')}>
+          <div class="menu-category-header">
+            <h3 class="menu-category-name">{category.name}</h3>
+            {category.description && (
+              <p class="menu-category-desc">{category.description}</p>
+            )}
+          </div>
+
+          <div class="menu-items">
+            {category.items && category.items.map((item: any) => (
+              <article class={`menu-item ${item.is_featured ? 'menu-item-featured' : ''}`}>
+                {item.image_src && (
+                  <div class="menu-item-image">
+                    <img src={item.image_src} alt={item.image_alt || item.name} loading="lazy" />
+                  </div>
+                )}
+
+                <div class="menu-item-content">
+                  <div class="menu-item-header">
+                    <h4 class="menu-item-name">
+                      {item.name}
+                      {item.is_featured && <span class="menu-item-badge">Chef's Pick</span>}
+                    </h4>
+                    <span class="menu-item-price">{formatPrice(item.price, currency)}</span>
+                  </div>
+
+                  {item.description && (
+                    <p class="menu-item-desc">{item.description}</p>
+                  )}
+
+                  {item.dietary && item.dietary.length > 0 && (
+                    <div class="menu-item-dietary">
+                      {item.dietary.map((diet: string) => (
+                        <span class="dietary-badge" title={diet}>
+                          {dietaryIcons[diet] || diet}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="menu-legend">
+      <span class="legend-title">Dietary:</span>
+      <span class="legend-item">🥬 Vegetarian</span>
+      <span class="legend-item">🌱 Vegan</span>
+      <span class="legend-item">GF Gluten-Free</span>
+      <span class="legend-item">🌶️ Spicy</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTROFORGE - Build the Better Web</title>
+    <meta name="description" content="The AI-native static site generator for the Better Web. Config-driven, SEO-first, truly multilingual. Perfect Schema.org structured data. Zero vendor lock-in.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">&#9670;</span>
+                ASTROFORGE
+            </a>
+            <div class="nav-links">
+                <a href="#philosophy">Philosophy</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#vision">Vision</a>
+                <a href="https://github.com/astroforge/astroforge" class="btn btn-outline">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-badge">The Better Web Starts Here</div>
+            <h1 class="hero-title">Build the<br><span class="gradient-text">Better Web</span></h1>
+            <p class="hero-subtitle">
+                The AI-native static site generator that makes perfect SEO, true multilingual,
+                and Schema.org structured data automatic. No JavaScript bloat.
+                No vendor lock-in. Just fast, indexable, accessible websites.
+            </p>
+            <div class="hero-actions">
+                <a href="#quick-start" class="btn btn-primary">Get Started</a>
+                <a href="#philosophy" class="btn btn-secondary">Our Philosophy</a>
+            </div>
+            <div class="hero-code">
+                <pre><code><span class="code-comment"># Create a multilingual page in seconds</span>
+<span class="code-key">page_id:</span> <span class="code-string">"home"</span>
+
+<span class="code-key">en:</span>
+  <span class="code-key">slug:</span> <span class="code-string">""</span>
+  <span class="code-key">sections:</span>
+    - <span class="code-key">type:</span> <span class="code-string">"hero"</span>
+      <span class="code-key">content:</span>
+        <span class="code-key">headline:</span> <span class="code-string">"Welcome"</span>
+
+<span class="code-key">de:</span>
+  <span class="code-key">slug:</span> <span class="code-string">""</span>
+  <span class="code-key">sections:</span>
+    - <span class="code-key">type:</span> <span class="code-string">"hero"</span>
+      <span class="code-key">content:</span>
+        <span class="code-key">headline:</span> <span class="code-string">"Willkommen"</span></code></pre>
+            </div>
+        </div>
+    </header>
+
+    <!-- Value Props -->
+    <section class="value-props">
+        <div class="container">
+            <div class="value-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <h3>Indexability First</h3>
+                    <p>Static HTML that renders without JavaScript. Complete JSON-LD for every entity. Perfect for any crawler.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                    <h3>True Multilingual</h3>
+                    <p>Translated URLs, hreflang chains, structured data in every language. Not a JavaScript toggle.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
+                    <h3>Zero JavaScript Required</h3>
+                    <p>Core content renders without JS. Interactive features use progressive enhancement.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0110 0v4"/>
+                        </svg>
+                    </div>
+                    <h3>No Vendor Lock-In</h3>
+                    <p>Your YAML, your CSS, your content. Export to standard HTML/CSS/JS. Deploy anywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Problem with the Modern Web</h2>
+                <p>The industry convinced itself that client-side rendering and hydration are necessary. They are not.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card feature-highlight">
+                    <div class="feature-tag">The Better Web</div>
+                    <h3>Our Philosophy</h3>
+                    <p>
+                        <strong>96.3% of websites</strong> have accessibility failures. The average page requires
+                        megabytes of JavaScript to render text. Multilingual is an expensive afterthought.
+                        Structured data? Usually nonexistent.
+                    </p>
+                    <p style="margin-top: 16px; color: var(--color-text);">
+                        We believe the web should be <strong>indexable</strong>, <strong>accessible</strong>,
+                        and <strong>open</strong>. Fast, cheap to serve, and predictable.
+                        Alive, growing, and intelligent. This is the Better Web.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>JavaScript Ate Everything</h3>
+                    <p>
+                        Sites with poor Core Web Vitals experienced 20-30% traffic losses.
+                        Framework churn creates "JavaScript fatigue."
+                    </p>
+                    <div class="feature-comparison">
+                        <div class="comparison-item">
+                            <span class="comparison-label bad">Traditional</span>
+                            <span>Code &rarr; Content &rarr; SEO (bolted on)</span>
+                        </div>
+                        <div class="comparison-item">
+                            <span class="comparison-label good">ASTROFORGE</span>
+                            <span>Config &rarr; Validation &rarr; Perfect Output</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Multilingual Is Broken</h3>
+                    <p>
+                        No major framework handles multilingual correctly. Developers manually implement
+                        hreflang tags. URL structures vary inconsistently.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Translated URLs (/about/ &rarr; /de/ueber-uns/)</li>
+                        <li>Bidirectional hreflang with x-default</li>
+                        <li>Structured data in every language</li>
+                        <li>Static rendering per language</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>AI Tools Create Chaos</h3>
+                    <p>
+                        47% of enterprise AI users made decisions based on hallucinated content.
+                        AI-generated code is inconsistent, creating merge conflicts.
+                    </p>
+                    <ul class="feature-list">
+                        <li>ASTROFORGE is deterministic</li>
+                        <li>Same YAML = same website</li>
+                        <li>AI works in config, not code</li>
+                        <li>Pydantic catches errors immediately</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Makes ASTROFORGE Different</h2>
+                <p>Built for the AI era with validation-first architecture and automatic SEO.</p>
+            </div>
+
+            <div class="feature-grid" style="background: transparent;">
+                <div class="feature-card">
+                    <h3>50+ Section Types</h3>
+                    <p>
+                        Every component you need: Hero, FAQ, Features, Pricing, Testimonials,
+                        Team, Timeline, Blog, Portfolio, and more.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Multiple variants per component</li>
+                        <li>Schema.org built-in</li>
+                        <li>Pydantic validation</li>
+                        <li>Single CSS file theming</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Automatic Structured Data</h3>
+                    <p>
+                        Every section generates complete Schema.org JSON-LD.
+                        @id-based entity linking creates a knowledge graph.
+                    </p>
+                    <ul class="feature-list">
+                        <li>FAQPage, BlogPosting, Product</li>
+                        <li>Event, Recipe, Course, Job</li>
+                        <li>Organization, WebSite, WebPage</li>
+                        <li>160+ Schema types supported</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Universal Collections</h3>
+                    <p>
+                        Any content type - blog, recipes, products, events - becomes a collection
+                        without code changes. No hardcoded types.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Dynamic discovery from folders</li>
+                        <li>Category and tag pages</li>
+                        <li>Pagination built-in</li>
+                        <li>Custom schema per collection</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Validation-Driven</h3>
+                    <p>
+                        Six-phase validation catches errors before deployment.
+                        Schema correctness, SEO requirements, translation sync - all checked.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Pydantic with extra='forbid'</li>
+                        <li>Cross-language parity</li>
+                        <li>URL hierarchy validation</li>
+                        <li>12+ preflight checks</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Five-Layer Architecture</h2>
+                <p>From YAML configuration to deployed website with complete control.</p>
+            </div>
+
+            <div class="pipeline">
+                <div class="pipeline-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Configure</h3>
+                        <p>Write YAML files. AI and humans work here.</p>
+                        <div class="step-tech">YAML</div>
+                    </div>
+                </div>
+                <div class="pipeline-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Validate</h3>
+                        <p>Pydantic enforces correctness.</p>
+                        <div class="step-tech">Python</div>
+                    </div>
+                </div>
+                <div class="pipeline-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Generate</h3>
+                        <p>Jinja2 creates Astro components.</p>
+                        <div class="step-tech">Jinja2</div>
+                    </div>
+                </div>
+                <div class="pipeline-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Render</h3>
+                        <p>Astro builds static pages.</p>
+                        <div class="step-tech">Astro</div>
+                    </div>
+                </div>
+                <div class="pipeline-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Deploy</h3>
+                        <p>Pure HTML. Upload anywhere.</p>
+                        <div class="step-tech">CDN</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="architecture-diagram">
+                <pre><code>
+YAML Config  &rarr;  Pydantic Models  &rarr;  Jinja2 Render  &rarr;  Astro Build  &rarr;  Static Site
+    |              (Validation)         (Astro Files)       (HTML/CSS)        (Deploy)
+    |
+    +-- AI agents work here. Code never changes. Rollback always possible.
+                </code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section id="vision" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Self-Growing Website</h2>
+                <p>Websites should not be static documents that rot. They should be living systems.</p>
+            </div>
+
+            <div class="feature-grid" style="background: transparent;">
+                <div class="feature-card feature-highlight">
+                    <div class="feature-tag">Future Vision</div>
+                    <h3>Conversational Web Management</h3>
+                    <p>
+                        Imagine managing your website simply by talking to it:
+                    </p>
+                    <div class="hero-code" style="margin-top: 20px; max-width: 100%;">
+                        <pre><code><span class="code-string">"Add the new product we discussed to the website."</span>
+
+<span class="code-string">"Update the team page - Sarah got promoted."</span>
+
+<span class="code-string">"Create a blog post about the conference."</span></code></pre>
+                    </div>
+                    <p style="margin-top: 16px;">
+                        The system knows your project, validates every change, previews before deploy,
+                        and rollback is always possible. <strong>AI proposes, human approves.</strong>
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Requirements Detection</h3>
+                    <p>
+                        Reference a page that doesn't exist? The precompiler detects it
+                        and suggests creation.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Missing page detection</li>
+                        <li>Content gap analysis</li>
+                        <li>Suggested page templates</li>
+                        <li>Draft content from context</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Internal Linking Intelligence</h3>
+                    <p>
+                        The framework analyzes content tags and suggests where pages
+                        should link to each other.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Tag-based linking</li>
+                        <li>Topical clusters</li>
+                        <li>Breadcrumb chains</li>
+                        <li>Cross-language linking</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Sales Funnel Analysis</h3>
+                    <p>
+                        ASTROFORGE understands content as a sales funnel:
+                        Awareness &rarr; Consideration &rarr; Decision.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Missing funnel connections</li>
+                        <li>Orphaned content detection</li>
+                        <li>Conversion opportunities</li>
+                        <li>CTA placement suggestions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Start -->
+    <section id="quick-start" class="quick-start">
+        <div class="container">
+            <div class="section-header">
+                <h2>Quick Start</h2>
+                <p>Get up and running in minutes.</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-title">Terminal</span>
+                </div>
+                <pre><code><span class="code-comment"># Clone and install</span>
+git clone https://github.com/astroforge/astroforge.git
+cd astroforge
+pip install -r requirements.txt
+
+<span class="code-comment"># Create your first site</span>
+mkdir -p config/my-website/pages
+
+<span class="code-comment"># Validate, build, and run</span>
+just validate my-website
+just web my-website
+just run my-website
+
+<span class="code-comment"># Open http://localhost:4321</span></code></pre>
+            </div>
+
+            <div class="prerequisites">
+                <h4>Prerequisites</h4>
+                <div class="prereq-grid">
+                    <div class="prereq">
+                        <strong>Python</strong>
+                        <span>3.10+</span>
+                    </div>
+                    <div class="prereq">
+                        <strong>Node.js</strong>
+                        <span>18+</span>
+                    </div>
+                    <div class="prereq">
+                        <strong>pnpm</strong>
+                        <span>latest</span>
+                    </div>
+                    <div class="prereq">
+                        <strong>Docker</strong>
+                        <span>optional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="value-props">
+        <div class="container">
+            <div class="value-grid" style="text-align: center;">
+                <div class="value-card">
+                    <h3 style="font-size: 3rem; color: var(--color-primary); margin-bottom: 8px;">50+</h3>
+                    <p>Section Types</p>
+                </div>
+                <div class="value-card">
+                    <h3 style="font-size: 3rem; color: var(--color-primary); margin-bottom: 8px;">160+</h3>
+                    <p>Schema.org Types</p>
+                </div>
+                <div class="value-card">
+                    <h3 style="font-size: 3rem; color: var(--color-primary); margin-bottom: 8px;">0</h3>
+                    <p>KB JavaScript Required</p>
+                </div>
+                <div class="value-card">
+                    <h3 style="font-size: 3rem; color: var(--color-primary); margin-bottom: 8px;">100</h3>
+                    <p>Lighthouse Score</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to build the Better Web?</h2>
+            <p>Join developers who refuse to accept JavaScript bloat, SEO as an afterthought, and vendor lock-in as inevitable.</p>
+            <div class="cta-actions">
+                <a href="https://github.com/astroforge/astroforge" class="btn btn-primary btn-large">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                    View on GitHub
+                </a>
+                <a href="PROJECT-INTERNAL/DOCUMENTS/VISION.md" class="btn btn-secondary btn-large">Read the Vision</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">&#9670;</span>
+                    <span>ASTROFORGE</span>
+                </div>
+                <div class="footer-links">
+                    <a href="PROJECT-INTERNAL/DOCUMENTS/VISION.md">Vision</a>
+                    <a href="PROJECT-INTERNAL/GUIDES/DEVELOPER-GUIDE.md">Developer Guide</a>
+                    <a href="PROJECT-INTERNAL/GUIDES/AI-CONFIG-GUIDE/">AI Config Guide</a>
+                    <a href="https://github.com/astroforge/astroforge">GitHub</a>
+                </div>
+                <div class="footer-meta">
+                    <p>Open Source | Built with Astro, Tailwind, Pydantic, and Jinja2</p>
+                    <p class="footer-tagline">"The web should be indexable, accessible, and open to everyone."</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

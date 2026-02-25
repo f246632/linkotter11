@@ -1,0 +1,78 @@
+ok let's go from the top
+I agree on general D phase direction.
+Let's discuss in more detail.
+
+D1:
+
+OK, this is right. But we have one very important point to make that seems to have its legacy left in our code.
+We want to treat ALL Collections as completely unopinionated, meaning there is no explicit check for "blog" collection or "author", or "tag", or stuff like that.
+The check we need to perform needs to be performed on any and all collection type pages and is always the same.
+Breadcrumbs need to work, categories need to exist, authors need to exist - lead to a page; and tags are tags as for any other page - in our framework all pages can have tags, it's just that collection pages will use them in traditional ways. collections may be named in any which way - events, posts, vijesti, what ever.. we are truly multi lingual and we must make a truly universal check.
+
+all other things seem OK in regards to checks.
+
+We also need to perform a drop-in surgical operation on the way our navigation works.
+
+we need to move our navigation from our web config file into our homepage, where it can properly be translated so that our main config file remains single language in all cases, and all our other files are multi lingual.
+But this is also for a very important reason; so that any sub- pages; any pages other than the homepage; can override the navigation layout.
+It will function on a per sub-route basis meaning if any collection page might want to override the navigation, that override would affect all pages with the slug of that collection such as /blog/ ...  or /events/ or /posts/ or whatever..
+
+when navigation is overriden it means it is entirely overriden, it changes its whole contents.
+
+
+it's important to note (if we do not have it already in the code), that we must be able to override the CTA button in the navbar on a per-page basis. we can turn it on, turn it off, override it. I believe we already have this mechanism we just need to triple check on this before continuing.
+
+one important navigation overhaul is that we also need to have an option to host a mega-menu.
+
+Mega menu is a dropdown that can be dropped down from any individual nav item. in that case the nav item doesn't serve the purpose of a link, it serves the purpose of revealing further and more detailed navigation (mega nav).
+Any item that has mega menu enabled, can have items in that mega menu defined in separate groups (that will be rendered as columns later on). those groups are not required but we need to account for that possibility.
+Meaning, if a dropdown from a collection /blog/ opens a mega menu, that mega menu might have one column with links from certain category, another column with links from other category, etc...  what ever we address there must be able to be filled out programmatically as we will be performing programmatic seo as well.
+
+we will limit the total number of groups in mega menu to 4 for any main nav item if it has mega menu enabled.
+
+we will also include the possible override to keep the original nav item as a link, so when a user clicks it, it goes to the Blog page, and nav menu opens only on hover( to be implemented later in front end), I'm just telling you about important overrides and all functionalities here.
+
+and one last functionality that we will have for nav megamenu items is that individual items in the mega menu can have their own dropdowns, but that is just a simple dropdown list.
+
+Also one important (very important) thing to note is that any dropdown group can have a BUTTON in it, at the bottom of it, and that button can be of type CTA primary or CTA secondary. same buttons must be able to be added to the navigation on all pages also - this is just in case we don't have a CTA secondary option alongside the CTA primary button.
+that includes each group of the megamenu dropdown, including that a group may have only button(s), and not links.
+
+each individual item's simple dropdown menu can also have a button attached to the bottom of it.
+
+
+
+---
+
+Now let's continue from our brief diversion onto next parts of D phase.
+
+D1.1 detection rules engine: accepted.
+
+D1.2 accepted
+
+D1.2 accepted
+
+D1.3 accepted
+
+D1.4 accepted
+--
+
+D2. DASHBOARD evolution:
+
+D2.1. visualization goal -> we alongside all of that need to be able to show the CONTENT of each section and individual item in each section, so if it's a feature section then the features - and individual tags and properties on those features, individual properties of those sections, individual faq's and more. that doesn't need to be immediately accessible all in one visualization but it needs to be accessible via expansion clicking.
+
+D2.2. I'm still not sure about the visualization engine. it doesn't have to be web first, it can be desktop app. QT licensing is a bit steep and babylon has bad performance.
+
+we are looking something open source that looks great, something we can build entirely with code and not use 3D modelling and such.
+
+Let's go onto D3
+
+Configs are something that needs to be human readable, models are NOT.
+
+Models can be in any format we desire - but we absolutely must make sure that those formats don't have problems with character escaping, markdown content, various languages and characters encoding and decoding and so on.
+For as far as I'm considered the model format can be messagePack or it can even be binary, it's important that it works.
+
+we must not forget image embedding. in our config files user will link the image by inserting it into CMS, and we must correctly handle that image. I'm not sure if we will just link the image and save it into a directory and then when creating a model simply pass images alongside the model - this seems more efficient. we will discuss it when we come to that point.
+
+One thing is sure, our model needs to have correct hreflangs, links in between the languages and the pages and correctly translated data and structured data in every page - it's a tough job which must be done thoroughly. we have done it once in our astro implementation, now we must do it even more thoroughly when outputting a model.
+
+Overall I agree with the rest of the things on your list.

@@ -1,0 +1,21 @@
+// my-new-website/.prettierrc.cjs
+module.exports = {
+  plugins: ['prettier-plugin-astro'], // Most important for .astro files
+  printWidth: 100,
+  tabWidth: 2,
+  useTabs: false,
+  semi: true,
+  singleQuote: true,
+  trailingComma: 'es5', // 'all' or 'none'
+  bracketSpacing: true,
+  arrowParens: 'always',
+  overrides: [
+    {
+      files: '*.astro',
+      options: {
+        parser: 'astro', // Use the Astro parser for .astro files
+      },
+    },
+  ],
+};
+

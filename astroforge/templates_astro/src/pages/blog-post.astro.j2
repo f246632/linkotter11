@@ -1,0 +1,87 @@
+---
+// templates_astro/src/pages/blog-post.astro.j2
+// This template is used to generate individual blog post pages
+
+import BlogPostLayout from '@/layouts/blog-post-layout.astro';
+import LeadMagnet from '@/components/sections/lead-magnet.astro';
+import CallToActionBanner from '@/components/sections/call-to-action-banner.astro';
+
+// Post data injected by generator
+const post = {{ post | tojson | safe }} as any;
+const authorData = {{ author_data | tojson | safe if author_data else 'null' }} as any;
+const slug = "{{ slug }}" as string;
+const lang = "{{ lang }}" as string;
+const jsonLd = {{ json_ld | tojson | safe if json_ld else 'null' }} as string | null;
+
+// URL prefixes (translated per language)
+const tagsPrefix = "{{ tags_prefix }}" as string;
+const authorUrlPrefix = "{{ author_url_prefix }}" as string;
+const blogPrefix = "{{ blog_prefix }}" as string;
+
+// Category info
+const categoryId = {{ category_id | tojson | safe if category_id else 'null' }} as string | null;
+const categoryInfo = {{ category_info | tojson | safe if category_info else 'null' }} as any;
+
+// SEO: Pre-computed alternate URLs for hreflang tags and language switcher
+const alternateUrls = {{ alternate_urls | tojson | safe if alternate_urls else '[]' }} as Array<{lang: string; href: string; path: string}>;
+const canonicalUrl = "{{ canonical_url }}" as string;
+const xDefaultHref = "{{ x_default_href }}" as string;
+
+// Breadcrumbs
+const breadcrumbs = {{ breadcrumbs | tojson | safe if breadcrumbs else '[]' }} as any[];
+const breadcrumbJsonLd = {{ breadcrumb_json_ld | tojson | safe if breadcrumb_json_ld else 'null' }} as string | null;
+
+// Optional sections
+const leadMagnet = {{ lead_magnet | tojson | safe if lead_magnet else 'null' }} as any;
+const ctaSection = {{ cta_section | tojson | safe if cta_section else 'null' }} as any;
+const relatedPosts = {{ related_posts | tojson | safe if related_posts else '[]' }} as any[];
+---
+
+<BlogPostLayout
+  title={post.seo_title || post.title}
+  description={post.seo_description || post.excerpt}
+  page_id="blog-post"
+  jsonLd={jsonLd}
+  breadcrumbJsonLd={breadcrumbJsonLd}
+  post={post}
+  author_data={authorData}
+  slug={slug}
+  lang={lang}
+  tagsPrefix={tagsPrefix}
+  authorUrlPrefix={authorUrlPrefix}
+  blogPrefix={blogPrefix}
+  categoryInfo={categoryInfo}
+  breadcrumbs={breadcrumbs}
+  relatedPosts={relatedPosts}
+  alternateUrls={alternateUrls}
+  canonicalUrl={canonicalUrl}
+  xDefaultHref={xDefaultHref}
+>
+  {/* Lead Magnet Section */}
+  {leadMagnet && (
+    <LeadMagnet
+      id="post-lead-magnet"
+      title={leadMagnet.title}
+      description={leadMagnet.description}
+      image={leadMagnet.image}
+      button_text={leadMagnet.button_text}
+      button_url={leadMagnet.button_url}
+      form_embed={leadMagnet.form_embed}
+      is_draft={leadMagnet.is_draft}
+      lang={lang}
+    />
+  )}
+
+  {/* CTA Section */}
+  {ctaSection && (
+    <CallToActionBanner
+      id="post-cta"
+      title={ctaSection.title}
+      variant={ctaSection.variant}
+      button_text={ctaSection.button_text}
+      button_url={ctaSection.button_url}
+      is_draft={ctaSection.is_draft}
+      lang={lang}
+    />
+  )}
+</BlogPostLayout>

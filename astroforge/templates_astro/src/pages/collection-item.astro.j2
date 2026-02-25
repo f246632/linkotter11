@@ -1,0 +1,616 @@
+---
+// templates_astro/src/pages/collection-item.astro.j2
+// UNIVERSAL collection item template - works for ANY collection type
+// The template adapts based on the schema_type and available data
+
+import BaseLayout from '@/layouts/base-layout.astro';
+import Breadcrumbs from '@/components/sections/breadcrumbs.astro';
+import CallToActionBanner from '@/components/sections/call-to-action-banner.astro';
+import RelatedPages from '@/components/sections/related-pages.astro';
+import { parseMarkdown } from '@/utils/markdown';
+
+// Universal item data injected by generator
+const item = {{ item | tojson | safe }} as any;
+const slug = "{{ slug }}" as string;
+const lang = "{{ lang }}" as string;
+const collectionType = "{{ collection_type }}" as string;
+const schemaType = "{{ schema_type }}" as string;
+const jsonLd = {{ json_ld | tojson | safe if json_ld else 'null' }} as string | null;
+
+// URL prefixes
+const collectionPrefix = "{{ collection_prefix }}" as string;
+
+// Category info (if applicable)
+const categoryId = {{ category_id | tojson | safe if category_id else 'null' }} as string | null;
+const categoryInfo = {{ category_info | tojson | safe if category_info else 'null' }} as any;
+
+// Dates
+const completionDate = {{ completion_date | tojson | safe if completion_date else 'null' }} as string | null;
+const datePublished = {{ date_published | tojson | safe if date_published else 'null' }} as string | null;
+
+// SEO: Pre-computed alternate URLs
+const alternateUrls = {{ alternate_urls | tojson | safe if alternate_urls else '[]' }} as Array<{lang: string; href: string; path: string}>;
+const canonicalUrl = "{{ canonical_url }}" as string;
+const xDefaultHref = "{{ x_default_href }}" as string;
+
+// Breadcrumbs
+const breadcrumbs = {{ breadcrumbs | tojson | safe if breadcrumbs else '[]' }} as any[];
+const breadcrumbJsonLd = {{ breadcrumb_json_ld | tojson | safe if breadcrumb_json_ld else 'null' }} as string | null;
+
+// Optional sections
+const ctaSection = {{ cta_section | tojson | safe if cta_section else 'null' }} as any;
+const relatedItems = {{ related_items | tojson | safe if related_items else '[]' }} as any[];
+
+// Extra data (author, etc.)
+const authorData = {{ author_data | tojson | safe if author_data else 'null' }} as any;
+const authorUrlPrefix = "{{ author_url_prefix if author_url_prefix else 'author' }}" as string;
+const tagsPrefix = "{{ tags_prefix if tags_prefix else 'tags' }}" as string;
+
+// Site config for URL building
+const siteConfig = {{ site_config | tojson | safe }} as any;
+const defaultLangCode = siteConfig.languages[0].code;
+const isDefaultLang = lang === defaultLangCode;
+
+// Helper functions
+function formatDate(dateStr: string, options?: Intl.DateTimeFormatOptions): string {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString(lang, options || {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+}
+
+function getAuthorUrl(authorSlug: string): string {
+  if (isDefaultLang) {
+    return `/${authorUrlPrefix}/${authorSlug}/`;
+  }
+  return `/${lang}/${authorUrlPrefix}/${authorSlug}/`;
+}
+
+function getTagUrl(tag: string): string {
+  // Return # placeholder since individual tag pages may not exist
+  // Tags are displayed for context but don't need to link to individual pages
+  return "#";
+}
+
+// Computed values
+const title = item.seo_title || item.title || item.name;
+const description = item.seo_description || item.excerpt || item.short_description || item.description;
+const featuredImage = item.featured_image || item.image;
+const featuredImageAlt = item.featured_image_alt || item.image_alt || title;
+const content = item.content;
+
+// Author handling (for blog-like items)
+const authorRef = item.author;
+const authorName = typeof authorRef === 'string'
+  ? (authorData?.[lang]?.name || authorRef)
+  : (authorRef?.name || null);
+const authorImage = authorData?.[lang]?.image || (typeof authorRef === 'object' ? authorRef?.image : null);
+const authorSlug = typeof authorRef === 'string' ? authorRef : authorRef?.slug;
+
+// Labels based on language
+const labels = {
+  client: lang === 'hr' ? 'Klijent' : 'Client',
+  industry: lang === 'hr' ? 'Industrija' : 'Industry',
+  completed: lang === 'hr' ? 'Dovršeno' : 'Completed',
+  website: lang === 'hr' ? 'Web stranica' : 'Website',
+  visitSite: lang === 'hr' ? 'Posjetite stranicu' : 'Visit site',
+  services: lang === 'hr' ? 'Usluge' : 'Services',
+  technologies: lang === 'hr' ? 'Tehnologije' : 'Technologies',
+  results: lang === 'hr' ? 'Rezultati' : 'Results',
+  tags: lang === 'hr' ? 'Oznake:' : 'Tags:',
+  relatedItems: lang === 'hr' ? 'Povezano' : 'Related',
+  readTime: lang === 'hr' ? 'min čitanja' : 'min read',
+  price: lang === 'hr' ? 'Cijena' : 'Price',
+  duration: lang === 'hr' ? 'Trajanje' : 'Duration',
+  location: lang === 'hr' ? 'Lokacija' : 'Location',
+  date: lang === 'hr' ? 'Datum' : 'Date',
+  instructor: lang === 'hr' ? 'Instruktor' : 'Instructor',
+  author: lang === 'hr' ? 'Autor' : 'Author',
+  format: lang === 'hr' ? 'Format' : 'Format',
+  pages: lang === 'hr' ? 'Stranice' : 'Pages',
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  page_id={`${collectionType}-item`}
+  alternateUrls={alternateUrls}
+  canonicalUrl={canonicalUrl}
+  xDefaultHref={xDefaultHref}
+>
+  <Fragment slot="head">
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} is:inline />}
+    {breadcrumbJsonLd && <script type="application/ld+json" set:html={breadcrumbJsonLd} is:inline />}
+  </Fragment>
+
+  <article class="collection-item-article" data-collection-type={collectionType} data-schema-type={schemaType}>
+    <!-- Breadcrumbs -->
+    {breadcrumbs && breadcrumbs.length > 0 && (
+      <Breadcrumbs breadcrumbs={breadcrumbs} />
+    )}
+
+    <!-- Featured Image -->
+    {featuredImage && (
+      <div class="collection-item-hero">
+        <div class="container-global">
+          <img
+            src={featuredImage}
+            alt={featuredImageAlt}
+            class="collection-item-featured-image"
+          />
+        </div>
+      </div>
+    )}
+
+    <div class="container-global">
+      <div class="collection-item-container">
+        <!-- Header -->
+        <header class="collection-item-header">
+          {categoryInfo && (
+            <span class="collection-item-category">{categoryInfo.name}</span>
+          )}
+          <h1 class="collection-item-title">{item.title || item.name}</h1>
+          {(item.excerpt || item.short_description) && (
+            <p class="collection-item-description">{item.excerpt || item.short_description}</p>
+          )}
+
+          <!-- Meta info for blog-like items -->
+          {(schemaType === 'BlogPosting' || schemaType === 'Article' || schemaType === 'NewsArticle') && (
+            <div class="collection-item-meta">
+              {authorName && (
+                <div class="collection-item-author">
+                  {authorImage && (
+                    <img src={authorImage} alt={authorName} class="collection-item-author-image" />
+                  )}
+                  <div class="collection-item-author-info">
+                    {authorSlug ? (
+                      <a href={getAuthorUrl(authorSlug)} class="collection-item-author-name">{authorName}</a>
+                    ) : (
+                      <span class="collection-item-author-name">{authorName}</span>
+                    )}
+                  </div>
+                </div>
+              )}
+              {datePublished && (
+                <>
+                  <span class="collection-item-meta-divider">•</span>
+                  <time class="collection-item-date" datetime={datePublished}>
+                    {formatDate(datePublished)}
+                  </time>
+                </>
+              )}
+              {item.reading_time && (
+                <>
+                  <span class="collection-item-meta-divider">•</span>
+                  <span class="collection-item-reading-time">{item.reading_time} {labels.readTime}</span>
+                </>
+              )}
+            </div>
+          )}
+        </header>
+
+        <!-- Meta Grid for portfolio-like items -->
+        {(schemaType === 'CreativeWork' || collectionType === 'portfolio') && (item.client || item.industry || completionDate || item.live_url) && (
+          <div class="collection-item-meta-grid">
+            {item.client && (
+              <div class="collection-item-meta-item">
+                <span class="collection-item-meta-label">{labels.client}</span>
+                <span class="collection-item-meta-value">{item.client}</span>
+              </div>
+            )}
+            {item.industry && (
+              <div class="collection-item-meta-item">
+                <span class="collection-item-meta-label">{labels.industry}</span>
+                <span class="collection-item-meta-value">{item.industry}</span>
+              </div>
+            )}
+            {completionDate && (
+              <div class="collection-item-meta-item">
+                <span class="collection-item-meta-label">{labels.completed}</span>
+                <span class="collection-item-meta-value">{formatDate(completionDate, {year: 'numeric', month: 'long'})}</span>
+              </div>
+            )}
+            {item.live_url && (
+              <div class="collection-item-meta-item">
+                <span class="collection-item-meta-label">{labels.website}</span>
+                <a href={item.live_url} target="_blank" rel="noopener noreferrer" class="collection-item-link">
+                  {labels.visitSite} &rarr;
+                </a>
+              </div>
+            )}
+          </div>
+        )}
+
+        <!-- Meta Grid for course/product-like items -->
+        {(schemaType === 'Course' || schemaType === 'Product' || schemaType === 'Book' || schemaType === 'SoftwareApplication') && (
+          <div class="collection-item-meta-grid">
+            {item.price !== undefined && (
+              <div class="collection-item-meta-item">
+                <span class="collection-item-meta-label">{labels.price}</span>
+                <span class="collection-item-meta-value">
+                  {item.price === 0 ? (lang === 'hr' ? 'Besplatno' : 'Free') : `${item.price} ${item.currency || 'EUR'}`}
+                </span>
+              </div>
+            )}
+            {item.duration && (
+              <div class="collection-item-meta-item">
+                <span class="collection-item-meta-label">{labels.duration}</span>
+                <span class="collection-item-meta-value">{item.duration}</span>
+              </div>
+            )}
+            {item.instructor && (
+              <div class="collection-item-meta-item">
+                <span class="collection-item-meta-label">{labels.instructor}</span>
+                <span class="collection-item-meta-value">
+                  {typeof item.instructor === 'string' ? item.instructor : item.instructor?.name}
+                </span>
+              </div>
+            )}
+            {item.author && schemaType === 'Book' && (
+              <div class="collection-item-meta-item">
+                <span class="collection-item-meta-label">{labels.author}</span>
+                <span class="collection-item-meta-value">
+                  {typeof item.author === 'string' ? item.author : item.author?.name}
+                </span>
+              </div>
+            )}
+            {item.book_format && (
+              <div class="collection-item-meta-item">
+                <span class="collection-item-meta-label">{labels.format}</span>
+                <span class="collection-item-meta-value">{item.book_format}</span>
+              </div>
+            )}
+            {item.pages && (
+              <div class="collection-item-meta-item">
+                <span class="collection-item-meta-label">{labels.pages}</span>
+                <span class="collection-item-meta-value">{item.pages}</span>
+              </div>
+            )}
+          </div>
+        )}
+
+        <!-- Meta Grid for event-like items -->
+        {schemaType === 'Event' && (
+          <div class="collection-item-meta-grid">
+            {(item.start_date || datePublished) && (
+              <div class="collection-item-meta-item">
+                <span class="collection-item-meta-label">{labels.date}</span>
+                <span class="collection-item-meta-value">
+                  {formatDate(item.start_date || datePublished)}
+                </span>
+              </div>
+            )}
+            {(item.venue || item.location) && (
+              <div class="collection-item-meta-item">
+                <span class="collection-item-meta-label">{labels.location}</span>
+                <span class="collection-item-meta-value">
+                  {typeof item.venue === 'object' ? item.venue.name : (item.venue || item.location)}
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+
+        <!-- Services & Technologies (for portfolio) -->
+        {(item.services || item.technologies) && (
+          <div class="collection-item-details-grid">
+            {item.services && item.services.length > 0 && (
+              <div class="collection-item-detail-section">
+                <h3 class="collection-item-detail-title">{labels.services}</h3>
+                <ul class="collection-item-list">
+                  {item.services.map((service: string) => (
+                    <li>{service}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {item.technologies && item.technologies.length > 0 && (
+              <div class="collection-item-detail-section">
+                <h3 class="collection-item-detail-title">{labels.technologies}</h3>
+                <div class="collection-item-tech-tags">
+                  {item.technologies.map((tech: string) => (
+                    <span class="collection-item-tech-tag">{tech}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        <!-- Results (for portfolio) -->
+        {item.results && item.results.length > 0 && (
+          <div class="collection-item-results">
+            <h3 class="collection-item-results-title">{labels.results}</h3>
+            <div class="collection-item-results-grid">
+              {item.results.map((result: any) => (
+                <div class="collection-item-result-card">
+                  <span class="collection-item-result-value">{result.value}</span>
+                  <span class="collection-item-result-metric">{result.metric}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <!-- Main Content -->
+        {content && (
+          <div class="collection-item-content prose">
+            <Fragment set:html={parseMarkdown(content)} />
+          </div>
+        )}
+
+        <!-- Tags (for blog-like items) -->
+        {item.tags && item.tags.length > 0 && (
+          <footer class="collection-item-footer">
+            <div class="collection-item-tags">
+              <span class="collection-item-tags-label">{labels.tags}</span>
+              {item.tags.map((tag: string) => (
+                <a href={getTagUrl(tag)} class="collection-item-tag">#{tag}</a>
+              ))}
+            </div>
+          </footer>
+        )}
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    {ctaSection && (
+      <CallToActionBanner
+        id={`${collectionType}-cta`}
+        title={ctaSection.title}
+        variant={ctaSection.variant || 'centered'}
+        button_text={ctaSection.button_text}
+        button_url={ctaSection.button_url}
+        is_draft={ctaSection.is_draft}
+        lang={lang}
+      />
+    )}
+
+    <!-- Related Items -->
+    {relatedItems && relatedItems.length > 0 && (
+      <RelatedPages
+        id="related-items"
+        title={labels.relatedItems}
+        pages={relatedItems}
+        show_excerpt={true}
+        show_image={true}
+        show_date={schemaType === 'BlogPosting' || schemaType === 'Article'}
+        variant="footer"
+      />
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  /* Universal collection item styles - uses the same classes as portfolio-item */
+  .collection-item-article {
+    padding-bottom: 4rem;
+  }
+  .collection-item-hero {
+    margin-bottom: 3rem;
+  }
+  .collection-item-featured-image {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+  }
+  .collection-item-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .collection-item-header {
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+  .collection-item-category {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background-color: var(--color-primary);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 9999px;
+    margin-bottom: 1rem;
+  }
+  .collection-item-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  .collection-item-description {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .collection-item-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .collection-item-author {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .collection-item-author-image {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .collection-item-author-name {
+    font-weight: 600;
+    color: var(--color-secondary);
+  }
+  .collection-item-author-name:hover {
+    color: var(--color-primary);
+  }
+  .collection-item-meta-divider {
+    color: var(--color-text-muted);
+  }
+  .collection-item-date,
+  .collection-item-reading-time {
+    color: var(--color-text-muted);
+  }
+  .collection-item-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    padding: 2rem;
+    background-color: var(--color-bg-surface);
+    border-radius: var(--radius-card);
+    margin-bottom: 3rem;
+  }
+  @media (min-width: 768px) {
+    .collection-item-meta-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .collection-item-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .collection-item-meta-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+  }
+  .collection-item-meta-value {
+    font-weight: 600;
+    color: var(--color-secondary);
+  }
+  .collection-item-link {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  .collection-item-link:hover {
+    text-decoration: underline;
+  }
+  .collection-item-details-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  @media (min-width: 768px) {
+    .collection-item-details-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .collection-item-detail-section {
+    padding: 1.5rem;
+    background-color: var(--color-bg-surface);
+    border-radius: var(--radius-card);
+  }
+  .collection-item-detail-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--color-secondary);
+  }
+  .collection-item-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .collection-item-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e2e8f0;
+    color: var(--color-text-body);
+  }
+  .collection-item-list li:last-child {
+    border-bottom: none;
+  }
+  .collection-item-tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .collection-item-tech-tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    color: var(--color-text-body);
+  }
+  .collection-item-results {
+    margin-bottom: 3rem;
+  }
+  .collection-item-results-title {
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .collection-item-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+  }
+  .collection-item-result-card {
+    text-align: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+    border-radius: var(--radius-card);
+    color: white;
+  }
+  .collection-item-result-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+  }
+  .collection-item-result-metric {
+    display: block;
+    font-size: 0.875rem;
+    opacity: 0.9;
+  }
+  .collection-item-content {
+    margin-bottom: 3rem;
+  }
+  .collection-item-content.prose {
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+  .collection-item-footer {
+    padding-top: 2rem;
+    border-top: 1px solid #e2e8f0;
+  }
+  .collection-item-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .collection-item-tags-label {
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-right: 0.5rem;
+  }
+  .collection-item-tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background-color: var(--color-bg-surface);
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    color: var(--color-primary);
+    transition: all 0.2s;
+  }
+  .collection-item-tag:hover {
+    background-color: var(--color-primary);
+    color: white;
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+const { id, title, subtitle, images = [], variant } = Astro.props;
+---
+<section id={id} class="image-gallery-section" data-variant={variant || "grid"}>
+  <div class="container-global">
+    {(title || subtitle) && (
+      <div class="gallery-header">
+        {title && <h2 class="gallery-title">{title}</h2>}
+        {subtitle && <p class="gallery-subtitle">{subtitle}</p>}
+      </div>
+    )}
+
+    <div class="gallery-grid">
+      {images && images.map((image: any, index: number) => (
+        <figure class="gallery-item" data-index={index}>
+          <button
+            class="gallery-trigger"
+            aria-label={`View ${image.alt || `image ${index + 1}`}`}
+            data-src={image.src}
+            data-alt={image.alt}
+            data-caption={image.caption}
+          >
+            <img
+              src={image.thumbnail_src || image.src}
+              alt={image.alt}
+              class="gallery-image"
+              loading="lazy"
+            />
+          </button>
+          {image.caption && (
+            <figcaption class="gallery-caption">{image.caption}</figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+
+    {/* Lightbox */}
+    <div class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox" hidden>
+      <button class="lightbox-close" aria-label="Close lightbox">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <button class="lightbox-prev" aria-label="Previous image">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button class="lightbox-next" aria-label="Next image">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+      <figure class="lightbox-content">
+        <img class="lightbox-image" src="" alt="" />
+        <figcaption class="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.image-gallery-section').forEach(section => {
+    const triggers = section.querySelectorAll('.gallery-trigger');
+    const lightbox = section.querySelector('.gallery-lightbox');
+    const lightboxImage = lightbox?.querySelector('.lightbox-image') as HTMLImageElement;
+    const lightboxCaption = lightbox?.querySelector('.lightbox-caption');
+    const closeBtn = lightbox?.querySelector('.lightbox-close');
+    const prevBtn = lightbox?.querySelector('.lightbox-prev');
+    const nextBtn = lightbox?.querySelector('.lightbox-next');
+
+    let currentIndex = 0;
+    const images = Array.from(triggers).map(t => ({
+      src: t.getAttribute('data-src'),
+      alt: t.getAttribute('data-alt'),
+      caption: t.getAttribute('data-caption')
+    }));
+
+    const showImage = (index: number) => {
+      currentIndex = (index + images.length) % images.length;
+      const img = images[currentIndex];
+      if (lightboxImage) {
+        lightboxImage.src = img.src || '';
+        lightboxImage.alt = img.alt || '';
+      }
+      if (lightboxCaption) {
+        lightboxCaption.textContent = img.caption || '';
+      }
+    };
+
+    const openLightbox = (index: number) => {
+      showImage(index);
+      lightbox?.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeLightbox = () => {
+      lightbox?.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+    };
+
+    triggers.forEach((trigger, index) => {
+      trigger.addEventListener('click', () => openLightbox(index));
+    });
+
+    closeBtn?.addEventListener('click', closeLightbox);
+    prevBtn?.addEventListener('click', () => showImage(currentIndex - 1));
+    nextBtn?.addEventListener('click', () => showImage(currentIndex + 1));
+
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox?.hasAttribute('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+      if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+    });
+  });
+</script>

@@ -1,0 +1,110 @@
+# ============================================================================
+# SAMPLE SITE CONFIGURATION
+# ============================================================================
+# This is a complete example of site_config.yaml for a digital agency.
+# Copy and modify for your own project.
+# ============================================================================
+
+# --- Basic Identity ---
+project_name: sample_agency          # Internal identifier (snake_case, no spaces)
+site_domain: https://example.com     # Full domain with https://
+site_name: "Sample Agency"           # Display name shown in titles
+author: "Sample Agency Team"         # For meta tags
+
+# --- Locale Settings ---
+default_og_locale: en_US             # Default Open Graph locale
+
+# --- Site Identity (Schema.org) ---
+# This generates Organization/LocalBusiness structured data
+site_identity:
+  type: "ProfessionalService"        # Options: LocalBusiness, Restaurant,
+                                     # HealthAndBeautyBusiness, ProfessionalService,
+                                     # SportsActivityLocation, Organization
+  name: "Sample Agency"
+  description: "Full-service digital agency specializing in web design and SEO."
+  address:
+    streetAddress: "123 Main Street"
+    addressLocality: "New York"
+    postalCode: "10001"
+    addressCountry: "US"
+  contact_point:
+    telephone: "+1-555-123-4567"
+    contactType: "customer service"
+    email: "hello@example.com"
+  geo:                               # Optional: for map integration
+    latitude: 40.7128
+    longitude: -74.0060
+  priceRange: "$$"                   # Optional: $, $$, $$$, $$$$
+
+# --- Social Profiles ---
+# These are used in footer and Schema.org sameAs
+social_profiles:
+  facebook_url: https://facebook.com/sampleagency
+  instagram_url: https://instagram.com/sampleagency
+  linkedin_company_url: https://linkedin.com/company/sampleagency
+  twitter_url: https://twitter.com/sampleagency
+  youtube_url: https://youtube.com/@sampleagency
+
+# --- Languages ---
+# First language is the primary (URLs at root)
+# Additional languages get prefixed URLs (/hr/, /de/, etc.)
+languages:
+  - code: en
+    name: English
+    og_locale: en_US
+  - code: hr
+    name: Hrvatski
+    og_locale: hr_HR
+
+# --- Navigation CTA ---
+# Primary call-to-action button in header
+navbar_ctas:
+  primary:
+    type: page_id                    # 'page_id' or 'url'
+    value: contact                   # page_id value or full URL
+    default_text:
+      en: "Get a Quote"
+      hr: "Zatražite Ponudu"
+
+# --- Global Navigation Links ---
+# Main navigation menu items per language
+global_nav_links:
+  en:
+    home: Home
+    services:
+      text: Services
+      page_id: services
+    portfolio:
+      text: Portfolio
+      page_id: portfolio
+    blog:
+      text: Blog
+      page_id: blog
+    about:
+      text: About
+      page_id: about
+    contact:
+      text: Contact
+      page_id: contact
+  hr:
+    home: Početna
+    services:
+      text: Usluge
+      page_id: services
+    portfolio:
+      text: Portfolio
+      page_id: portfolio
+    blog:
+      text: Blog
+      page_id: blog
+    about:
+      text: O Nama
+      page_id: about
+    contact:
+      text: Kontakt
+      page_id: contact
+
+# --- Astro Configuration ---
+astro_config_defaults:
+  base_path: /
+  output_mode: static

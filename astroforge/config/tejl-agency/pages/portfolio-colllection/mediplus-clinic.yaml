@@ -1,0 +1,150 @@
+# Portfolio: MediPlus Clinic - Healthcare
+portfolio_id: mediplus-clinic
+category_id: web
+completion_date: "2025-05-15"
+
+hr:
+  slug: mediplus-poliklinika
+  title: "MediPlus Poliklinika - Medicinska Web Platforma"
+  short_description: "Sveobuhvatna web platforma za privatnu polikliniku s online naručivanjem, telemedicinom i pacijentskim portalom."
+  client: "MediPlus Poliklinika"
+  industry: "Zdravstvo"
+  featured_image: /images/portfolio/mediplus-hero.jpg
+  featured_image_alt: "MediPlus poliklinika web platforma"
+  services:
+    - "Web dizajn"
+    - "Web razvoj"
+    - "Custom aplikacija"
+    - "GDPR implementacija"
+    - "SEO optimizacija"
+  technologies:
+    - "Next.js"
+    - "Node.js"
+    - "PostgreSQL"
+    - "Twilio"
+    - "Jitsi (video)"
+  results:
+    - metric: "Online naručivanja"
+      value: "72%"
+    - metric: "Telemedicina posjeti"
+      value: "800+/mj"
+    - metric: "Pacijentsko zadovoljstvo"
+      value: "4.9/5"
+  content: |
+    ## O projektu
+
+    MediPlus je moderna privatna poliklinika u Zagrebu s 15 specijalističkih ambulanti. Trebali su digitalnu platformu koja će poboljšati iskustvo pacijenata i optimizirati interne procese.
+
+    ## Izazov
+
+    - Call centar preopterećen s 200+ poziva dnevno za naručivanje
+    - Pacijenti nisu imali pristup svojim nalazima online
+    - Nije bilo opcije telemedicine (bitno nakon COVID-a)
+    - Podsjetnike za kontrole slali su ručno
+
+    ## Rješenje
+
+    Razvili smo kompleksnu medicinsku platformu:
+
+    **Online naručivanje:**
+    - Pregled slobodnih termina u realnom vremenu
+    - Izbor liječnika, lokacije i specijalizacije
+    - Automatski podsjetnici SMS/email
+    - Waitlist za pune termine
+
+    **Pacijentski portal:**
+    - Pristup svim nalazima i povijesti liječenja
+    - Digitalni recepti
+    - Sigurna komunikacija s liječnikom
+    - E-računi i plaćanja
+
+    **Telemedicina:**
+    - Video konzultacije za kontrole i savjetovanja
+    - Integracija s medicinskim zapisima
+    - Snimanje sesija (uz pristanak)
+
+    ## Rezultati
+
+    Nakon 4 mjeseca:
+    - 72% naručivanja dolazi online
+    - 800+ telemedicinskih posjeta mjesečno
+    - Call centar smanjen s 5 na 2 operatera
+    - NPS score porastao s 45 na 78
+
+    MediPlus je sada digitalni lider u privatnom zdravstvu.
+  live_url: "https://mediplus.hr"
+  seo_title: "MediPlus Poliklinika - Medicinska Web Platforma Case Study | TEJL"
+  seo_description: "Kako smo razvili medicinsku platformu s telemedicinom. 72% online naručivanja i 800+ video konzultacija mjesečno."
+
+en:
+  slug: mediplus-clinic
+  title: "MediPlus Clinic - Medical Web Platform"
+  short_description: "Comprehensive web platform for private clinic with online scheduling, telemedicine, and patient portal."
+  client: "MediPlus Polyclinic"
+  industry: "Healthcare"
+  featured_image: /images/portfolio/mediplus-hero.jpg
+  featured_image_alt: "MediPlus polyclinic web platform"
+  services:
+    - "Web design"
+    - "Web development"
+    - "Custom application"
+    - "GDPR implementation"
+    - "SEO optimization"
+  technologies:
+    - "Next.js"
+    - "Node.js"
+    - "PostgreSQL"
+    - "Twilio"
+    - "Jitsi (video)"
+  results:
+    - metric: "Online appointments"
+      value: "72%"
+    - metric: "Telemedicine visits"
+      value: "800+/mo"
+    - metric: "Patient satisfaction"
+      value: "4.9/5"
+  content: |
+    ## About the Project
+
+    MediPlus is a modern private polyclinic in Zagreb with 15 specialist offices. They needed a digital platform to improve patient experience and optimize internal processes.
+
+    ## Challenge
+
+    - Call center overwhelmed with 200+ daily calls for appointments
+    - Patients had no online access to their results
+    - No telemedicine option (critical post-COVID)
+    - Follow-up reminders sent manually
+
+    ## Solution
+
+    We developed a complex medical platform:
+
+    **Online scheduling:**
+    - Real-time available appointment view
+    - Doctor, location, and specialty selection
+    - Automatic SMS/email reminders
+    - Waitlist for full slots
+
+    **Patient portal:**
+    - Access to all results and treatment history
+    - Digital prescriptions
+    - Secure doctor communication
+    - E-invoices and payments
+
+    **Telemedicine:**
+    - Video consultations for follow-ups and advice
+    - Integration with medical records
+    - Session recording (with consent)
+
+    ## Results
+
+    After 4 months:
+    - 72% of appointments come online
+    - 800+ telemedicine visits monthly
+    - Call center reduced from 5 to 2 operators
+    - NPS score increased from 45 to 78
+
+    MediPlus is now a digital leader in private healthcare.
+  live_url: "https://mediplus.hr"
+  seo_title: "MediPlus Clinic - Medical Web Platform Case Study | TEJL"
+  seo_description: "How we developed a medical platform with telemedicine. 72% online appointments and 800+ video consultations monthly."

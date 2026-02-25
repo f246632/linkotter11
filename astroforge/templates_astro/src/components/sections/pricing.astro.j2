@@ -1,0 +1,53 @@
+---
+import { Check } from '@lucide/astro';
+
+const { id, title, subtitle, plans, variant } = Astro.props;
+---
+<section id={id} class="pricing-section" data-variant={variant || "cards"}>
+  <div class="container-global">
+    {(title || subtitle) && (
+      <div class="pricing-header">
+        {title && <h2 class="pricing-title">{title}</h2>}
+        {subtitle && <p class="pricing-subtitle">{subtitle}</p>}
+      </div>
+    )}
+
+    <div class="pricing-plans">
+      {plans && plans.map((plan: any) => (
+        <div class={`pricing-card ${plan.is_featured ? 'pricing-card-featured' : ''}`}>
+          {plan.is_featured && <span class="pricing-badge">Popular</span>}
+
+          <div class="pricing-card-header">
+            <h3 class="pricing-plan-name">{plan.name}</h3>
+            {plan.description && <p class="pricing-plan-desc">{plan.description}</p>}
+          </div>
+
+          <div class="pricing-card-price">
+            <span class="price-amount">{plan.price}</span>
+            {plan.period && <span class="price-period">{plan.period}</span>}
+          </div>
+
+          {plan.features && plan.features.length > 0 && (
+            <ul class="pricing-features">
+              {plan.features.map((feature: string) => (
+                <li class="pricing-feature">
+                  <span class="feature-check">
+                    <Check size={16} />
+                  </span>
+                  <span class="feature-text">{feature}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {plan.cta && (
+            <a href={plan.cta.url} class={`btn ${plan.is_featured ? 'btn-primary' : 'btn-secondary'} pricing-cta`}>
+              {plan.cta.text}
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+

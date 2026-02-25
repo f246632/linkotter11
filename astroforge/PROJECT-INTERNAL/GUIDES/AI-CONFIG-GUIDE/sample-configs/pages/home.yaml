@@ -1,0 +1,243 @@
+# ============================================================================
+# SAMPLE HOMEPAGE CONFIGURATION
+# ============================================================================
+# Complete example of a landing page with all common sections.
+# ============================================================================
+
+page_id: "home"
+is_conversion_page: true
+tags: ["landing", "marketing"]
+
+# --- ENGLISH VERSION ---
+en:
+  slug: ""                           # Empty slug = root URL (/)
+  seo:
+    title: "Sample Agency | Digital Marketing & Web Design"
+    meta_description: "Transform your online presence with our data-driven digital marketing and stunning web design services."
+
+  sections:
+    # --- HERO SECTION ---
+    - type: "hero"
+      id: "hero-en"
+      variant: "centered"
+      content:
+        headline: "Grow Your Business Online"
+        subheadline: "We build high-performance websites and marketing strategies that drive real results."
+        buttons:
+          - type: "primary"
+            text: "Get Started"
+            url: "/contact/"
+          - type: "secondary"
+            text: "View Our Work"
+            url: "/portfolio/"
+
+    # --- CLIENT LOGOS ---
+    - type: "logo_cloud"
+      id: "clients-en"
+      variant: "grid"
+      content:
+        title: "Trusted By Industry Leaders"
+        logos:
+          - name: "Acme Corp"
+            src: "/images/logos/acme.svg"
+            alt: "Acme Corporation"
+          - name: "TechStart"
+            src: "/images/logos/techstart.svg"
+            alt: "TechStart Inc"
+          - name: "Global Systems"
+            src: "/images/logos/global.svg"
+            alt: "Global Systems"
+
+    # --- STATS COUNTER ---
+    - type: "stats_counter"
+      id: "stats-en"
+      variant: "inline"
+      content:
+        stats:
+          - value: 150
+            label: "Happy Clients"
+            suffix: "+"
+          - value: 98
+            label: "Success Rate"
+            suffix: "%"
+          - value: 10
+            label: "Years Experience"
+          - value: "24/7"
+            label: "Support"
+
+    # --- INTRO SECTION ---
+    - type: "intro_section"
+      id: "intro-en"
+      variant: "split"
+      content:
+        title: "Why Choose Us?"
+        subtitle: "We're Different"
+        text: |
+          We don't just build websites — we create digital experiences that convert visitors into customers.
+
+          Our data-driven approach ensures every decision is backed by analytics and real-world results.
+        image_src: "/images/team-working.jpg"
+        image_alt: "Our team at work"
+        cta:
+          text: "Learn More About Us"
+          url: "/about/"
+
+    # --- SERVICES OVERVIEW ---
+    - type: "service_grid"
+      id: "services-en"
+      variant: "cards"
+      content:
+        title: "Our Services"
+        subtitle: "What we do best"
+        services:
+          - name: "Web Design"
+            slug: "web-design"
+            description: "Beautiful, responsive websites that convert visitors into customers."
+            icon: "palette"
+            cta_text: "Learn More"
+            cta_url: "/services/web-design/"
+          - name: "SEO Optimization"
+            slug: "seo"
+            description: "Rank higher on Google and drive organic traffic to your website."
+            icon: "trending-up"
+            cta_text: "Learn More"
+            cta_url: "/services/seo/"
+          - name: "Digital Marketing"
+            slug: "marketing"
+            description: "Strategic campaigns that grow your brand and increase conversions."
+            icon: "megaphone"
+            cta_text: "Learn More"
+            cta_url: "/services/marketing/"
+
+    # --- TESTIMONIALS ---
+    - type: "testimonial_slider"
+      id: "testimonials-en"
+      variant: "slider"
+      content:
+        title: "What Our Clients Say"
+        testimonials:
+          - quote: "They completely transformed our online presence. Our traffic increased 300% in just 6 months."
+            author_name: "John Smith"
+            author_title: "CEO, TechStart Inc"
+          - quote: "Professional, responsive, and delivered exactly what we needed. Highly recommended!"
+            author_name: "Jane Doe"
+            author_title: "Marketing Director, Acme Corp"
+          - quote: "The best investment we've made in our business. ROI was visible within the first month."
+            author_name: "Mike Johnson"
+            author_title: "Founder, StartupXYZ"
+
+    # --- CALL TO ACTION ---
+    - type: "call_to_action_banner"
+      id: "cta-en"
+      variant: "highlight"
+      content:
+        title: "Ready to Grow Your Business?"
+        button:
+          type: "primary"
+          text: "Get Your Free Consultation"
+          url: "/contact/"
+
+# --- CROATIAN VERSION ---
+hr:
+  slug: ""
+  seo:
+    title: "Sample Agency | Digitalni Marketing i Web Dizajn"
+    meta_description: "Transformirajte svoju online prisutnost s našim data-driven marketingom i modernim web dizajnom."
+
+  sections:
+    - type: "hero"
+      id: "hero-hr"
+      variant: "centered"
+      content:
+        headline: "Razvijte Poslovanje Online"
+        subheadline: "Izrađujemo web stranice i marketinške strategije koje donose prave rezultate."
+        buttons:
+          - type: "primary"
+            text: "Započnite"
+            url: "/hr/kontakt/"
+          - type: "secondary"
+            text: "Pogledajte Radove"
+            url: "/hr/portfolio/"
+
+    - type: "logo_cloud"
+      id: "clients-hr"
+      variant: "grid"
+      content:
+        title: "Naši Klijenti"
+        logos:
+          - name: "Acme Corp"
+            src: "/images/logos/acme.svg"
+            alt: "Acme Corporation"
+          - name: "TechStart"
+            src: "/images/logos/techstart.svg"
+            alt: "TechStart Inc"
+
+    - type: "stats_counter"
+      id: "stats-hr"
+      variant: "inline"
+      content:
+        stats:
+          - value: 150
+            label: "Zadovoljnih Klijenata"
+            suffix: "+"
+          - value: 98
+            label: "Uspješnost"
+            suffix: "%"
+          - value: 10
+            label: "Godina Iskustva"
+
+    - type: "intro_section"
+      id: "intro-hr"
+      variant: "split"
+      content:
+        title: "Zašto Mi?"
+        subtitle: "Drugačiji Smo"
+        text: |
+          Ne izrađujemo samo web stranice — stvaramo digitalna iskustva koja pretvaraju posjetitelje u klijente.
+
+          Naš pristup temeljen na podacima osigurava da je svaka odluka podržana analitikom.
+        image_src: "/images/team-working.jpg"
+        image_alt: "Naš tim na poslu"
+        cta:
+          text: "Saznajte Više"
+          url: "/hr/o-nama/"
+
+    - type: "service_grid"
+      id: "services-hr"
+      variant: "cards"
+      content:
+        title: "Naše Usluge"
+        subtitle: "Što radimo najbolje"
+        services:
+          - name: "Web Dizajn"
+            slug: "web-dizajn"
+            description: "Prekrasne, responzivne web stranice koje pretvaraju posjetitelje u klijente."
+            icon: "palette"
+            cta_text: "Saznaj Više"
+            cta_url: "/hr/usluge/web-dizajn/"
+          - name: "SEO Optimizacija"
+            slug: "seo"
+            description: "Rangirajte više na Googleu i povećajte organski promet."
+            icon: "trending-up"
+            cta_text: "Saznaj Više"
+            cta_url: "/hr/usluge/seo/"
+
+    - type: "testimonial_slider"
+      id: "testimonials-hr"
+      variant: "slider"
+      content:
+        title: "Što Kažu Naši Klijenti"
+        testimonials:
+          - quote: "Potpuno su transformirali našu online prisutnost. Promet je porastao 300%."
+            author_name: "Ivan Horvat"
+            author_title: "Direktor, TechStart d.o.o."
+
+    - type: "call_to_action_banner"
+      id: "cta-hr"
+      variant: "highlight"
+      content:
+        title: "Spremni za Rast?"
+        button:
+          type: "primary"
+          text: "Zatražite Besplatnu Konzultaciju"
+          url: "/hr/kontakt/"

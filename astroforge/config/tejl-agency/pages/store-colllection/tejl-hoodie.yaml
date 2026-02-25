@@ -1,0 +1,316 @@
+# Product: TEJL Digital Hoodie - RICH PRODUCT PAGE
+product_id: tejl-hoodie
+category_id: merch
+date_published: "2025-10-01"
+
+sku: "TEJL-MERCH-001"
+brand: "TEJL Digital"
+product_type: physical
+
+# Physical product attributes
+material: "80% pamuk, 20% poliester"
+weight: "500g"
+
+hr:
+  slug: tejl-hoodie
+  title: "TEJL Digital Hoodie"
+  excerpt: "Premium hoodie s vezenim TEJL Digital logom. Udoban i stilski."
+
+  description: |
+    Premium kvaliteta hoodie s TEJL Digital logom.
+
+    **Karakteristike:**
+    - Premium 80/20 pamuk/poliester blend
+    - Vezeni logo na prsima
+    - Kangur džep
+    - Podesiva kapuljača
+
+  content: |
+    ## Nositi Digital Pride
+
+    Naš TEJL Digital Hoodie nije samo komad odjeće - to je izjava. Dizajniran za
+    digitalne profesionalce koji cijene kvalitetu i stil.
+
+    ### Zašto Je Poseban
+
+    **Premium Materijali**
+    Koristimo samo najbolje materijale. Naš 80/20 pamuk/poliester blend osigurava:
+    - Maksimalnu udobnost
+    - Dugotrajnost (neće se rastegnuti ni nakon 100+ pranja)
+    - Pravo "cozy" osjećaj
+
+    **Vezeni Logo**
+    Za razliku od printanih logoa koji blijede, naš vezeni TEJL logo ostaje
+    savršen godinama. Profesionalno izvezeno u Hrvatskoj.
+
+    **Pažljivo Dizajniran**
+    - Kangur džep sa skrivenim prolazom za slušalice
+    - Pojačana kapuljača s vezicama u boji
+    - Rebrastim manžetama i pojasom
+    - Unisex kroj koji odgovara svima
+
+    ## Tablica Veličina
+
+    | Veličina | Širina (cm) | Dužina (cm) |
+    |----------|-------------|-------------|
+    | S        | 50          | 68          |
+    | M        | 54          | 71          |
+    | L        | 58          | 74          |
+    | XL       | 62          | 77          |
+    | XXL      | 66          | 80          |
+
+    ## Upute za Njegu
+
+    - Pranje na 30°C
+    - Ne koristiti izbjeljivač
+    - Sušiti na niskoj temperaturi
+    - Glačati na niskoj temperaturi (izbjegavati logo)
+
+  featured_image: /images/products/tejl-hoodie.jpg
+  featured_image_alt: "TEJL Digital Hoodie"
+
+  price: 59.00
+  currency: "EUR"
+  availability: InStock
+
+  # Variants
+  variants:
+    - name: "Veličina"
+      options:
+        - "S"
+        - "M"
+        - "L"
+        - "XL"
+        - "XXL"
+    - name: "Boja"
+      options:
+        - "Crna"
+        - "Tamno siva"
+
+  gallery:
+    - image: /images/products/hoodie-front.jpg
+      alt: "Hoodie prednja strana"
+    - image: /images/products/hoodie-back.jpg
+      alt: "Hoodie stražnja strana"
+    - image: /images/products/hoodie-detail.jpg
+      alt: "Vezeni logo detalj"
+    - image: /images/products/hoodie-model.jpg
+      alt: "Hoodie na modelu"
+
+  # Shipping
+  shipping_info: "Besplatna dostava iznad 100 EUR"
+  shipping_weight: "0.5 kg"
+  shipping_dimensions: "30x25x5 cm"
+
+  features:
+    - title: "Premium Materijal"
+      description: "80/20 pamuk/poliester blend"
+      icon: "star"
+    - title: "Vezeni Logo"
+      description: "Dugotrajna kvaliteta"
+      icon: "award"
+    - title: "Unisex Kroj"
+      description: "Odgovara svima"
+      icon: "users"
+    - title: "Prethodno Oprano"
+      description: "Neće se skupiti"
+      icon: "check"
+
+  aggregate_rating:
+    rating_value: 4.7
+    review_count: 89
+    best_rating: 5
+
+  reviews:
+    - author: "Tomislav M."
+      role: "Web Developer"
+      rating: 5
+      text: "Najudobniji hoodie koji sam ikad imao. Nosim ga svaki dan u uredu!"
+      date: "2025-11-01"
+    - author: "Ivana K."
+      role: "UX Designer"
+      rating: 5
+      text: "Kvaliteta je nevjerojatna. Vezeni logo izgleda premium. Naručila sam još jedan."
+      date: "2025-10-28"
+    - author: "Marko B."
+      role: "Freelance Developer"
+      rating: 4
+      text: "Odličan hoodie, samo bih volio više boja. Inače savršen."
+      date: "2025-10-15"
+
+  faq:
+    - question: "Kako odabrati pravu veličinu?"
+      answer: "Pogledajte našu tablicu veličina iznad. Ako ste između dvije veličine, preporučujemo veću za opušteniji fit."
+    - question: "Koliko traje dostava?"
+      answer: "Dostava unutar Hrvatske traje 2-3 radna dana. Za EU 5-7 radnih dana."
+    - question: "Mogu li vratiti ako mi ne odgovara?"
+      answer: "Da, prihvaćamo povrate unutar 30 dana za nekorištene proizvode s etiketom."
+
+  related_products:
+    - tejl-mug
+    - tejl-cap
+    - content-calendar-template
+
+  cta:
+    title: "Pridruži se digitalnoj obitelji"
+    button_text: "Naruči za 59 €"
+    button_url: "#buy"
+
+  seo_title: "TEJL Digital Hoodie - Premium Merch | TEJL Digital"
+  seo_description: "Premium hoodie s vezenim TEJL Digital logom. 80/20 pamuk/poliester. Besplatna dostava iznad 100€."
+
+  tags:
+    - merch
+    - odjeća
+    - hoodie
+
+en:
+  slug: tejl-hoodie
+  title: "TEJL Digital Hoodie"
+  excerpt: "Premium hoodie with embroidered TEJL Digital logo. Comfortable and stylish."
+
+  description: |
+    Premium quality hoodie with TEJL Digital logo.
+
+    **Features:**
+    - Premium 80/20 cotton/polyester blend
+    - Embroidered logo on chest
+    - Kangaroo pocket
+    - Adjustable hood
+
+  content: |
+    ## Wear Digital Pride
+
+    Our TEJL Digital Hoodie isn't just a piece of clothing - it's a statement. Designed for
+    digital professionals who value quality and style.
+
+    ### Why It's Special
+
+    **Premium Materials**
+    We use only the best materials. Our 80/20 cotton/polyester blend ensures:
+    - Maximum comfort
+    - Durability (won't stretch even after 100+ washes)
+    - Real "cozy" feeling
+
+    **Embroidered Logo**
+    Unlike printed logos that fade, our embroidered TEJL logo remains
+    perfect for years. Professionally embroidered in Croatia.
+
+    **Carefully Designed**
+    - Kangaroo pocket with hidden headphone pass-through
+    - Reinforced hood with colored drawstrings
+    - Ribbed cuffs and hem
+    - Unisex fit that suits everyone
+
+    ## Size Chart
+
+    | Size     | Width (cm) | Length (cm) |
+    |----------|------------|-------------|
+    | S        | 50         | 68          |
+    | M        | 54         | 71          |
+    | L        | 58         | 74          |
+    | XL       | 62         | 77          |
+    | XXL      | 66         | 80          |
+
+    ## Care Instructions
+
+    - Machine wash at 30°C
+    - Do not bleach
+    - Tumble dry low
+    - Iron on low heat (avoid logo)
+
+  featured_image: /images/products/tejl-hoodie.jpg
+  featured_image_alt: "TEJL Digital Hoodie"
+
+  price: 59.00
+  currency: "EUR"
+  availability: InStock
+
+  variants:
+    - name: "Size"
+      options:
+        - "S"
+        - "M"
+        - "L"
+        - "XL"
+        - "XXL"
+    - name: "Color"
+      options:
+        - "Black"
+        - "Dark Grey"
+
+  gallery:
+    - image: /images/products/hoodie-front.jpg
+      alt: "Hoodie front"
+    - image: /images/products/hoodie-back.jpg
+      alt: "Hoodie back"
+    - image: /images/products/hoodie-detail.jpg
+      alt: "Embroidered logo detail"
+    - image: /images/products/hoodie-model.jpg
+      alt: "Hoodie on model"
+
+  shipping_info: "Free shipping over 100 EUR"
+  shipping_weight: "0.5 kg"
+  shipping_dimensions: "30x25x5 cm"
+
+  features:
+    - title: "Premium Material"
+      description: "80/20 cotton/polyester blend"
+      icon: "star"
+    - title: "Embroidered Logo"
+      description: "Long-lasting quality"
+      icon: "award"
+    - title: "Unisex Fit"
+      description: "Suits everyone"
+      icon: "users"
+    - title: "Pre-washed"
+      description: "Won't shrink"
+      icon: "check"
+
+  aggregate_rating:
+    rating_value: 4.7
+    review_count: 89
+    best_rating: 5
+
+  reviews:
+    - author: "Tom M."
+      role: "Web Developer"
+      rating: 5
+      text: "Most comfortable hoodie I've ever had. I wear it every day in the office!"
+      date: "2025-11-01"
+    - author: "Ivana K."
+      role: "UX Designer"
+      rating: 5
+      text: "Quality is incredible. Embroidered logo looks premium. Ordered another one."
+      date: "2025-10-28"
+    - author: "Mark B."
+      role: "Freelance Developer"
+      rating: 4
+      text: "Great hoodie, I'd just like more colors. Otherwise perfect."
+      date: "2025-10-15"
+
+  faq:
+    - question: "How to choose the right size?"
+      answer: "Check our size chart above. If you're between two sizes, we recommend the larger one for a more relaxed fit."
+    - question: "How long does shipping take?"
+      answer: "Shipping within Croatia takes 2-3 business days. For EU 5-7 business days."
+    - question: "Can I return if it doesn't fit?"
+      answer: "Yes, we accept returns within 30 days for unused products with tags."
+
+  related_products:
+    - tejl-mug
+    - tejl-cap
+    - content-calendar-template
+
+  cta:
+    title: "Join the digital family"
+    button_text: "Order for €59"
+    button_url: "#buy"
+
+  seo_title: "TEJL Digital Hoodie - Premium Merch | TEJL Digital"
+  seo_description: "Premium hoodie with embroidered TEJL Digital logo. 80/20 cotton/polyester. Free shipping over €100."
+
+  tags:
+    - merch
+    - clothing
+    - hoodie

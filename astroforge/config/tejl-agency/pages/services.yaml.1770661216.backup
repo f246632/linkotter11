@@ -1,0 +1,238 @@
+# =============================================================================
+# TEJL DIGITAL AGENCY - Services Page
+# =============================================================================
+page_id: "services"
+
+# Page-level tags for cross-page recommendations
+tags:
+  - services
+  - pricing
+  - seo
+  - web-development
+  - digital-marketing
+
+hr:
+  slug: "usluge"
+  seo:
+    title: "Usluge - TEJL Digital | SEO, Web Razvoj, Digitalni Marketing"
+    meta_description: "Kompletne digitalne usluge: SEO optimizacija, web dizajn i razvoj, digitalni marketing, brendiranje."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "Usluge"
+
+    - type: "hero"
+      id: "hero-hr"
+      variant: "minimal"
+      content:
+        headline: "Digitalne usluge za vaš rast"
+        subheadline: "Od strategije do implementacije - sve na jednom mjestu"
+
+    - type: "pricing_table"
+      id: "services-hr"
+      variant: "cards"
+      # Sales Funnel: L2 (Consideration) - Services page builds trust before conversion
+      salesFunnelLevel: 2
+      content:
+        title: "Što nudimo"
+        subtitle: "Izaberite uslugu koja najbolje odgovara vašim potrebama"
+        tiers:
+          - name: "SEO Optimizacija"
+            slug: "seo"
+            salesFunnelId: "seo"
+            description: "Povećajte organsku vidljivost"
+            price_monthly: 800
+            currency: "EUR"
+            features:
+              - text: "Tehnička SEO analiza"
+                included: true
+              - text: "Optimizacija sadržaja"
+                included: true
+              - text: "Link building"
+                included: true
+              - text: "Mjesečni izvještaji"
+                included: true
+            cta_text: "Započnite"
+            cta_url: "/kontakt/"
+          - name: "Web Razvoj"
+            slug: "web"
+            salesFunnelId: "web"
+            description: "Od ideje do lansiranja"
+            price_display: "Od €3,000"
+            currency: "EUR"
+            is_featured: true
+            badge: "Najpopularnije"
+            features:
+              - text: "Responzivni dizajn"
+                included: true
+              - text: "CMS implementacija"
+                included: true
+              - text: "SEO optimizacija"
+                included: true
+              - text: "Održavanje"
+                included: true
+            cta_text: "Zatražite ponudu"
+            cta_url: "/kontakt/"
+          - name: "Digitalni Marketing"
+            slug: "marketing"
+            salesFunnelId: "marketing"
+            description: "Dosegnite svoju publiku"
+            price_monthly: 1500
+            currency: "EUR"
+            features:
+              - text: "Google Ads"
+                included: true
+              - text: "Social media"
+                included: true
+              - text: "Email marketing"
+                included: true
+              - text: "Analitika"
+                included: true
+            cta_text: "Započnite"
+            cta_url: "/kontakt/"
+          - name: "Brendiranje"
+            slug: "branding"
+            salesFunnelId: "branding"
+            description: "Izgradite prepoznatljiv identitet"
+            price_display: "Od €2,000"
+            currency: "EUR"
+            features:
+              - text: "Logo dizajn"
+                included: true
+              - text: "Vizualni identitet"
+                included: true
+              - text: "Brand strategija"
+                included: true
+              - text: "Brand guidelines"
+                included: true
+            cta_text: "Započnite"
+            cta_url: "/kontakt/"
+
+    - type: "cta"
+      id: "cta-hr"
+      variant: "gradient"
+      content:
+        headline: "Spremni za početak?"
+        text: "Zakažite besplatnu konzultaciju"
+        buttons:
+          - type: "primary"
+            text: "Kontaktirajte nas"
+            url: "/kontakt/"
+
+en:
+  slug: "services"
+  seo:
+    title: "Services - TEJL Digital | SEO, Web Development, Digital Marketing"
+    meta_description: "Complete digital services: SEO optimization, web design and development, digital marketing, branding."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "Services"
+
+    - type: "hero"
+      id: "hero-en"
+      variant: "minimal"
+      content:
+        headline: "Digital services for your growth"
+        subheadline: "From strategy to implementation - everything in one place"
+
+    - type: "pricing_table"
+      id: "services-en"
+      variant: "cards"
+      # Sales Funnel: L2 (Consideration) - Services page builds trust before conversion
+      salesFunnelLevel: 2
+      content:
+        title: "What we offer"
+        subtitle: "Choose the service that best fits your needs"
+        tiers:
+          - name: "SEO Optimization"
+            slug: "seo"
+            salesFunnelId: "seo"
+            description: "Increase organic visibility"
+            price_monthly: 800
+            currency: "EUR"
+            features:
+              - text: "Technical SEO analysis"
+                included: true
+              - text: "Content optimization"
+                included: true
+              - text: "Link building"
+                included: true
+              - text: "Monthly reports"
+                included: true
+            cta_text: "Get Started"
+            cta_url: "/en/contact/"
+          - name: "Web Development"
+            slug: "web"
+            salesFunnelId: "web"
+            description: "From idea to launch"
+            price_display: "From €3,000"
+            currency: "EUR"
+            is_featured: true
+            badge: "Most Popular"
+            features:
+              - text: "Responsive design"
+                included: true
+              - text: "CMS implementation"
+                included: true
+              - text: "SEO optimization"
+                included: true
+              - text: "Maintenance"
+                included: true
+            cta_text: "Request a Quote"
+            cta_url: "/en/contact/"
+          - name: "Digital Marketing"
+            slug: "marketing"
+            salesFunnelId: "marketing"
+            description: "Reach your audience"
+            price_monthly: 1500
+            currency: "EUR"
+            features:
+              - text: "Google Ads"
+                included: true
+              - text: "Social media"
+                included: true
+              - text: "Email marketing"
+                included: true
+              - text: "Analytics"
+                included: true
+            cta_text: "Get Started"
+            cta_url: "/en/contact/"
+          - name: "Branding"
+            slug: "branding"
+            salesFunnelId: "branding"
+            description: "Build a recognizable identity"
+            price_display: "From €2,000"
+            currency: "EUR"
+            features:
+              - text: "Logo design"
+                included: true
+              - text: "Visual identity"
+                included: true
+              - text: "Brand strategy"
+                included: true
+              - text: "Brand guidelines"
+                included: true
+            cta_text: "Get Started"
+            cta_url: "/en/contact/"
+
+    - type: "cta"
+      id: "cta-en"
+      variant: "gradient"
+      content:
+        headline: "Ready to get started?"
+        text: "Schedule a free consultation"
+        buttons:
+          - type: "primary"
+            text: "Contact us"
+            url: "/en/contact/"

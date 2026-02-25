@@ -1,0 +1,17 @@
+import { marked } from 'marked';
+
+/**
+ * Parse Markdown content to HTML string.
+ * Uses marked v15+ synchronous API.
+ */
+export function parseMarkdown(content: string): string {
+  return marked.parse(content) as string;
+}
+
+/**
+ * Parse inline Markdown (no block elements like <p>, <h1>, etc).
+ * Suitable for short text snippets within existing HTML elements.
+ */
+export function parseInlineMarkdown(content: string): string {
+  return marked.parseInline(content) as string;
+}

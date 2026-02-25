@@ -1,0 +1,337 @@
+---
+// templates_astro/src/layouts/blog-post-layout.astro.j2
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import BaseHead from '@/components/base-head.astro';
+import Header from '@/components/header.astro';
+import Footer from '@/components/footer.astro';
+import Breadcrumbs from '@/components/sections/breadcrumbs.astro';
+import { parseMarkdown } from '@/utils/markdown';
+import '@/styles/global.css';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string | null;
+}
+
+interface PostData {
+  title: string;
+  excerpt: string;
+  content: string;
+  featured_image?: string;
+  featured_image_alt?: string;
+  author: any;
+  date_published?: string;
+  date_modified?: string;
+  tags?: string[];
+  categories?: string[];
+  reading_time?: number;
+  seo_title?: string;
+  seo_description?: string;
+}
+
+interface RelatedPost {
+  title: string;
+  url: string;
+  excerpt?: string;
+  featured_image?: string;
+  featured_image_alt?: string;
+  date_published?: string;
+  category?: string;
+}
+
+export interface Props {
+  title: string;
+  description?: string;
+  page_id?: string;
+  jsonLd?: string | null;
+  breadcrumbJsonLd?: string | null;
+  post: PostData;
+  author_data?: any;
+  slug: string;
+  lang: string;
+  tagsPrefix?: string;
+  authorUrlPrefix?: string;
+  blogPrefix?: string;
+  categoryInfo?: any;
+  breadcrumbs?: BreadcrumbItem[];
+  relatedPosts?: RelatedPost[];
+  // SEO: Pre-computed URLs from Python generator
+  alternateUrls?: Array<{lang: string; href: string; path: string}>;
+  canonicalUrl?: string;
+  xDefaultHref?: string;
+}
+
+const {
+  title,
+  description,
+  page_id,
+  jsonLd,
+  breadcrumbJsonLd,
+  post,
+  author_data,
+  slug,
+  lang,
+  tagsPrefix = 'tags',
+  authorUrlPrefix = 'author',
+  blogPrefix = 'blog',
+  categoryInfo,
+  breadcrumbs = [],
+  relatedPosts = [],
+  alternateUrls = [],
+  canonicalUrl: preComputedCanonicalUrl,
+  xDefaultHref: preComputedXDefaultHref
+} = Astro.props as Props;
+
+const siteConfig = {{ site_config | tojson | safe }} as any;
+const projectName = "{{ project_name }}";
+
+const currentAstroLocale = Astro.currentLocale || siteConfig.languages[0].code;
+const defaultLangCode = siteConfig.languages[0].code;
+
+// Format date
+function formatDate(dateStr: string): string {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString(currentAstroLocale, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+}
+
+// Calculate reading time if not provided
+function calculateReadingTime(content: string): number {
+  const wordsPerMinute = 200;
+  const wordCount = content.split(/\s+/).length;
+  return Math.ceil(wordCount / wordsPerMinute);
+}
+
+const readingTime = post.reading_time || calculateReadingTime(post.content);
+
+// Build URL path (with category if available) - used only as fallback
+const categorySlug = categoryInfo?.slug;
+const urlPath = categorySlug
+  ? `/${blogPrefix}/${categorySlug}/${slug}/`
+  : `/${blogPrefix}/${slug}/`;
+
+// Use pre-computed canonical URL if available, otherwise fall back to Astro.url
+// Pre-computed URLs ensure correct translated slugs for each language version
+const canonicalURL = preComputedCanonicalUrl || new URL(Astro.url.pathname, Astro.site).href;
+
+// Use pre-computed alternate URLs if available (they have correct translated slugs)
+// Fall back to dynamic generation only if not provided (shouldn't happen)
+const alternateLinks = alternateUrls.length > 0
+    ? alternateUrls.map(url => ({ lang: url.lang, href: url.href }))
+    : siteConfig.languages.map((langItem: any) => ({
+        lang: langItem.code,
+        href: getAbsoluteLocaleUrl(langItem.code, urlPath)
+    }));
+
+// Use pre-computed x-default or fall back to dynamic generation
+const xDefaultHref = preComputedXDefaultHref || getAbsoluteLocaleUrl(defaultLangCode, urlPath);
+
+const baseHeadProps = {
+    title,
+    description: description || post.excerpt,
+    canonicalUrl: canonicalURL,
+    alternateLinks,
+    xDefaultHref,
+    currentLocale: currentAstroLocale,
+    ogType: "article",
+    twitterCard: "summary_large_image" as const,
+    hasOgImage: !!post.featured_image,
+    hasTwitterLargeImage: !!post.featured_image,
+    hasTwitterSummaryImage: false,
+    imageFileExtension: "jpg",
+    noIndex: false
+};
+
+// Author display info
+const authorName = typeof post.author === 'string'
+  ? (author_data?.[lang]?.name || post.author)
+  : (post.author?.name || 'Unknown Author');
+const authorImage = author_data?.[lang]?.image || post.author?.image;
+const authorSlug = typeof post.author === 'string' ? post.author : post.author?.slug;
+
+// Build correct author URL (no language prefix for default language)
+const isDefaultLang = lang === defaultLangCode;
+function getAuthorUrl(slug: string): string {
+  if (isDefaultLang) {
+    return `/${authorUrlPrefix}/${slug}/`;
+  }
+  return `/${lang}/${authorUrlPrefix}/${slug}/`;
+}
+
+// Build correct tag URL (no language prefix for default language)
+function getTagUrl(tag: string): string {
+  if (isDefaultLang) {
+    return `/${tagsPrefix}/${tag}/`;
+  }
+  return `/${lang}/${tagsPrefix}/${tag}/`;
+}
+
+// Build correct category URL from categoryInfo
+function getCategoryUrl(): string | null {
+  if (!categoryInfo?.slug) return null;
+  if (isDefaultLang) {
+    return `/${blogPrefix}/${categoryInfo.slug}/`;
+  }
+  return `/${lang}/${blogPrefix}/${categoryInfo.slug}/`;
+}
+---
+<!doctype html>
+<html lang={currentAstroLocale} class="scroll-smooth">
+<BaseHead {...baseHeadProps}>
+    <Fragment slot="head">
+        {jsonLd && <script type="application/ld+json" set:html={jsonLd} is:inline />}
+        {breadcrumbJsonLd && <script type="application/ld+json" set:html={breadcrumbJsonLd} is:inline />}
+        <slot name="head" />
+    </Fragment>
+</BaseHead>
+
+<body class="site-body">
+    <Header currentPageId={page_id} alternateUrls={alternateUrls} />
+
+    <div class="site-wrapper">
+        <main id="main-content" class="main-content">
+            <article class="blog-post-article">
+                <!-- Breadcrumbs -->
+                {breadcrumbs && breadcrumbs.length > 0 && (
+                    <Breadcrumbs breadcrumbs={breadcrumbs} />
+                )}
+
+                <!-- Featured Image -->
+                {post.featured_image && (
+                    <div class="blog-post-hero">
+                        <div class="container-global">
+                            <img
+                                src={post.featured_image}
+                                alt={post.featured_image_alt || post.title}
+                                class="blog-post-featured-image"
+                            />
+                        </div>
+                    </div>
+                )}
+
+                <div class="container-global">
+                    <div class="blog-post-layout-wrapper">
+                        <div class="blog-post-container">
+                            <!-- Post Header -->
+                            <header class="blog-post-header">
+                                <!-- Categories -->
+                                {post.categories && post.categories.length > 0 && (
+                                    <div class="blog-post-categories">
+                                        {post.categories.map((category: string) => {
+                                            const catUrl = getCategoryUrl();
+                                            return catUrl ? (
+                                                <a href={catUrl} class="blog-post-category">{category}</a>
+                                            ) : (
+                                                <span class="blog-post-category">{category}</span>
+                                            );
+                                        })}
+                                    </div>
+                                )}
+
+                                <h1 class="blog-post-title">{post.title}</h1>
+
+                                <!-- Meta Info -->
+                                <div class="blog-post-meta">
+                                    <!-- Author -->
+                                    <div class="blog-post-author">
+                                        {authorImage && (
+                                            <img
+                                                src={authorImage}
+                                                alt={authorName}
+                                                class="blog-post-author-image"
+                                            />
+                                        )}
+                                        <div class="blog-post-author-info">
+                                            {authorSlug ? (
+                                                <a href={getAuthorUrl(authorSlug)} class="blog-post-author-name">
+                                                    {authorName}
+                                                </a>
+                                            ) : (
+                                                <span class="blog-post-author-name">{authorName}</span>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    <span class="blog-post-meta-divider">•</span>
+
+                                    {post.date_published && (
+                                      <time class="blog-post-date" datetime={post.date_published}>
+                                          {formatDate(post.date_published)}
+                                      </time>
+                                    )}
+
+                                    <span class="blog-post-meta-divider">•</span>
+
+                                    <span class="blog-post-reading-time">
+                                        {readingTime} min read
+                                    </span>
+                                </div>
+                            </header>
+
+                            <!-- Post Content -->
+                            <div class="blog-post-content prose">
+                                <Fragment set:html={parseMarkdown(post.content)} />
+                            </div>
+
+                            <!-- Tags -->
+                            {post.tags && post.tags.length > 0 && (
+                                <footer class="blog-post-footer">
+                                    <div class="blog-post-tags">
+                                        <span class="blog-post-tags-label">{lang === 'hr' ? 'Oznake:' : 'Tags:'}</span>
+                                        {post.tags.map((tag: string) => (
+                                            <a href={getTagUrl(tag)} class="blog-post-tag">
+                                                #{tag}
+                                            </a>
+                                        ))}
+                                    </div>
+                                </footer>
+                            )}
+                        </div>
+
+                        <!-- Sidebar with Related Posts -->
+                        {relatedPosts && relatedPosts.length > 0 && (
+                            <aside class="blog-post-sidebar">
+                                <div class="blog-sidebar-section">
+                                    <h3 class="blog-sidebar-title">{lang === 'hr' ? 'Povezani članci' : 'Related Posts'}</h3>
+                                    <div class="blog-sidebar-posts">
+                                        {relatedPosts.map((relatedPost: RelatedPost) => (
+                                            <a href={relatedPost.url} class="blog-sidebar-post">
+                                                {relatedPost.featured_image && (
+                                                    <img
+                                                        src={relatedPost.featured_image}
+                                                        alt={relatedPost.featured_image_alt || relatedPost.title}
+                                                        class="blog-sidebar-post-image"
+                                                    />
+                                                )}
+                                                <div class="blog-sidebar-post-content">
+                                                    {relatedPost.category && (
+                                                        <span class="blog-sidebar-post-category">{relatedPost.category}</span>
+                                                    )}
+                                                    <h4 class="blog-sidebar-post-title">{relatedPost.title}</h4>
+                                                    {relatedPost.date_published && (
+                                                        <time class="blog-sidebar-post-date" datetime={relatedPost.date_published}>
+                                                            {formatDate(relatedPost.date_published)}
+                                                        </time>
+                                                    )}
+                                                </div>
+                                            </a>
+                                        ))}
+                                    </div>
+                                </div>
+                            </aside>
+                        )}
+                    </div>
+                </div>
+
+                <!-- Optional Sections (Lead Magnet, CTA, Related Posts) -->
+                <slot />
+            </article>
+        </main>
+    </div>
+
+    <Footer />
+</body>
+</html>

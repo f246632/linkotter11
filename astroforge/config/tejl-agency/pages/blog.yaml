@@ -1,0 +1,140 @@
+# Blog listing page with collection configuration
+page_id: "blog"
+
+# Collection configuration (merged from collections/blog/_collection.yaml)
+collection_type: blog
+schema_type: BlogPosting
+
+# URL prefixes per language
+url_config:
+  hr:
+    prefix: blog
+    tags_prefix: oznake
+    author_prefix: autor
+    category_slugs:
+      seo: seo
+      web-development: web-razvoj
+      marketing: marketing
+      case-studies: case-studies
+  en:
+    prefix: blog
+    tags_prefix: tags
+    author_prefix: author
+    category_slugs:
+      seo: seo
+      web-development: web-development
+      marketing: marketing
+      case-studies: case-studies
+
+# Categories
+categories:
+  - id: seo
+    schema_type: BlogPosting
+    hr:
+      name: SEO
+      slug: seo
+      description: Savjeti i strategije za SEO optimizaciju
+    en:
+      name: SEO
+      slug: seo
+      description: Tips and strategies for SEO optimization
+
+  - id: web-development
+    schema_type: BlogPosting
+    hr:
+      name: Web Razvoj
+      slug: web-razvoj
+      description: Trendovi i best practice u web razvoju
+    en:
+      name: Web Development
+      slug: web-development
+      description: Trends and best practices in web development
+
+  - id: marketing
+    schema_type: BlogPosting
+    hr:
+      name: Marketing
+      slug: marketing
+      description: Digitalni marketing strategije i taktike
+    en:
+      name: Marketing
+      slug: marketing
+      description: Digital marketing strategies and tactics
+
+  - id: case-studies
+    schema_type: BlogPosting
+    hr:
+      name: Case Studies
+      slug: case-studies
+      description: Detaljne analize naših uspješnih projekata
+    en:
+      name: Case Studies
+      slug: case-studies
+      description: Detailed analysis of our successful projects
+
+# Pagination
+pagination:
+  enabled: true
+  items_per_page: 9
+  slug_pattern:
+    hr: "stranica/{n}/"
+    en: "page/{n}/"
+
+# Layout templates
+item_layout: blog-post
+listing_layout: blog-listing
+category_layout: blog-category
+
+# Default author
+default_author: eris-margeta
+
+# Breadcrumb labels
+breadcrumb_labels:
+  hr:
+    home: Početna
+    blog: Blog
+  en:
+    home: Home
+    blog: Blog
+
+hr:
+  slug: "vijesti"
+  seo:
+    title: "Blog - TEJL Digital | SEO, Marketing i Web savjeti"
+    meta_description: "Praktični savjeti, trendovi i strategije iz svijeta SEO-a, digitalnog marketinga i web razvoja."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "Blog"
+
+    - type: "page_header"
+      id: "blog-header-hr"
+      content:
+        title: "Blog"
+        subtitle: "Savjeti, trendovi i strategije iz digitalnog svijeta"
+
+en:
+  slug: "blog"
+  seo:
+    title: "Blog - TEJL Digital | SEO, Marketing and Web Tips"
+    meta_description: "Practical tips, trends, and strategies from the world of SEO, digital marketing, and web development."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "Blog"
+
+    - type: "page_header"
+      id: "blog-header-en"
+      content:
+        title: "Blog"
+        subtitle: "Tips, trends, and strategies from the digital world"

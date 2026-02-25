@@ -1,0 +1,60 @@
+page_id: faq
+schema_type: FAQPage
+
+hr:
+  slug: "cesto-postavljana-pitanja"
+  seo:
+    title: "Često Postavljana Pitanja - TEJL Digital"
+    description: "Odgovori na najčešća pitanja o našim uslugama digitalnog marketinga, SEO optimizacije i web razvoja."
+
+  hero:
+    title: "Često Postavljana Pitanja"
+    subtitle: "Pronađite odgovore na najčešća pitanja o našim uslugama"
+
+  faq_items:
+    - question: "Koliko dugo traje SEO optimizacija?"
+      answer: "SEO je kontinuirani proces. Prvi rezultati vidljivi su nakon 3-6 mjeseci, ali za značajne pomake potrebno je 6-12 mjeseci redovitog rada."
+
+    - question: "Koliko košta izrada web stranice?"
+      answer: "Cijena ovisi o kompleksnosti projekta. Osnovne web stranice kreću od 3.000 EUR, dok složeniji e-commerce projekti mogu biti 10.000+ EUR."
+
+    - question: "Nudite li ugovor s garancijom?"
+      answer: "Da, svi naši projekti uključuju garanciju kvalitete. Za SEO usluge nudimo transparentno praćenje rezultata s mjesečnim izvještajima."
+
+    - question: "Koliko traje razvoj web stranice?"
+      answer: "Ovisno o kompleksnosti, jednostavne stranice gotove su za 2-4 tjedna, dok veći projekti mogu trajati 2-3 mjeseca."
+
+    - question: "Što je uključeno u SEO paket?"
+      answer: "SEO paket uključuje analizu ključnih riječi, on-page optimizaciju, tehnički SEO, link building, content strategiju i mjesečno izvještavanje."
+
+    - question: "Radite li s međunarodnim klijentima?"
+      answer: "Da, radimo s klijentima iz cijele regije (Hrvatska, Slovenija, Srbija) i nude multilingualne SEO i web usluge."
+
+en:
+  slug: "faq"
+  seo:
+    title: "Frequently Asked Questions - TEJL Digital"
+    description: "Answers to the most common questions about our digital marketing, SEO optimization, and web development services."
+
+  hero:
+    title: "Frequently Asked Questions"
+    subtitle: "Find answers to the most common questions about our services"
+
+  faq_items:
+    - question: "How long does SEO optimization take?"
+      answer: "SEO is an ongoing process. First results are visible after 3-6 months, but significant improvements require 6-12 months of consistent work."
+
+    - question: "How much does a website cost?"
+      answer: "The price depends on project complexity. Basic websites start from 3,000 EUR, while more complex e-commerce projects can be 10,000+ EUR."
+
+    - question: "Do you offer a guarantee contract?"
+      answer: "Yes, all our projects include a quality guarantee. For SEO services, we offer transparent results tracking with monthly reports."
+
+    - question: "How long does website development take?"
+      answer: "Depending on complexity, simple sites are ready in 2-4 weeks, while larger projects can take 2-3 months."
+
+    - question: "What's included in the SEO package?"
+      answer: "The SEO package includes keyword analysis, on-page optimization, technical SEO, link building, content strategy, and monthly reporting."
+
+    - question: "Do you work with international clients?"
+      answer: "Yes, we work with clients from the entire region (Croatia, Slovenia, Serbia) and offer multilingual SEO and web services."

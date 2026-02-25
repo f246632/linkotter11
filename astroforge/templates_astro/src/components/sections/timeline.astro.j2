@@ -1,0 +1,45 @@
+---
+import Icon from '../ui/Icon.astro';
+
+const { id, title, subtitle, items = [], variant } = Astro.props;
+---
+<section id={id} class="timeline-section" data-variant={variant || "vertical"}>
+  <div class="container-global">
+    {(title || subtitle) && (
+      <div class="timeline-header">
+        {title && <h2 class="timeline-title">{title}</h2>}
+        {subtitle && <p class="timeline-subtitle">{subtitle}</p>}
+      </div>
+    )}
+
+    <div class="timeline-container">
+      {items && items.map((item: any, index: number) => (
+        <div class="timeline-item" data-index={index}>
+          <div class="timeline-marker">
+            {item.icon ? (
+              <span class="timeline-icon">
+                <Icon name={item.icon} size={20} />
+              </span>
+            ) : (
+              <span class="timeline-dot" />
+            )}
+          </div>
+          <div class="timeline-content">
+            {item.date && <span class="timeline-date">{item.date}</span>}
+            <h3 class="timeline-item-title">{item.title}</h3>
+            {item.description && <p class="timeline-description">{item.description}</p>}
+            {item.image_src && (
+              <img
+                src={item.image_src}
+                alt={item.image_alt || ""}
+                class="timeline-image"
+                loading="lazy"
+              />
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+

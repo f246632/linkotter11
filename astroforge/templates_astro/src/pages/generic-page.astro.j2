@@ -1,0 +1,155 @@
+---
+// templates_astro/src/pages/generic-page.astro.j2
+import BaseLayout from '@/layouts/base-layout.astro';
+
+// Import Section Components - Core
+import HeroSection from '@/components/sections/hero-section.astro';
+import FaqSection from '@/components/sections/faq-section.astro';
+import FeatureGrid from '@/components/sections/feature-grid.astro';
+import TestimonialSlider from '@/components/sections/testimonial-slider.astro';
+import CallToActionBanner from '@/components/sections/call-to-action-banner.astro';
+import PageHeader from '@/components/sections/page-header.astro';
+import RichTextContent from '@/components/sections/rich-text-content.astro';
+import TeamShowcase from '@/components/sections/team-showcase.astro';
+import ContactForm from '@/components/sections/contact-form.astro';
+import ContactDetails from '@/components/sections/contact-details.astro';
+import MapEmbed from '@/components/sections/map-embed.astro';
+
+// P0 Components
+import PricingTable from '@/components/sections/pricing-table.astro';
+import Pricing from '@/components/sections/pricing.astro';
+import ServiceGrid from '@/components/sections/service-grid.astro';
+import BlogListing from '@/components/sections/blog-listing.astro';
+import MenuDisplay from '@/components/sections/menu-display.astro';
+import ClassSchedule from '@/components/sections/class-schedule.astro';
+import PortfolioGrid from '@/components/sections/portfolio-grid.astro';
+import Breadcrumbs from '@/components/sections/breadcrumbs.astro';
+
+// P1 Components
+import StatsCounter from '@/components/sections/stats-counter.astro';
+import IntroSection from '@/components/sections/intro-section.astro';
+import Timeline from '@/components/sections/timeline.astro';
+import LogoCloud from '@/components/sections/logo-cloud.astro';
+import HoursDisplay from '@/components/sections/hours-display.astro';
+import SocialLinks from '@/components/sections/social-links.astro';
+import VideoEmbed from '@/components/sections/video-embed.astro';
+import Accordion from '@/components/sections/accordion.astro';
+import Tabs from '@/components/sections/tabs.astro';
+import ImageGallery from '@/components/sections/image-gallery.astro';
+import NewsletterSignup from '@/components/sections/newsletter-signup.astro';
+
+// P2 Components - Recommendations
+import CollectionTagsDisplay from '@/components/sections/collection-tags-display.astro';
+import RelatedContent from '@/components/sections/related-content.astro';
+import RelatedPages from '@/components/sections/related-pages.astro';
+import LeadMagnet from '@/components/sections/lead-magnet.astro';
+
+// Schema.org Rich Components
+import ProductShowcase from '@/components/sections/product-showcase.astro';
+import ProductListing from '@/components/sections/product-listing.astro';
+import ProductGrid from '@/components/sections/product-grid.astro';
+import CourseListing from '@/components/sections/course-listing.astro';
+import BookShowcase from '@/components/sections/book-showcase.astro';
+import EventListing from '@/components/sections/event-listing.astro';
+import SoftwareShowcase from '@/components/sections/software-showcase.astro';
+import RecipeShowcase from '@/components/sections/recipe-showcase.astro';
+import JobListing from '@/components/sections/job-listing.astro';
+
+// --- Page Data Passed from Python Generator ---
+const pageId = "{{ PAGE_ID }}";
+const currentLangCode = "{{ CURRENT_LANG_CODE }}";
+const isConversionPage = {{ IS_CONVERSION_PAGE | tojson }};
+const noIndex = {{ NO_INDEX | tojson }};
+
+const pageSeoTitle = "{{ PAGE_SEO_TITLE | safe }}";
+const pageSeoMetaDesc = "{{ PAGE_SEO_META_DESCRIPTION | safe }}";
+const jsonLdContent = `{{ JSON_LD_SCRIPT_CONTENT | safe }}`;
+
+// --- Sections Data ---
+const sectionsData = {{ SECTIONS_DATA | tojson | safe }};
+
+// --- Related Pages (auto-generated from tags) ---
+const relatedPages = {{ RELATED_PAGES | tojson | safe if RELATED_PAGES else '[]' }} as any[];
+
+// Map type strings to component imports
+const componentMap = {
+  // Core components
+  "hero": HeroSection,
+  "faq": FaqSection,
+  "feature_grid": FeatureGrid,
+  "testimonial_slider": TestimonialSlider,
+  "call_to_action_banner": CallToActionBanner,
+  "page_header": PageHeader,
+  "rich_text_content": RichTextContent,
+  "team_showcase": TeamShowcase,
+  "contact_form": ContactForm,
+  "contact_details": ContactDetails,
+  "map_embed": MapEmbed,
+  // P0 components
+  "pricing_table": PricingTable,
+  "pricing": Pricing,
+  "service_grid": ServiceGrid,
+  "blog_listing": BlogListing,
+  "menu_display": MenuDisplay,
+  "class_schedule": ClassSchedule,
+  "portfolio_grid": PortfolioGrid,
+  "breadcrumbs": Breadcrumbs,
+  // P1 components
+  "stats_counter": StatsCounter,
+  "intro_section": IntroSection,
+  "timeline": Timeline,
+  "logo_cloud": LogoCloud,
+  "hours_display": HoursDisplay,
+  "social_links": SocialLinks,
+  "video_embed": VideoEmbed,
+  "accordion": Accordion,
+  "tabs": Tabs,
+  "image_gallery": ImageGallery,
+  "newsletter_signup": NewsletterSignup,
+  // P2 components - Recommendations
+  "collection_tags_display": CollectionTagsDisplay,
+  "related_content": RelatedContent,
+  "related_pages": RelatedPages,
+  "lead_magnet": LeadMagnet,
+  // Schema.org rich components
+  "product_showcase": ProductShowcase,
+  "product_listing": ProductListing,
+  "product_grid": ProductGrid,
+  "course_listing": CourseListing,
+  "book_showcase": BookShowcase,
+  "event_listing": EventListing,
+  "software_showcase": SoftwareShowcase,
+  "recipe_showcase": RecipeShowcase,
+  "job_listing": JobListing
+};
+---
+
+<BaseLayout
+  title={pageSeoTitle}
+  description={pageSeoMetaDesc}
+  isConversionPage={isConversionPage}
+  page_id={pageId}
+  jsonLd={jsonLdContent}
+>
+  {sectionsData.map((section) => {
+    const Component = componentMap[section.type];
+    if (Component) {
+      return <Component id={section.id} {...section.props} />;
+    } else {
+      console.warn(`Warning: No component found for section type: ${section.type}`);
+      return null;
+    }
+  })}
+
+  {/* Auto-generated Related Pages section (based on shared tags) */}
+  {relatedPages && relatedPages.length > 0 && (
+    <RelatedPages
+      id="related-pages"
+      title="{% if CURRENT_LANG_CODE == 'hr' %}Povezane stranice{% elif CURRENT_LANG_CODE == 'de' %}Verwandte Seiten{% else %}Related Pages{% endif %}"
+      pages={relatedPages}
+      show_excerpt={true}
+      show_image={false}
+      variant="default"
+    />
+  )}
+</BaseLayout>

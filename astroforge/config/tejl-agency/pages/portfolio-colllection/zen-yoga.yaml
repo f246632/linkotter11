@@ -1,0 +1,76 @@
+# Portfolio: Zen Yoga Studio
+portfolio_id: zen-yoga
+category_id: web
+completion_date: "2025-09-15"
+
+hr:
+  slug: zen-yoga
+  title: "Zen Yoga Studio - Web stranica"
+  short_description: "Moderna, mirna web stranica za yoga studio s online bookingom."
+  client: "Zen Yoga Studio"
+  industry: "Zdravlje i wellness"
+  featured_image: /images/portfolio/zen-yoga-hero.jpg
+  featured_image_alt: "Zen Yoga Studio web stranica"
+  services:
+    - "Web dizajn"
+    - "Web razvoj"
+    - "SEO optimizacija"
+    - "Booking integracija"
+  technologies:
+    - "Astro"
+    - "React"
+    - "Tailwind CSS"
+  results:
+    - metric: "Smanjenje telefonskih upita"
+      value: "80%"
+    - metric: "Povećanje online rezervacija"
+      value: "45%"
+    - metric: "Lighthouse Score"
+      value: "98"
+  content: |
+    ## O projektu
+
+    Zen Yoga Studio tražio je web stranicu koja odražava mirnu atmosferu njihovog prostora i omogućuje jednostavno zapisivanje za treninge.
+
+    ## Rješenje
+
+    Dizajnirali smo minimalističku, mirnu web stranicu s integriranim booking sustavom.
+  live_url: "https://zen-yoga.tejl.hr"
+  seo_title: "Zen Yoga Studio - Case Study | TEJL Digital"
+  seo_description: "Pogledajte kako smo dizajnirali web stranicu za Zen Yoga Studio."
+
+en:
+  slug: zen-yoga
+  title: "Zen Yoga Studio - Website"
+  short_description: "Modern, serene website for yoga studio with online booking."
+  client: "Zen Yoga Studio"
+  industry: "Health & Wellness"
+  featured_image: /images/portfolio/zen-yoga-hero.jpg
+  featured_image_alt: "Zen Yoga Studio website"
+  services:
+    - "Web design"
+    - "Web development"
+    - "SEO optimization"
+    - "Booking integration"
+  technologies:
+    - "Astro"
+    - "React"
+    - "Tailwind CSS"
+  results:
+    - metric: "Phone inquiry reduction"
+      value: "80%"
+    - metric: "Online booking increase"
+      value: "45%"
+    - metric: "Lighthouse Score"
+      value: "98"
+  content: |
+    ## About the project
+
+    Zen Yoga Studio was looking for a website that reflects the serene atmosphere of their space and enables easy class booking.
+
+    ## Solution
+
+    We designed a minimalist, serene website with an integrated booking system.
+  live_url: "https://zen-yoga.tejl.hr"
+  seo_title: "Zen Yoga Studio - Case Study | TEJL Digital"
+  seo_description: "See how we designed the website for Zen Yoga Studio."

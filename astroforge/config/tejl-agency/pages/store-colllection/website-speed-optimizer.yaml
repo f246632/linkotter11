@@ -1,0 +1,205 @@
+# Product: Website Speed Optimizer - RICH PRODUCT PAGE
+product_id: website-speed-optimizer
+category_id: software
+date_published: "2025-11-01"
+
+# Product details
+sku: "TEJL-SPEED-001"
+brand: "TEJL Digital"
+product_type: digital
+
+hr:
+  slug: website-speed-optimizer
+  title: "Website Speed Optimizer"
+  excerpt: "Ubrzajte svoju web stranicu s naprednim alatom za optimizaciju brzine."
+
+  description: |
+    Profesionalni alat za optimizaciju brzine web stranice koji automatski analizira
+    i predlaže poboljšanja za Core Web Vitals i ukupnu performansu.
+
+    **Što uključuje:**
+    - Automatska analiza Core Web Vitals
+    - Optimizacija slika (WebP konverzija)
+    - CSS i JavaScript minifikacija
+    - Lazy loading implementacija
+    - CDN preporuke
+
+  content: |
+    ## Brzina je Važna
+
+    Google koristi brzinu stranice kao faktor rangiranja. Naš Website Speed Optimizer
+    pomaže vam postići savršene rezultate na PageSpeed Insights.
+
+    ### Ključne Značajke
+
+    **Automatska Dijagnostika**
+    - LCP (Largest Contentful Paint) analiza
+    - FID (First Input Delay) mjerenje
+    - CLS (Cumulative Layout Shift) praćenje
+    - TTFB (Time to First Byte) optimizacija
+
+    **Praktične Preporuke**
+    - Korak-po-korak upute za poboljšanje
+    - Prioritetizirane akcije
+    - Before/After usporedbe
+    - Kontinuirano praćenje
+
+    ## Rezultati Naših Korisnika
+
+    Prosječno poboljšanje PageSpeed skora: **+35 bodova**
+
+  featured_image: /images/products/speed-optimizer.jpg
+  featured_image_alt: "Website Speed Optimizer"
+
+  price: 79.00
+  currency: "EUR"
+  availability: InStock
+  delivery_info: "Instant download"
+
+  features:
+    - title: "Core Web Vitals"
+      description: "Kompletna analiza Google metrika"
+      icon: "zap"
+    - title: "Optimizacija Slika"
+      description: "Automatska WebP konverzija"
+      icon: "image"
+    - title: "Minifikacija Koda"
+      description: "CSS i JS kompresija"
+      icon: "code"
+    - title: "Lazy Loading"
+      description: "Odgođeno učitavanje resursa"
+      icon: "clock"
+
+  aggregate_rating:
+    rating_value: 4.7
+    review_count: 89
+    best_rating: 5
+
+  reviews:
+    - author: "Petra S."
+      role: "Web Developer"
+      rating: 5
+      text: "PageSpeed skor skočio s 45 na 92! Nevjerojatno jednostavno za korištenje."
+      date: "2025-11-20"
+
+  faq:
+    - question: "Radi li s WordPress stranicama?"
+      answer: "Da, alat radi sa svim platformama uključujući WordPress, Shopify, i custom stranice."
+    - question: "Trebam li tehničko znanje?"
+      answer: "Ne, alat daje jasne upute koje može slijediti svatko."
+
+  related_products:
+    - seo-audit-toolkit
+    - content-calendar-template
+
+  cta:
+    title: "Ubrzajte svoju stranicu"
+    button_text: "Kupi za 79 €"
+    button_url: "#buy"
+
+  seo_title: "Website Speed Optimizer - Ubrzajte Web Stranicu | TEJL Digital"
+  seo_description: "Poboljšajte Core Web Vitals i PageSpeed skor. Automatska analiza i preporuke za optimizaciju brzine."
+
+  tags:
+    - brzina
+    - optimizacija
+    - core-web-vitals
+    - digitalni-proizvod
+
+en:
+  slug: website-speed-optimizer
+  title: "Website Speed Optimizer"
+  excerpt: "Speed up your website with an advanced speed optimization tool."
+
+  description: |
+    Professional website speed optimization tool that automatically analyzes
+    and suggests improvements for Core Web Vitals and overall performance.
+
+    **What's included:**
+    - Automatic Core Web Vitals analysis
+    - Image optimization (WebP conversion)
+    - CSS and JavaScript minification
+    - Lazy loading implementation
+    - CDN recommendations
+
+  content: |
+    ## Speed Matters
+
+    Google uses page speed as a ranking factor. Our Website Speed Optimizer
+    helps you achieve perfect scores on PageSpeed Insights.
+
+    ### Key Features
+
+    **Automatic Diagnostics**
+    - LCP (Largest Contentful Paint) analysis
+    - FID (First Input Delay) measurement
+    - CLS (Cumulative Layout Shift) tracking
+    - TTFB (Time to First Byte) optimization
+
+    **Practical Recommendations**
+    - Step-by-step improvement instructions
+    - Prioritized actions
+    - Before/After comparisons
+    - Continuous monitoring
+
+    ## Our Users' Results
+
+    Average PageSpeed score improvement: **+35 points**
+
+  featured_image: /images/products/speed-optimizer.jpg
+  featured_image_alt: "Website Speed Optimizer"
+
+  price: 79.00
+  currency: "EUR"
+  availability: InStock
+  delivery_info: "Instant download"
+
+  features:
+    - title: "Core Web Vitals"
+      description: "Complete Google metrics analysis"
+      icon: "zap"
+    - title: "Image Optimization"
+      description: "Automatic WebP conversion"
+      icon: "image"
+    - title: "Code Minification"
+      description: "CSS and JS compression"
+      icon: "code"
+    - title: "Lazy Loading"
+      description: "Deferred resource loading"
+      icon: "clock"
+
+  aggregate_rating:
+    rating_value: 4.7
+    review_count: 89
+    best_rating: 5
+
+  reviews:
+    - author: "Peter S."
+      role: "Web Developer"
+      rating: 5
+      text: "PageSpeed score jumped from 45 to 92! Incredibly easy to use."
+      date: "2025-11-20"
+
+  faq:
+    - question: "Does it work with WordPress sites?"
+      answer: "Yes, the tool works with all platforms including WordPress, Shopify, and custom sites."
+    - question: "Do I need technical knowledge?"
+      answer: "No, the tool provides clear instructions that anyone can follow."
+
+  related_products:
+    - seo-audit-toolkit
+    - content-calendar-template
+
+  cta:
+    title: "Speed up your website"
+    button_text: "Buy for €79"
+    button_url: "#buy"
+
+  seo_title: "Website Speed Optimizer - Speed Up Your Website | TEJL Digital"
+  seo_description: "Improve Core Web Vitals and PageSpeed score. Automatic analysis and speed optimization recommendations."
+
+  tags:
+    - speed
+    - optimization
+    - core-web-vitals
+    - digital-product

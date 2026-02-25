@@ -1,0 +1,159 @@
+---
+// src/components/footer.astro (Generated from footer.astro.j2)
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+interface NewsletterConfig {
+  enabled?: boolean;
+  title?: Record<string, string>;
+  placeholder?: Record<string, string>;
+  button_text?: Record<string, string>;
+  form_action?: string;
+  privacy_text?: Record<string, string>;
+}
+
+interface FooterConfig {
+  newsletter?: NewsletterConfig;
+  show_credits?: boolean;
+  custom_copyright?: Record<string, string>;
+}
+
+const siteConfig = {{ site_config | tojson | safe }} as any;
+const author = siteConfig.author || "The Site Author";
+const footerConfig: FooterConfig = siteConfig.footer || {};
+const newsletterConfig: NewsletterConfig = footerConfig.newsletter || {};
+const showCredits = footerConfig.show_credits !== false;
+
+// Get current language from Astro's locale
+const currentLocale = Astro.currentLocale || siteConfig.languages[0].code;
+
+// Helper to get translated text
+function getTranslated(translations: Record<string, string> | undefined, fallback: string): string {
+  if (!translations) return fallback;
+  return translations[currentLocale] || translations[siteConfig.languages[0].code] || fallback;
+}
+
+// Get slug for page_id
+function getSlug(pageId: string): string {
+  return siteConfig.page_slugs?.[currentLocale]?.[pageId] || pageId.replace('_', '-');
+}
+
+// Build automatic footer links from global_nav_links
+const navLinksData = (siteConfig.global_nav_links && siteConfig.global_nav_links[currentLocale]) ||
+                     (siteConfig.global_nav_links && siteConfig.global_nav_links[siteConfig.languages[0].code]) ||
+                     {};
+
+const footerNavLinks = Object.entries(navLinksData).map(([navKey, navEntry]: [string, any]) => {
+  const pageId = typeof navEntry === 'string' ? navKey : navEntry.page_id;
+  const text = typeof navEntry === 'string' ? navEntry : navEntry.text;
+  const slug = getSlug(pageId);
+  const href = getRelativeLocaleUrl(currentLocale, navKey === 'home' ? '/' : `/${slug}/`);
+
+  return { text, href, pageId };
+});
+
+// Translated section title
+const footerLinksTitle = currentLocale === 'hr' ? 'Stranice' :
+                         currentLocale === 'de' ? 'Seiten' :
+                         currentLocale === 'sl' ? 'Strani' : 'Pages';
+---
+<footer class="site-footer">
+    <div class="container-global">
+        {/* Newsletter Section */}
+        {newsletterConfig.enabled && (
+            <div class="footer-newsletter">
+                <div class="footer-newsletter-content">
+                    {newsletterConfig.title && (
+                        <h3 class="footer-newsletter-title">
+                            {getTranslated(newsletterConfig.title, "Subscribe to our newsletter")}
+                        </h3>
+                    )}
+                    <form
+                        class="footer-newsletter-form"
+                        action={newsletterConfig.form_action || "#"}
+                        method="POST"
+                    >
+                        <div class="footer-newsletter-input-group">
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder={getTranslated(newsletterConfig.placeholder, "Enter your email")}
+                                class="footer-newsletter-input"
+                                required
+                                aria-label="Email address"
+                            />
+                            <button type="submit" class="footer-newsletter-btn btn btn-primary">
+                                {getTranslated(newsletterConfig.button_text, "Subscribe")}
+                            </button>
+                        </div>
+                        {newsletterConfig.privacy_text && (
+                            <p class="footer-newsletter-privacy">
+                                {getTranslated(newsletterConfig.privacy_text, "")}
+                            </p>
+                        )}
+                    </form>
+                </div>
+            </div>
+        )}
+
+        {/* Automatic Footer Links - All Top-Level Pages */}
+        {footerNavLinks.length > 0 && (
+            <div class="footer-links">
+                <h4 class="footer-links-title">{footerLinksTitle}</h4>
+                <nav class="footer-links-nav" aria-label="Footer navigation">
+                    <ul class="footer-links-list">
+                        {footerNavLinks.map(link => (
+                            <li>
+                                <a href={link.href} class="footer-nav-link">{link.text}</a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            </div>
+        )}
+
+        <div class="footer-bottom">
+            <p class="footer-copyright">© {new Date().getFullYear()} {author}. All rights reserved.</p>
+            {showCredits && (
+                <p class="footer-credits">
+                    Powered by <a href="https://astro.build/" target="_blank" rel="noopener noreferrer" class="footer-link">Astro</a>
+                    & AstroForge
+                </p>
+            )}
+        </div>
+    </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.footer-newsletter-form').forEach(form => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form as HTMLFormElement);
+      const action = (form as HTMLFormElement).action;
+      const inputGroup = form.querySelector('.footer-newsletter-input-group');
+      const btn = form.querySelector('.footer-newsletter-btn');
+
+      // If no real action, just show visual feedback
+      if (action === '#' || !action) {
+        if (btn) {
+          btn.textContent = '✓';
+          btn.setAttribute('disabled', 'true');
+        }
+        return;
+      }
+
+      try {
+        const response = await fetch(action, {
+          method: 'POST',
+          body: formData
+        });
+
+        if (response.ok && btn) {
+          btn.textContent = '✓';
+          btn.setAttribute('disabled', 'true');
+        }
+      } catch (error) {
+        console.error('Newsletter submission failed:', error);
+      }
+    });
+  });
+</script>

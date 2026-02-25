@@ -1,0 +1,234 @@
+---
+/**
+ * Universal Icon Component
+ * Maps icon names to Lucide React icons
+ * Usage: <Icon name="star" size={24} />
+ */
+import {
+  Star, Zap, Shield, Rocket, Target, Award, Heart, Check, X,
+  Settings, Globe, Clock, Calendar, MapPin, Phone, Mail, User,
+  Users, Home, Building, Briefcase, ShoppingCart, CreditCard,
+  Camera, Image, Video, Music, FileText, Folder, Download, Upload,
+  Search, Filter, Menu, ChevronDown, ChevronUp, ChevronLeft, ChevronRight,
+  ArrowRight, ArrowLeft, ArrowUp, ArrowDown, ExternalLink, Link,
+  Play, Pause, Volume2, VolumeX, Maximize, Minimize,
+  Sun, Moon, Cloud, Droplet, Wind, Thermometer,
+  Lock, Unlock, Key, Eye, EyeOff,
+  Bell, MessageCircle, MessageSquare, Send, Share2,
+  ThumbsUp, ThumbsDown, Bookmark, Flag, Tag,
+  AlertCircle, AlertTriangle, Info, HelpCircle, CheckCircle, XCircle,
+  Plus, Minus, Edit, Trash2, Copy, Save,
+  RefreshCw, RotateCw, Loader, Percent,
+  Cpu, Database, Server, Wifi, Bluetooth, Monitor, Smartphone,
+  Quote, Code, Terminal, GitBranch, Package,
+  Coffee, Utensils, Wine, Pizza,
+  Car, Plane, Train, Ship, Bike,
+  Activity, BarChart2, PieChart, TrendingUp, TrendingDown,
+  DollarSign, Euro, PoundSterling, Coins,
+} from '@lucide/astro';
+
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+  strokeWidth?: number;
+}
+
+const { name, size = 24, class: className = '', strokeWidth = 2 } = Astro.props;
+
+// Icon mapping - add new icons here as needed
+const icons: Record<string, any> = {
+  // General
+  star: Star,
+  zap: Zap,
+  shield: Shield,
+  rocket: Rocket,
+  target: Target,
+  award: Award,
+  heart: Heart,
+  check: Check,
+  x: X,
+  settings: Settings,
+  globe: Globe,
+  clock: Clock,
+  calendar: Calendar,
+
+  // Contact/Location
+  'map-pin': MapPin,
+  mappin: MapPin,
+  location: MapPin,
+  address: MapPin,
+  phone: Phone,
+  mail: Mail,
+  email: Mail,
+  user: User,
+  users: Users,
+
+  // Buildings/Places
+  home: Home,
+  building: Building,
+  briefcase: Briefcase,
+
+  // Commerce
+  'shopping-cart': ShoppingCart,
+  cart: ShoppingCart,
+  'credit-card': CreditCard,
+
+  // Media
+  camera: Camera,
+  image: Image,
+  video: Video,
+  music: Music,
+  play: Play,
+  pause: Pause,
+  volume: Volume2,
+  mute: VolumeX,
+
+  // Files
+  file: FileText,
+  'file-text': FileText,
+  folder: Folder,
+  download: Download,
+  upload: Upload,
+
+  // Navigation
+  search: Search,
+  filter: Filter,
+  menu: Menu,
+  'chevron-down': ChevronDown,
+  'chevron-up': ChevronUp,
+  'chevron-left': ChevronLeft,
+  'chevron-right': ChevronRight,
+  'arrow-right': ArrowRight,
+  'arrow-left': ArrowLeft,
+  'arrow-up': ArrowUp,
+  'arrow-down': ArrowDown,
+  'external-link': ExternalLink,
+  link: Link,
+
+  // Weather
+  sun: Sun,
+  moon: Moon,
+  cloud: Cloud,
+  droplet: Droplet,
+  wind: Wind,
+  thermometer: Thermometer,
+
+  // Security
+  lock: Lock,
+  unlock: Unlock,
+  key: Key,
+  eye: Eye,
+  'eye-off': EyeOff,
+
+  // Communication
+  bell: Bell,
+  notification: Bell,
+  message: MessageCircle,
+  'message-circle': MessageCircle,
+  'message-square': MessageSquare,
+  send: Send,
+  share: Share2,
+
+  // Actions
+  'thumbs-up': ThumbsUp,
+  like: ThumbsUp,
+  'thumbs-down': ThumbsDown,
+  dislike: ThumbsDown,
+  bookmark: Bookmark,
+  flag: Flag,
+  tag: Tag,
+
+  // Status/Alerts
+  'alert-circle': AlertCircle,
+  alert: AlertCircle,
+  'alert-triangle': AlertTriangle,
+  warning: AlertTriangle,
+  info: Info,
+  help: HelpCircle,
+  'help-circle': HelpCircle,
+  'check-circle': CheckCircle,
+  success: CheckCircle,
+  'x-circle': XCircle,
+  error: XCircle,
+
+  // Edit
+  plus: Plus,
+  add: Plus,
+  minus: Minus,
+  edit: Edit,
+  trash: Trash2,
+  delete: Trash2,
+  copy: Copy,
+  save: Save,
+
+  // Loading/Refresh
+  refresh: RefreshCw,
+  rotate: RotateCw,
+  loader: Loader,
+  loading: Loader,
+  percent: Percent,
+
+  // Tech
+  cpu: Cpu,
+  database: Database,
+  server: Server,
+  wifi: Wifi,
+  bluetooth: Bluetooth,
+  monitor: Monitor,
+  desktop: Monitor,
+  smartphone: Smartphone,
+  mobile: Smartphone,
+
+  // Dev
+  quote: Quote,
+  code: Code,
+  terminal: Terminal,
+  git: GitBranch,
+  'git-branch': GitBranch,
+  package: Package,
+
+  // Food
+  coffee: Coffee,
+  utensils: Utensils,
+  restaurant: Utensils,
+  wine: Wine,
+  pizza: Pizza,
+
+  // Transport
+  car: Car,
+  plane: Plane,
+  flight: Plane,
+  train: Train,
+  ship: Ship,
+  bike: Bike,
+  bicycle: Bike,
+
+  // Charts
+  activity: Activity,
+  'bar-chart': BarChart2,
+  chart: BarChart2,
+  'pie-chart': PieChart,
+  'trending-up': TrendingUp,
+  'trending-down': TrendingDown,
+
+  // Currency
+  dollar: DollarSign,
+  'dollar-sign': DollarSign,
+  euro: Euro,
+  pound: PoundSterling,
+  coins: Coins,
+  money: Coins,
+
+  // Legacy aliases (for backwards compatibility)
+  cog: Settings,
+  gear: Settings,
+  checkmark: Check,
+  close: X,
+  cross: X,
+};
+
+const IconComponent = icons[name?.toLowerCase()] || icons['star'];
+---
+
+{IconComponent && <IconComponent size={size} class={className} strokeWidth={strokeWidth} />}

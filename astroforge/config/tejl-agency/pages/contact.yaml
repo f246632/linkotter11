@@ -1,0 +1,167 @@
+# =============================================================================
+# TEJL DIGITAL AGENCY - Contact Page (Conversion Page)
+# =============================================================================
+page_id: "contact"
+is_conversion_page: true
+
+hr:
+  slug: "kontakt"
+  seo:
+    title: "Kontakt - TEJL Digital | Zakažite besplatnu konzultaciju"
+    meta_description: "Kontaktirajte TEJL tim. Besplatna konzultacija za SEO, web razvoj i digitalni marketing."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "Kontakt"
+
+    - type: "page_header"
+      id: "contact-header-hr"
+      content:
+        title: "Razgovarajmo o vašem projektu"
+        subtitle: "Javite nam se i zajedno ćemo pronaći najbolje rješenje"
+        description: "Besplatna konzultacija • Odgovaramo u 24h • Bez obaveza"
+
+    - type: "contact_form"
+      id: "contact-form-hr"
+      content:
+        variant: "side-by-side"
+        form_title: "Pošaljite upit"
+        form_subtitle: "Opišite nam vaš projekt i ciljeve"
+        success_message: "Hvala na poruci! Odgovorit ćemo vam u roku od 24 sata."
+        error_message: "Nažalost, došlo je do greške. Pokušajte ponovno ili nas kontaktirajte direktno na info@tejl.hr."
+        submit_button_text: "Pošalji poruku"
+        privacy_notice: "Vaši podaci su sigurni. Nikada ih nećemo dijeliti s trećim stranama."
+
+    - type: "contact_details"
+      id: "contact-details-hr"
+      content:
+        title: "Kontakt informacije"
+        email: "info@tejl.hr"
+        phone: "+385-1-555-0123"
+        address: "Ilica 123, 10000 Zagreb, Hrvatska"
+
+    - type: "hours_display"
+      id: "hours-hr"
+      content:
+        title: "Radno vrijeme"
+        hours:
+          - days: "Ponedjeljak - Petak"
+            hours: "09:00 - 17:00"
+          - days: "Subota - Nedjelja"
+            hours: "Zatvoreno"
+            is_closed: true
+        note: "Na poruke odgovaramo radnim danom"
+
+    - type: "testimonial_slider"
+      id: "contact-testimonials-hr"
+      content:
+        variant: "minimal"
+        title: "Što kažu naši klijenti"
+        testimonials:
+          - quote: "Komunikacija s TEJL timom je izuzetna. Uvijek su dostupni i brzo reagiraju."
+            author_name: "Petra Babić"
+            author_title: "CEO, Digital Ventures"
+          - quote: "Od prvog poziva do završetka projekta - sve je bilo profesionalno i transparentno."
+            author_name: "Luka Perić"
+            author_title: "Direktor, WebShop Croatia"
+
+    - type: "faq"
+      id: "contact-faq-hr"
+      content:
+        variant: "accordion"
+        title: "Prije nego nas kontaktirate"
+        questions:
+          - question: "Koliko košta besplatna konzultacija?"
+            answer: "Ništa! Prva konzultacija je potpuno besplatna i bez obaveza. Raspravljamo o vašim ciljevima i dajemo preporuke."
+          - question: "Koliko brzo ćete odgovoriti?"
+            answer: "Odgovaramo na sve upite unutar 24 sata radnim danom. Za hitne upite, nazovite nas telefonom."
+          - question: "Što pripremiti za prvi sastanak?"
+            answer: "Dovoljno je da nam opišete vaš posao, ciljeve i eventualne probleme s trenutnom web stranicom. Mi ćemo vas voditi kroz ostatak."
+          - question: "Radite li remote?"
+            answer: "Da! Većinu projekata vodimo online. Dostupni smo klijentima iz cijele Hrvatske i regije."
+
+en:
+  slug: "contact"
+  seo:
+    title: "Contact - TEJL Digital | Schedule a free consultation"
+    meta_description: "Contact the TEJL team. Free consultation for SEO, web development, and digital marketing."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "Contact"
+
+    - type: "page_header"
+      id: "contact-header-en"
+      content:
+        title: "Let's talk about your project"
+        subtitle: "Contact us and together we'll find the best solution"
+        description: "Free consultation • 24h response • No obligations"
+
+    - type: "contact_form"
+      id: "contact-form-en"
+      content:
+        variant: "side-by-side"
+        form_title: "Send inquiry"
+        form_subtitle: "Describe your project and goals"
+        success_message: "Thank you for your message! We'll respond within 24 hours."
+        error_message: "Unfortunately, an error occurred. Please try again or contact us directly at info@tejl.hr."
+        submit_button_text: "Send message"
+        privacy_notice: "Your data is secure. We will never share it with third parties."
+
+    - type: "contact_details"
+      id: "contact-details-en"
+      content:
+        title: "Contact information"
+        email: "info@tejl.hr"
+        phone: "+385-1-555-0123"
+        address: "Ilica 123, 10000 Zagreb, Croatia"
+
+    - type: "hours_display"
+      id: "hours-en"
+      content:
+        title: "Business hours"
+        hours:
+          - days: "Monday - Friday"
+            hours: "09:00 - 17:00"
+          - days: "Saturday - Sunday"
+            hours: "Closed"
+            is_closed: true
+        note: "We respond to messages on business days"
+
+    - type: "testimonial_slider"
+      id: "contact-testimonials-en"
+      content:
+        variant: "minimal"
+        title: "What our clients say"
+        testimonials:
+          - quote: "Communication with the TEJL team is exceptional. They are always available and respond quickly."
+            author_name: "Petra Babić"
+            author_title: "CEO, Digital Ventures"
+          - quote: "From the first call to project completion - everything was professional and transparent."
+            author_name: "Luka Perić"
+            author_title: "Director, WebShop Croatia"
+
+    - type: "faq"
+      id: "contact-faq-en"
+      content:
+        variant: "accordion"
+        title: "Before you contact us"
+        questions:
+          - question: "How much does a free consultation cost?"
+            answer: "Nothing! The first consultation is completely free with no obligations. We discuss your goals and provide recommendations."
+          - question: "How quickly will you respond?"
+            answer: "We respond to all inquiries within 24 hours on business days. For urgent inquiries, call us."
+          - question: "What to prepare for the first meeting?"
+            answer: "Just describe your business, goals, and any issues with your current website. We'll guide you through the rest."
+          - question: "Do you work remotely?"
+            answer: "Yes! We manage most projects online. We're available to clients from all over Croatia and the region."

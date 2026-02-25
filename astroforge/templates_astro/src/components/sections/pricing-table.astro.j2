@@ -1,0 +1,118 @@
+---
+import { Check, X, Info } from '@lucide/astro';
+
+const { id, title, subtitle, billing_toggle, tiers, variant } = Astro.props;
+
+// Currency formatting helper
+function formatPrice(amount: number, currency: string): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+---
+<section id={id} class="pricing-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    {title && <h2 class="pricing-title">{title}</h2>}
+    {subtitle && <p class="pricing-subtitle">{subtitle}</p>}
+
+    {billing_toggle && (
+      <div class="pricing-toggle">
+        <span class="toggle-label" data-period="monthly">{billing_toggle.monthly_label}</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id={`${id}-billing-toggle`} class="toggle-input" />
+          <span class="toggle-slider"></span>
+        </label>
+        <span class="toggle-label" data-period="yearly">
+          {billing_toggle.yearly_label}
+          {billing_toggle.yearly_discount && (
+            <span class="toggle-discount">{billing_toggle.yearly_discount}</span>
+          )}
+        </span>
+      </div>
+    )}
+
+    <div class="pricing-grid">
+      {tiers && tiers.map((tier: any) => (
+        <div
+          id={tier.slug}
+          class={`pricing-card ${tier.is_featured ? 'pricing-card-featured' : ''}`}
+          data-tier={tier.slug}
+        >
+          {tier.badge && <span class="pricing-badge">{tier.badge}</span>}
+
+          <div class="pricing-card-header">
+            <h3 class="pricing-tier-name">{tier.name}</h3>
+            {tier.description && <p class="pricing-tier-desc">{tier.description}</p>}
+          </div>
+
+          <div class="pricing-card-price">
+            {tier.price_display ? (
+              <span class="price-custom">{tier.price_display}</span>
+            ) : (
+              <>
+                <span class="price-amount" data-monthly={tier.price_monthly} data-yearly={tier.price_yearly}>
+                  {formatPrice(tier.price_monthly ?? 0, tier.currency)}
+                </span>
+                <span class="price-period">/mo</span>
+              </>
+            )}
+          </div>
+
+          <ul class="pricing-features">
+            {tier.features && tier.features.map((feature: any) => (
+              <li class={`pricing-feature ${feature.included ? 'included' : 'excluded'}`}>
+                <span class="feature-icon">
+                  {feature.included ? <Check size={16} /> : <X size={16} />}
+                </span>
+                <span class="feature-text">{feature.text}</span>
+                {feature.tooltip && (
+                  <span class="feature-tooltip" title={feature.tooltip}>
+                    <Info size={14} />
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+
+          <a href={tier.cta_url} class={`btn ${tier.is_featured ? 'btn-primary' : 'btn-secondary'} pricing-cta`}>
+            {tier.cta_text}
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+{% raw %}<script define:vars={{ sectionId: id }}>{% endraw %}
+  // Billing toggle functionality
+  const toggle = document.getElementById(`${sectionId}-billing-toggle`);
+  if (toggle) {
+    toggle.addEventListener('change', (e) => {
+      const isYearly = e.target.checked;
+      const section = document.getElementById(sectionId);
+      const priceElements = section.querySelectorAll('.price-amount');
+      const periodElements = section.querySelectorAll('.price-period');
+
+      priceElements.forEach((el) => {
+        const monthly = parseFloat(el.dataset.monthly) || 0;
+        const yearly = parseFloat(el.dataset.yearly) || 0;
+        const price = isYearly ? yearly : monthly;
+        const currency = el.closest('.pricing-card').querySelector('[data-tier]')?.dataset.currency || 'USD';
+        el.textContent = new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: currency,
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 2,
+        }).format(price);
+      });
+
+      periodElements.forEach((el) => {
+        el.textContent = isYearly ? '/yr' : '/mo';
+      });
+    });
+  }
+</script>
+

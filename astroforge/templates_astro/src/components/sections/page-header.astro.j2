@@ -1,0 +1,13 @@
+---
+const { id, title, intro_text, breadcrumb_label, variant } = Astro.props;
+---
+<section id={id} class="page-header-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    <div class="page-header-content">
+        {breadcrumb_label && <nav class="page-header-breadcrumb">{breadcrumb_label}</nav>}
+        <h1 class="page-header-title">{title}</h1>
+        {intro_text && <p class="page-header-intro">{intro_text}</p>}
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,82 @@
+---
+const { id, title, subtitle, hours = [], note, show_current_status, variant } = Astro.props;
+---
+<section id={id} class="hours-display-section" data-variant={variant || "simple"}>
+  <div class="container-global">
+    <div class="hours-inner">
+      {(title || subtitle) && (
+        <div class="hours-header">
+          {title && <h2 class="hours-title">{title}</h2>}
+          {subtitle && <p class="hours-subtitle">{subtitle}</p>}
+        </div>
+      )}
+
+      {show_current_status && (
+        <div class="hours-status" data-hours={JSON.stringify(hours)}>
+          <span class="status-indicator"></span>
+          <span class="status-text">Loading...</span>
+        </div>
+      )}
+
+      <dl class="hours-list">
+        {hours && hours.map((item: any) => (
+          <div class={`hours-item ${item.is_closed ? 'is-closed' : ''}`}>
+            <dt class="hours-day">{item.days}</dt>
+            <dd class="hours-time">{item.is_closed ? 'Closed' : item.hours}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {note && <p class="hours-note">{note}</p>}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Simple open/closed status checker
+  const checkStatus = (hoursData: any[]) => {
+    const now = new Date();
+    const currentDay = now.toLocaleDateString('en-US', { weekday: 'long' });
+    const currentTime = now.getHours() * 60 + now.getMinutes();
+
+    // Find today's hours
+    const todayEntry = hoursData.find((h: any) => {
+      const days = h.days.toLowerCase();
+      return days.includes(currentDay.toLowerCase()) ||
+             (days.includes('monday') && days.includes('friday') &&
+              ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'].includes(currentDay.toLowerCase()));
+    });
+
+    if (!todayEntry || todayEntry.is_closed) {
+      return { isOpen: false, text: 'Closed' };
+    }
+
+    // Parse hours like "9:00 - 17:00"
+    const [open, close] = todayEntry.hours.split('-').map((t: string) => {
+      const [hours, minutes] = t.trim().split(':').map(Number);
+      return hours * 60 + (minutes || 0);
+    });
+
+    if (currentTime >= open && currentTime < close) {
+      return { isOpen: true, text: 'Open Now' };
+    }
+
+    return { isOpen: false, text: 'Closed' };
+  };
+
+  document.querySelectorAll('.hours-status').forEach(statusEl => {
+    const hoursData = JSON.parse(statusEl.getAttribute('data-hours') || '[]');
+    const indicator = statusEl.querySelector('.status-indicator');
+    const text = statusEl.querySelector('.status-text');
+
+    const status = checkStatus(hoursData);
+
+    if (indicator) {
+      indicator.classList.toggle('is-open', status.isOpen);
+      indicator.classList.toggle('is-closed', !status.isOpen);
+    }
+    if (text) {
+      text.textContent = status.text;
+    }
+  });
+</script>

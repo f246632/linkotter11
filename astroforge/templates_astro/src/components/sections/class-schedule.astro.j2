@@ -1,0 +1,128 @@
+---
+const { id, title, subtitle, classes, day_labels, variant } = Astro.props;
+
+// Group classes by day of week
+const classesByDay: Record<number, any[]> = {};
+for (let i = 0; i < 7; i++) {
+  classesByDay[i] = [];
+}
+if (classes) {
+  classes.forEach((cls: any) => {
+    if (classesByDay[cls.day_of_week]) {
+      classesByDay[cls.day_of_week].push(cls);
+    }
+  });
+  // Sort each day by start time
+  Object.keys(classesByDay).forEach((day) => {
+    classesByDay[parseInt(day)].sort((a: any, b: any) =>
+      a.start_time.localeCompare(b.start_time)
+    );
+  });
+}
+
+function formatTime(time: string): string {
+  const [hours, minutes] = time.split(':').map(Number);
+  const period = hours >= 12 ? 'PM' : 'AM';
+  const displayHours = hours % 12 || 12;
+  return `${displayHours}:${minutes.toString().padStart(2, '0')} ${period}`;
+}
+
+function formatDuration(minutes: number): string {
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+}
+
+const defaultDayLabels = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const labels = day_labels || defaultDayLabels;
+---
+<section id={id} class="schedule-section" data-variant={variant || "weekly"}>
+  <div class="container-global">
+    {(title || subtitle) && (
+      <div class="schedule-header">
+        {title && <h2 class="schedule-title">{title}</h2>}
+        {subtitle && <p class="schedule-subtitle">{subtitle}</p>}
+      </div>
+    )}
+
+    {variant === 'list' ? (
+      <div class="schedule-list">
+        {classes && classes.map((cls: any) => (
+          <article class="schedule-list-item" data-class={cls.slug}>
+            <div class="schedule-list-time">
+              <span class="schedule-day">{labels[cls.day_of_week]}</span>
+              <span class="schedule-time">{formatTime(cls.start_time)}</span>
+              <span class="schedule-duration">{formatDuration(cls.duration_minutes)}</span>
+            </div>
+            <div class="schedule-list-details">
+              <h3 class="schedule-class-name">{cls.name}</h3>
+              {cls.instructor && (
+                <span class="schedule-instructor">with {cls.instructor.name}</span>
+              )}
+              {cls.level && <span class="schedule-level">{cls.level}</span>}
+            </div>
+            {cls.booking_url && (
+              <a href={cls.booking_url} class="btn btn-primary schedule-book-btn">
+                Book
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="schedule-grid">
+        <div class="schedule-grid-header">
+          {labels.map((label: string, index: number) => (
+            <div class="schedule-day-header" data-day={index}>
+              {label}
+            </div>
+          ))}
+        </div>
+
+        <div class="schedule-grid-body">
+          {labels.map((_: string, dayIndex: number) => (
+            <div class="schedule-day-column" data-day={dayIndex}>
+              {classesByDay[dayIndex].length > 0 ? (
+                classesByDay[dayIndex].map((cls: any) => (
+                  <article class="schedule-class-card" data-class={cls.slug}>
+                    <div class="class-time">
+                      {formatTime(cls.start_time)}
+                    </div>
+                    <h4 class="class-name">{cls.name}</h4>
+                    {cls.instructor && (
+                      <div class="class-instructor">
+                        {cls.instructor.image && (
+                          <img src={cls.instructor.image} alt={cls.instructor.name} class="instructor-avatar" />
+                        )}
+                        <span>{cls.instructor.name}</span>
+                      </div>
+                    )}
+                    <div class="class-meta">
+                      <span class="class-duration">{formatDuration(cls.duration_minutes)}</span>
+                      {cls.level && <span class="class-level">{cls.level}</span>}
+                    </div>
+                    {cls.spots_available !== undefined && (
+                      <div class="class-availability">
+                        {cls.spots_available > 0
+                          ? `${cls.spots_available} spots left`
+                          : 'Class full'}
+                      </div>
+                    )}
+                    {cls.booking_url && (
+                      <a href={cls.booking_url} class="btn btn-secondary class-book-btn">
+                        Book
+                      </a>
+                    )}
+                  </article>
+                ))
+              ) : (
+                <div class="schedule-empty">No classes</div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</section>

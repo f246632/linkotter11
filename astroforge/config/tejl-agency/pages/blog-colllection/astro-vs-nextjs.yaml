@@ -1,0 +1,71 @@
+# Blog Post: Astro vs Next.js
+date_published: "2026-01-10"
+date_modified: "2026-01-10"
+post_type: article
+is_featured: false
+is_draft: false
+category_id: web-development
+
+hr:
+  slug: astro-vs-nextjs-2026
+  title: "Astro vs Next.js u 2026: Koji framework odabrati?"
+  excerpt: "Detaljna usporedba dva popularna web frameworka - kad odabrati Astro, a kad Next.js za vaš projekt."
+  featured_image: /images/blog/astro-vs-nextjs.jpg
+  featured_image_alt: "Usporedba Astro i Next.js"
+  author: nikola-milovic
+  tags:
+    - astro
+    - nextjs
+    - web-razvoj
+  content: |
+    ## Uvod
+
+    Odabir pravog frameworka može značajno utjecati na uspjeh vašeg projekta. U ovom članku uspoređujemo Astro i Next.js.
+
+    ## Astro: Pristup 'Content-First'
+
+    Astro je dizajniran za web stranice fokusirane na sadržaj. Njegova ključna prednost je tzv. "Islands Architecture" - šalje samo JavaScript koji je doista potreban.
+
+    ## Next.js: Full-Stack React Framework
+
+    Next.js je zreli framework za React aplikacije s punom funkcionalnosti.
+
+    ## Naša preporuka
+
+    U TEJL Digitalu koristimo oba frameworka ovisno o projektu.
+
+    Trebate pomoć s odabirom tehnologije? [Kontaktirajte nas](/kontakt/) za konzultaciju.
+  seo_title: "Astro vs Next.js u 2026: Usporedba | TEJL Digital"
+  seo_description: "Detaljna usporedba Astro i Next.js frameworka. Saznajte koji je bolji izbor za vaš web projekt."
+
+en:
+  slug: astro-vs-nextjs-2026
+  title: "Astro vs Next.js in 2026: Which Framework to Choose?"
+  excerpt: "Detailed comparison of two popular web frameworks - when to choose Astro vs Next.js for your project."
+  featured_image: /images/blog/astro-vs-nextjs.jpg
+  featured_image_alt: "Astro vs Next.js comparison"
+  author: nikola-milovic
+  tags:
+    - astro
+    - nextjs
+    - web-development
+  content: |
+    ## Introduction
+
+    Choosing the right framework can significantly impact your project's success. In this article, we compare Astro and Next.js.
+
+    ## Astro: The 'Content-First' Approach
+
+    Astro is designed for content-focused websites. Its key advantage is the "Islands Architecture" - it only ships JavaScript that's actually needed.
+
+    ## Next.js: Full-Stack React Framework
+
+    Next.js is a mature framework for full-featured React applications.
+
+    ## Our recommendation
+
+    At TEJL Digital, we use both frameworks depending on the project.
+
+    Need help choosing technology? [Contact us](/en/contact/) for a consultation.
+  seo_title: "Astro vs Next.js in 2026: Comparison | TEJL Digital"
+  seo_description: "Detailed comparison of Astro and Next.js frameworks. Find out which is the better choice for your web project."

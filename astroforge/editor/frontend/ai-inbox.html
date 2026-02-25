@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTROFORGE AI Inbox</title>
+    <style>
+        /* ===================================================================
+           GLOBAL RESETS & BASE STYLES
+           =================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f7fafc;
+        }
+
+        /* ===================================================================
+           MAIN LAYOUT
+           =================================================================== */
+        .inbox-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        /* ===================================================================
+           HEADER
+           =================================================================== */
+        .inbox-header {
+            flex-shrink: 0;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            z-index: 100;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-back-link {
+            color: #718096;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .header-back-link:hover {
+            color: #667eea;
+        }
+
+        .header-title h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+
+        .header-subtitle {
+            color: #718096;
+            font-size: 0.875rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .project-selector {
+            padding: 8px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            background: white;
+            color: #2d3748;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            min-width: 180px;
+        }
+
+        .project-selector:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .refresh-button {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .refresh-button:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .refresh-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* ===================================================================
+           INBOX BODY (SIDEBAR + DETAIL)
+           =================================================================== */
+        .inbox-body {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* ===================================================================
+           SIDEBAR
+           =================================================================== */
+        .inbox-sidebar {
+            width: 320px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #e2e8f0;
+            background: white;
+            overflow: hidden;
+        }
+
+        /* Filter tabs */
+        .sidebar-tabs {
+            flex-shrink: 0;
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .sidebar-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-button {
+            flex-shrink: 0;
+            padding: 12px 14px;
+            border: none;
+            background: transparent;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: #718096;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .tab-button:hover {
+            color: #667eea;
+            background: #f7fafc;
+        }
+
+        .tab-button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            font-weight: 600;
+        }
+
+        .tab-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            background: #edf2f7;
+            color: #4a5568;
+            border-radius: 9px;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            margin-left: 5px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .tab-button.active .tab-count {
+            background: #e0e7ff;
+            color: #667eea;
+        }
+
+        /* Status filter bar */
+        .status-filter-bar {
+            flex-shrink: 0;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            gap: 6px;
+            background: #f7fafc;
+        }
+
+        .status-pill {
+            padding: 4px 10px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #718096;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .status-pill:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .status-pill.active {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+
+        /* Conversation list */
+        .conversation-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0;
+        }
+
+        .conversation-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .conversation-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .conversation-list::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 2px;
+        }
+
+        /* Conversation item */
+        .conv-item {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f0f4f8;
+            cursor: pointer;
+            transition: background 0.15s;
+            position: relative;
+        }
+
+        .conv-item:hover {
+            background: #f7fafc;
+        }
+
+        .conv-item.selected {
+            background: #ebf4ff;
+            border-left: 3px solid #667eea;
+            padding-left: 13px;
+        }
+
+        .conv-item-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .conv-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #2d3748;
+            line-height: 1.3;
+            flex: 1;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .conv-time {
+            font-size: 0.6875rem;
+            color: #a0aec0;
+            white-space: nowrap;
+            flex-shrink: 0;
+            padding-top: 1px;
+        }
+
+        .conv-item-badges {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .conv-item-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .conv-project {
+            font-size: 0.6875rem;
+            color: #a0aec0;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        .conv-msg-count {
+            font-size: 0.6875rem;
+            color: #a0aec0;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        /* Sidebar empty state */
+        .sidebar-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 24px;
+            color: #a0aec0;
+            text-align: center;
+        }
+
+        .sidebar-empty-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-empty h4 {
+            font-size: 1rem;
+            color: #718096;
+            margin-bottom: 6px;
+        }
+
+        .sidebar-empty p {
+            font-size: 0.8125rem;
+            line-height: 1.5;
+        }
+
+        /* ===================================================================
+           DETAIL PANEL
+           =================================================================== */
+        .inbox-detail {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #f7fafc;
+        }
+
+        /* Detail empty state */
+        .detail-empty {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #a0aec0;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .detail-empty-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            opacity: 0.6;
+        }
+
+        .detail-empty h3 {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: #718096;
+            margin-bottom: 10px;
+        }
+
+        .detail-empty p {
+            font-size: 0.9375rem;
+            max-width: 340px;
+            line-height: 1.6;
+        }
+
+        /* Detail header */
+        .detail-header {
+            flex-shrink: 0;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 16px 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .detail-header-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+
+        .detail-title {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: #1a202c;
+            line-height: 1.3;
+            flex: 1;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .action-btn {
+            padding: 7px 14px;
+            border-radius: 7px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-resolve {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-resolve:hover:not(:disabled) {
+            background: #059669;
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
+        }
+
+        .btn-dismiss {
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-dismiss:hover:not(:disabled) {
+            background: #e2e8f0;
+        }
+
+        .btn-reopen {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-reopen:hover:not(:disabled) {
+            background: #2563eb;
+            box-shadow: 0 3px 10px rgba(59, 130, 246, 0.35);
+        }
+
+        .detail-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .detail-meta-item {
+            font-size: 0.75rem;
+            color: #718096;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .detail-meta-item code {
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.6875rem;
+            background: #edf2f7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #4a5568;
+        }
+
+        /* ===================================================================
+           MESSAGE THREAD
+           =================================================================== */
+        .thread-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .thread-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .thread-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .thread-container::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 3px;
+        }
+
+        /* Message bubbles */
+        .message-wrapper {
+            display: flex;
+            flex-direction: column;
+            max-width: 78%;
+        }
+
+        .message-wrapper.user {
+            align-self: flex-start;
+            align-items: flex-start;
+        }
+
+        .message-wrapper.assistant {
+            align-self: flex-end;
+            align-items: flex-end;
+        }
+
+        .message-role-label {
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            color: #a0aec0;
+        }
+
+        .message-bubble {
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: #2d3748;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+
+        .message-wrapper.user .message-bubble {
+            background: #e2e8f0;
+            border-radius: 12px 12px 12px 3px;
+        }
+
+        .message-wrapper.assistant .message-bubble {
+            background: #ebf4ff;
+            border-radius: 12px 12px 3px 12px;
+            border: 1px solid #bee3f8;
+        }
+
+        .message-timestamp {
+            font-size: 0.6875rem;
+            color: #a0aec0;
+            margin-top: 4px;
+        }
+
+        /* Message metadata tags (rule_id, affected_file etc.) */
+        .message-meta-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .meta-tag {
+            font-size: 0.6875rem;
+            font-family: 'Monaco', 'Courier New', monospace;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: #f3e8ff;
+            color: #7c3aed;
+            border: 1px solid #e9d5ff;
+        }
+
+        /* ===================================================================
+           BADGES (task type + status)
+           =================================================================== */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* Task type badges */
+        .badge-type-precompiler_fix {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .badge-type-structured_data {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .badge-type-opportunity {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-type-general {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        /* Status badges */
+        .badge-status-open {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-status-resolved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-status-dismissed {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        /* ===================================================================
+           LOADING SPINNER
+           =================================================================== */
+        .loading-spinner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 20px;
+            gap: 12px;
+            color: #718096;
+            font-size: 0.875rem;
+        }
+
+        .spinner {
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 0.8s linear infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes spin {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ===================================================================
+           TOAST NOTIFICATIONS
+           =================================================================== */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: white;
+            padding: 14px 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 9999;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #2d3748;
+            animation: slideInToast 0.3s ease-out;
+            max-width: 340px;
+        }
+
+        .toast.success { border-left: 4px solid #10b981; }
+        .toast.error   { border-left: 4px solid #ef4444; }
+        .toast.info    { border-left: 4px solid #3b82f6; }
+
+        @keyframes slideInToast {
+            from { transform: translateX(380px); opacity: 0; }
+            to   { transform: translateX(0);     opacity: 1; }
+        }
+
+        /* ===================================================================
+           RESPONSIVE ADJUSTMENTS
+           =================================================================== */
+        @media (max-width: 768px) {
+            .inbox-sidebar {
+                width: 260px;
+            }
+
+            .header-subtitle {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="inbox-container">
+
+        <!-- ================================================================
+             HEADER
+             ================================================================ -->
+        <div class="inbox-header">
+            <div class="header-title">
+                <a href="/"
+                   class="header-back-link"
+                   title="Back to Site Builder">&#8592;</a>
+                <h1>&#128236; AI Inbox</h1>
+                <span class="header-subtitle">Conversation threads</span>
+            </div>
+            <div class="header-actions">
+                <select id="project-selector" class="project-selector">
+                    <option value="">Loading projects...</option>
+                </select>
+                <button id="refresh-button" class="refresh-button" onclick="handleRefresh()">
+                    &#8635; Refresh
+                </button>
+            </div>
+        </div>
+
+        <!-- ================================================================
+             BODY
+             ================================================================ -->
+        <div class="inbox-body">
+
+            <!-- ============================================================
+                 SIDEBAR
+                 ============================================================ -->
+            <div class="inbox-sidebar">
+
+                <!-- Filter tabs -->
+                <div class="sidebar-tabs" id="filter-tabs">
+                    <button class="tab-button active"
+                            data-type=""
+                            onclick="handleTabClick(this)">
+                        All <span class="tab-count" id="count-all">0</span>
+                    </button>
+                    <button class="tab-button"
+                            data-type="precompiler_fix"
+                            onclick="handleTabClick(this)">
+                        Precompiler <span class="tab-count" id="count-precompiler_fix">0</span>
+                    </button>
+                    <button class="tab-button"
+                            data-type="structured_data"
+                            onclick="handleTabClick(this)">
+                        Struct. Data <span class="tab-count" id="count-structured_data">0</span>
+                    </button>
+                    <button class="tab-button"
+                            data-type="opportunity"
+                            onclick="handleTabClick(this)">
+                        Opportunities <span class="tab-count" id="count-opportunity">0</span>
+                    </button>
+                </div>
+
+                <!-- Status filter pills -->
+                <div class="status-filter-bar">
+                    <button class="status-pill active" data-status="" onclick="handleStatusFilter(this)">All</button>
+                    <button class="status-pill" data-status="open"      onclick="handleStatusFilter(this)">Open</button>
+                    <button class="status-pill" data-status="resolved"  onclick="handleStatusFilter(this)">Resolved</button>
+                    <button class="status-pill" data-status="dismissed" onclick="handleStatusFilter(this)">Dismissed</button>
+                </div>
+
+                <!-- Conversation list -->
+                <div class="conversation-list" id="conversation-list">
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                        Loading conversations...
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ============================================================
+                 DETAIL PANEL
+                 ============================================================ -->
+            <div class="inbox-detail" id="inbox-detail">
+                <div class="detail-empty" id="detail-empty">
+                    <div class="detail-empty-icon">&#128236;</div>
+                    <h3>Select a conversation</h3>
+                    <p>Choose a conversation from the sidebar to view the full message thread and take action.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ====================================================================
+         JAVASCRIPT
+         ==================================================================== -->
+    <script>
+        /* ------------------------------------------------------------------
+           STATE
+           ------------------------------------------------------------------ */
+        const state = {
+            projects:            [],
+            selectedProjectId:   null,
+            conversations:       [],   // all loaded for current project
+            filtered:            [],   // after tab + status filter
+            selectedConvId:      null,
+            activeTab:           '',   // task_type filter ('' = all)
+            activeStatus:        '',   // status filter ('' = all)
+            loading:             false,
+        };
+
+        /* ------------------------------------------------------------------
+           API BASE — uses current origin so it works on any port
+           ------------------------------------------------------------------ */
+        const API = '';
+
+        /* ------------------------------------------------------------------
+           INIT
+           ------------------------------------------------------------------ */
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadProjects();
+        });
+
+        /* ------------------------------------------------------------------
+           LOAD PROJECTS
+           ------------------------------------------------------------------ */
+        async function loadProjects() {
+            try {
+                const res = await fetch(`${API}/api/projects`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+
+                /* The /api/projects endpoint returns an object whose keys are
+                   project IDs.  Support both that shape and a plain array.     */
+                let projects = [];
+                if (Array.isArray(data)) {
+                    projects = data;
+                } else if (data && typeof data === 'object') {
+                    projects = Object.keys(data).map(id => ({ id, name: id }));
+                }
+
+                state.projects = projects;
+
+                const selector = document.getElementById('project-selector');
+                selector.innerHTML = '';
+
+                if (projects.length === 0) {
+                    selector.innerHTML = '<option value="">No projects found</option>';
+                    renderSidebarEmpty('No projects found', 'Add a project config to get started.');
+                    return;
+                }
+
+                // "All projects" option (shows conversations across all projects)
+                const allOpt = document.createElement('option');
+                allOpt.value = '';
+                allOpt.textContent = 'All projects';
+                selector.appendChild(allOpt);
+
+                projects.forEach(p => {
+                    const opt = document.createElement('option');
+                    const pid = typeof p === 'string' ? p : (p.id || p.name || String(p));
+                    opt.value = pid;
+                    opt.textContent = pid;
+                    selector.appendChild(opt);
+                });
+
+                selector.addEventListener('change', () => {
+                    state.selectedProjectId = selector.value || null;
+                    state.selectedConvId = null;
+                    renderDetailEmpty();
+                    loadConversations(state.selectedProjectId, state.activeTab);
+                });
+
+                // Auto-select first project
+                if (projects.length > 0) {
+                    const firstId = typeof projects[0] === 'string' ? projects[0] : (projects[0].id || projects[0].name);
+                    selector.value = firstId;
+                    state.selectedProjectId = firstId;
+                }
+
+                await loadConversations(state.selectedProjectId, state.activeTab);
+
+            } catch (err) {
+                console.error('Failed to load projects:', err);
+                document.getElementById('project-selector').innerHTML =
+                    '<option value="">Failed to load</option>';
+                renderSidebarEmpty('Could not load projects', 'Ensure the dashboard server is running.');
+            }
+        }
+
+        /* ------------------------------------------------------------------
+           LOAD CONVERSATIONS
+           ------------------------------------------------------------------ */
+        async function loadConversations(projectId, taskType) {
+            const listEl = document.getElementById('conversation-list');
+            listEl.innerHTML = `<div class="loading-spinner"><div class="spinner"></div> Loading...</div>`;
+
+            /* If no project selected, attempt to gather from all projects */
+            if (!projectId) {
+                const allConvs = [];
+                for (const p of state.projects) {
+                    const pid = typeof p === 'string' ? p : (p.id || p.name);
+                    try {
+                        const convs = await fetchConversations(pid, taskType);
+                        allConvs.push(...convs);
+                    } catch (_) { /* skip failed project */ }
+                }
+                allConvs.sort((a, b) => (b.updated_at || '').localeCompare(a.updated_at || ''));
+                state.conversations = allConvs;
+                applyFilters();
+                return;
+            }
+
+            try {
+                const convs = await fetchConversations(projectId, taskType);
+                state.conversations = convs;
+                applyFilters();
+            } catch (err) {
+                console.error('Failed to load conversations:', err);
+                listEl.innerHTML = '';
+                renderSidebarEmpty(
+                    'Could not load conversations',
+                    `Error: ${err.message}`
+                );
+            }
+        }
+
+        async function fetchConversations(projectId, taskType) {
+            let url = `${API}/api/ai/conversations?project_id=${encodeURIComponent(projectId)}`;
+            if (taskType) url += `&task_type=${encodeURIComponent(taskType)}`;
+            const res = await fetch(url);
+            if (!res.ok) {
+                if (res.status === 404) return [];
+                throw new Error(`HTTP ${res.status}`);
+            }
+            const data = await res.json();
+            return Array.isArray(data) ? data : (data.conversations || []);
+        }
+
+        /* ------------------------------------------------------------------
+           APPLY FILTERS (tab + status) to state.conversations → state.filtered
+           ------------------------------------------------------------------ */
+        function applyFilters() {
+            let list = [...state.conversations];
+
+            if (state.activeTab) {
+                list = list.filter(c => c.task_type === state.activeTab);
+            }
+            if (state.activeStatus) {
+                list = list.filter(c => c.status === state.activeStatus);
+            }
+
+            state.filtered = list;
+            updateTabCounts();
+            renderConversationList(list);
+        }
+
+        function updateTabCounts() {
+            const convs = state.conversations;
+
+            const countAll        = document.getElementById('count-all');
+            const countPrecompiler = document.getElementById('count-precompiler_fix');
+            const countStructured = document.getElementById('count-structured_data');
+            const countOpportunity = document.getElementById('count-opportunity');
+
+            if (countAll)         countAll.textContent         = convs.length;
+            if (countPrecompiler) countPrecompiler.textContent = convs.filter(c => c.task_type === 'precompiler_fix').length;
+            if (countStructured)  countStructured.textContent  = convs.filter(c => c.task_type === 'structured_data').length;
+            if (countOpportunity) countOpportunity.textContent = convs.filter(c => c.task_type === 'opportunity').length;
+        }
+
+        /* ------------------------------------------------------------------
+           RENDER CONVERSATION LIST (SIDEBAR)
+           ------------------------------------------------------------------ */
+        function renderConversationList(conversations) {
+            const listEl = document.getElementById('conversation-list');
+            listEl.innerHTML = '';
+
+            if (!conversations || conversations.length === 0) {
+                renderSidebarEmpty(
+                    'No conversations',
+                    state.activeTab || state.activeStatus
+                        ? 'No conversations match the current filter.'
+                        : 'AI conversations will appear here once you start working with the precompiler or opportunities tools.'
+                );
+                return;
+            }
+
+            conversations.forEach(conv => {
+                const item = buildConvItem(conv);
+                listEl.appendChild(item);
+            });
+        }
+
+        function buildConvItem(conv) {
+            const div = document.createElement('div');
+            div.className = 'conv-item' + (conv.id === state.selectedConvId ? ' selected' : '');
+            div.dataset.convId = conv.id;
+            div.onclick = () => selectConversation(conv.project_id || state.selectedProjectId, conv.id);
+
+            const msgCount = (conv.messages || []).length;
+            const relTime = formatRelativeTime(conv.updated_at);
+
+            div.innerHTML = `
+                <div class="conv-item-top">
+                    <span class="conv-title">${escapeHtml(conv.title || 'Untitled')}</span>
+                    <span class="conv-time">${relTime}</span>
+                </div>
+                <div class="conv-item-badges">
+                    <span class="badge badge-type-${escapeHtml(conv.task_type || 'general')}">${formatTaskType(conv.task_type)}</span>
+                    <span class="badge badge-status-${escapeHtml(conv.status || 'open')}">${conv.status || 'open'}</span>
+                </div>
+                <div class="conv-item-footer">
+                    <span class="conv-project">${escapeHtml(conv.project_id || '')}</span>
+                    <span class="conv-msg-count">&#128172; ${msgCount}</span>
+                </div>
+            `;
+
+            return div;
+        }
+
+        /* ------------------------------------------------------------------
+           SELECT CONVERSATION
+           ------------------------------------------------------------------ */
+        async function selectConversation(projectId, conversationId) {
+            state.selectedConvId = conversationId;
+
+            // Highlight in sidebar
+            document.querySelectorAll('.conv-item').forEach(el => {
+                el.classList.toggle('selected', el.dataset.convId === conversationId);
+            });
+
+            const detailEl = document.getElementById('inbox-detail');
+            detailEl.innerHTML = `<div class="loading-spinner"><div class="spinner"></div> Loading thread...</div>`;
+
+            try {
+                const res = await fetch(`${API}/api/ai/conversations/${encodeURIComponent(projectId)}/${encodeURIComponent(conversationId)}`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const conv = await res.json();
+                renderThread(conv);
+            } catch (err) {
+                console.error('Failed to load conversation:', err);
+                detailEl.innerHTML = `
+                    <div class="detail-empty">
+                        <div class="detail-empty-icon">&#9888;</div>
+                        <h3>Failed to load</h3>
+                        <p>${escapeHtml(err.message)}</p>
+                    </div>`;
+            }
+        }
+
+        /* ------------------------------------------------------------------
+           RENDER THREAD
+           ------------------------------------------------------------------ */
+        function renderThread(conv) {
+            const detailEl = document.getElementById('inbox-detail');
+            const messages = conv.messages || [];
+
+            /* Gather metadata from first message for detail header */
+            const firstMeta = messages.length > 0 ? (messages[0].metadata || {}) : {};
+            const ruleId       = firstMeta.rule_id || '';
+            const affectedFile = firstMeta.affected_file || '';
+
+            const isResolved  = conv.status === 'resolved';
+            const isDismissed = conv.status === 'dismissed';
+            const isOpen      = conv.status === 'open';
+
+            const actionButtons = isOpen
+                ? `<button class="action-btn btn-resolve"  onclick="updateStatus('${escapeHtml(conv.project_id)}', '${escapeHtml(conv.id)}', 'resolved')">&#10003; Mark Resolved</button>
+                   <button class="action-btn btn-dismiss"  onclick="updateStatus('${escapeHtml(conv.project_id)}', '${escapeHtml(conv.id)}', 'dismissed')">&#215; Dismiss</button>`
+                : `<button class="action-btn btn-reopen"   onclick="updateStatus('${escapeHtml(conv.project_id)}', '${escapeHtml(conv.id)}', 'open')">&#8635; Reopen</button>`;
+
+            const metaItems = [];
+            if (ruleId)       metaItems.push(`<span class="detail-meta-item">Rule <code>${escapeHtml(ruleId)}</code></span>`);
+            if (affectedFile) metaItems.push(`<span class="detail-meta-item">File <code>${escapeHtml(affectedFile)}</code></span>`);
+            metaItems.push(`<span class="detail-meta-item">&#128336; ${formatRelativeTime(conv.created_at)}</span>`);
+            metaItems.push(`<span class="detail-meta-item">&#128172; ${messages.length} message${messages.length !== 1 ? 's' : ''}</span>`);
+
+            const bubbles = messages.map(msg => buildMessageBubble(msg)).join('');
+
+            detailEl.innerHTML = `
+                <div class="detail-header">
+                    <div class="detail-header-top">
+                        <div class="detail-title">${escapeHtml(conv.title || 'Untitled conversation')}</div>
+                        <div class="detail-actions">
+                            <span class="badge badge-type-${escapeHtml(conv.task_type || 'general')}">${formatTaskType(conv.task_type)}</span>
+                            <span class="badge badge-status-${escapeHtml(conv.status || 'open')}">${conv.status || 'open'}</span>
+                        </div>
+                    </div>
+                    <div class="detail-meta">
+                        ${metaItems.join('')}
+                    </div>
+                    <div class="detail-actions" style="margin-top:12px; justify-content: flex-start;">
+                        ${actionButtons}
+                    </div>
+                </div>
+                <div class="thread-container" id="thread-container">
+                    ${bubbles.length > 0 ? bubbles : '<div style="color:#a0aec0;font-size:0.875rem;padding:20px;">No messages in this thread.</div>'}
+                </div>
+            `;
+
+            // Scroll to bottom of thread
+            const threadEl = document.getElementById('thread-container');
+            if (threadEl) {
+                requestAnimationFrame(() => {
+                    threadEl.scrollTop = threadEl.scrollHeight;
+                });
+            }
+        }
+
+        function buildMessageBubble(msg) {
+            const role = msg.role === 'assistant' ? 'assistant' : 'user';
+            const roleLabel = role === 'assistant' ? 'AI Assistant' : 'You';
+            const time = formatAbsoluteTime(msg.timestamp);
+            const meta = msg.metadata || {};
+
+            /* Optional metadata tags on the message */
+            const metaKeys = Object.keys(meta).filter(k => meta[k]);
+            const metaTags = metaKeys.length > 0
+                ? `<div class="message-meta-tags">${metaKeys.map(k => `<span class="meta-tag">${escapeHtml(k)}: ${escapeHtml(String(meta[k]))}</span>`).join('')}</div>`
+                : '';
+
+            return `
+                <div class="message-wrapper ${role}">
+                    <div class="message-role-label">${roleLabel}</div>
+                    <div class="message-bubble">${escapeHtml(msg.content || '')}</div>
+                    ${metaTags}
+                    <div class="message-timestamp">${time}</div>
+                </div>
+            `;
+        }
+
+        /* ------------------------------------------------------------------
+           UPDATE STATUS
+           ------------------------------------------------------------------ */
+        async function updateStatus(projectId, conversationId, status) {
+            try {
+                const res = await fetch(
+                    `${API}/api/ai/conversations/${encodeURIComponent(projectId)}/${encodeURIComponent(conversationId)}/status`,
+                    {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ status }),
+                    }
+                );
+
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.detail || `HTTP ${res.status}`);
+                }
+
+                const updated = await res.json();
+
+                /* Update local state */
+                const idx = state.conversations.findIndex(c => c.id === conversationId);
+                if (idx !== -1) state.conversations[idx] = updated;
+
+                /* Re-render sidebar */
+                applyFilters();
+
+                /* Re-render thread with updated conversation */
+                if (state.selectedConvId === conversationId) {
+                    renderThread(updated);
+                }
+
+                showToast(`Conversation marked as ${status}`, 'success');
+
+            } catch (err) {
+                console.error('Failed to update status:', err);
+                showToast(`Failed to update: ${err.message}`, 'error');
+            }
+        }
+
+        /* ------------------------------------------------------------------
+           TAB CLICK HANDLER
+           ------------------------------------------------------------------ */
+        function handleTabClick(btn) {
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.activeTab = btn.dataset.type;
+            applyFilters();
+        }
+
+        /* ------------------------------------------------------------------
+           STATUS FILTER HANDLER
+           ------------------------------------------------------------------ */
+        function handleStatusFilter(btn) {
+            document.querySelectorAll('.status-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.activeStatus = btn.dataset.status;
+            applyFilters();
+        }
+
+        /* ------------------------------------------------------------------
+           REFRESH HANDLER
+           ------------------------------------------------------------------ */
+        async function handleRefresh() {
+            const btn = document.getElementById('refresh-button');
+            btn.disabled = true;
+            btn.textContent = 'Refreshing...';
+            await loadConversations(state.selectedProjectId, state.activeTab);
+            btn.disabled = false;
+            btn.innerHTML = '&#8635; Refresh';
+            showToast('Inbox refreshed', 'info');
+        }
+
+        /* ------------------------------------------------------------------
+           EMPTY STATES
+           ------------------------------------------------------------------ */
+        function renderSidebarEmpty(title, msg) {
+            const listEl = document.getElementById('conversation-list');
+            listEl.innerHTML = `
+                <div class="sidebar-empty">
+                    <div class="sidebar-empty-icon">&#128236;</div>
+                    <h4>${escapeHtml(title)}</h4>
+                    <p>${escapeHtml(msg)}</p>
+                </div>`;
+        }
+
+        function renderDetailEmpty() {
+            const detailEl = document.getElementById('inbox-detail');
+            detailEl.innerHTML = `
+                <div class="detail-empty" id="detail-empty">
+                    <div class="detail-empty-icon">&#128236;</div>
+                    <h3>Select a conversation</h3>
+                    <p>Choose a conversation from the sidebar to view the full message thread and take action.</p>
+                </div>`;
+        }
+
+        /* ------------------------------------------------------------------
+           TOAST
+           ------------------------------------------------------------------ */
+        function showToast(message, type = 'info') {
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+
+            const icons = { success: '&#10003;', error: '&#9888;', info: '&#8505;' };
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<span>${icons[type] || ''}</span><span>${escapeHtml(message)}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        /* ------------------------------------------------------------------
+           FORMAT HELPERS
+           ------------------------------------------------------------------ */
+        function formatRelativeTime(isoString) {
+            if (!isoString) return '';
+            const date = new Date(isoString.endsWith('Z') ? isoString : isoString + 'Z');
+            if (isNaN(date.getTime())) return '';
+
+            const now   = Date.now();
+            const diff  = now - date.getTime();
+            const secs  = Math.floor(diff / 1000);
+            const mins  = Math.floor(secs / 60);
+            const hours = Math.floor(mins / 60);
+            const days  = Math.floor(hours / 24);
+
+            if (secs  <  60)  return 'just now';
+            if (mins  <  60)  return `${mins}m ago`;
+            if (hours <  24)  return `${hours}h ago`;
+            if (days  <   7)  return `${days}d ago`;
+            return date.toLocaleDateString();
+        }
+
+        function formatAbsoluteTime(isoString) {
+            if (!isoString) return '';
+            const date = new Date(isoString.endsWith('Z') ? isoString : isoString + 'Z');
+            if (isNaN(date.getTime())) return '';
+            return date.toLocaleString(undefined, {
+                month: 'short', day: 'numeric',
+                hour: '2-digit', minute: '2-digit',
+            });
+        }
+
+        function formatTaskType(type) {
+            const map = {
+                precompiler_fix: 'Precompiler',
+                structured_data: 'Structured Data',
+                opportunity:     'Opportunity',
+                general:         'General',
+            };
+            return map[type] || (type ? type.replace(/_/g, ' ') : 'General');
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g,  '&amp;')
+                .replace(/</g,  '&lt;')
+                .replace(/>/g,  '&gt;')
+                .replace(/"/g,  '&quot;')
+                .replace(/'/g,  '&#39;');
+        }
+    </script>
+</body>
+</html>

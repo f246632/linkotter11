@@ -1,0 +1,151 @@
+page_id: "faq"
+
+hr:
+  slug: "cesta-pitanja"
+  seo:
+    title: "Česta Pitanja (FAQ) - TEJL Digital | SEO i Web Dizajn"
+    meta_description: "Odgovori na najčešća pitanja o SEO optimizaciji, web dizajnu i digitalnom marketingu. Sve što trebate znati prije suradnje s nama."
+    og_image: "/images/og-faq.jpg"
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "FAQ"
+
+    - type: "page_header"
+      id: "faq-header-hr"
+      content:
+        title: "Česta pitanja"
+        subtitle: "Sve što trebate znati"
+        description: "Odgovori na najčešća pitanja naših klijenata o SEO-u, web dizajnu i digitalnom marketingu."
+
+    - type: "faq"
+      id: "faq-seo-hr"
+      content:
+        variant: "accordion"
+        title: "O SEO optimizaciji"
+        questions:
+          - question: "Koliko dugo traje SEO da pokaže rezultate?"
+            answer: "SEO je dugoročna strategija. Prve pomake obično vidimo nakon 3-6 mjeseci, dok značajni rezultati dolaze nakon 6-12 mjeseci kontinuiranog rada. Svaki projekt je različit - konkurentnost industrije, stanje web stranice i budžet utječu na brzinu rezultata."
+          - question: "Što je razlika između on-page i off-page SEO-a?"
+            answer: "On-page SEO odnosi se na optimizaciju elemenata na vašoj stranici (sadržaj, meta tagovi, struktura). Off-page SEO uključuje aktivnosti izvan vaše stranice, prvenstveno izgradnju kvalitetnih backlink-ova. Oboje je ključno za uspjeh."
+          - question: "Zašto trebam SEO ako imam plaćene oglase?"
+            answer: "Plaćeni oglasi prestaju donositi promet čim prestanete plaćati. SEO gradi dugoročnu organsku vidljivost koja donosi besplatan promet. Najbolji rezultati postižu se kombinacijom obje strategije."
+          - question: "Mogu li sam raditi SEO?"
+            answer: "Osnovne SEO prakse možete implementirati sami, ali profesionalni SEO zahtijeva duboko tehničko znanje, pristup alatima i kontinuirano praćenje promjena algoritama. Za ozbiljne rezultate, preporučujemo stručnu pomoć."
+
+    - type: "faq"
+      id: "faq-webdev-hr"
+      content:
+        variant: "accordion"
+        title: "O web dizajnu i razvoju"
+        questions:
+          - question: "Koje tehnologije koristite za izradu web stranica?"
+            answer: "Koristimo moderne tehnologije kao što su Astro, React, Next.js i Tailwind CSS. Za e-commerce projekte radimo s WooCommerce i Shopify. Odabir tehnologije ovisi o zahtjevima projekta - uvijek preporučujemo ono što je najbolje za vaš slučaj."
+          - question: "Koliko traje izrada web stranice?"
+            answer: "Landing page može biti gotov za 2-3 tjedna. Poslovni web s više stranica obično traje 4-8 tjedana. E-commerce projekti zahtijevaju 8-12 tjedana. Točan rok ovisi o kompleksnosti i brzini povratnih informacija."
+          - question: "Uključuje li cijena hosting i domenu?"
+            answer: "Hosting i domena nisu uključeni u cijenu izrade, ali možemo ih organizirati za vas. Godišnji troškovi hostinga kreću se od €100-300 ovisno o potrebama, dok .hr domena košta oko €15 godišnje."
+          - question: "Mogu li sam uređivati sadržaj nakon izrade?"
+            answer: "Da! Sve naše web stranice dolaze s CMS sustavom koji omogućuje jednostavno uređivanje sadržaja bez tehničkog znanja. Pružamo i obuku za korištenje sustava."
+
+    - type: "faq"
+      id: "faq-collab-hr"
+      content:
+        variant: "accordion"
+        title: "O suradnji"
+        questions:
+          - question: "Kako izgleda proces suradnje?"
+            answer: "1) Besplatna konzultacija za razumijevanje vaših ciljeva. 2) Izrada prilagođene ponude. 3) Potpis ugovora i početak rada. 4) Redovita komunikacija i izvještavanje. 5) Kontinuirana optimizacija i podrška."
+          - question: "Radite li s klijentima izvan Hrvatske?"
+            answer: "Da! Radimo s klijentima iz cijele regije - Slovenija, Srbija, Bosna i Hercegovina. Komunikacija se odvija putem video poziva, emaila i chat alata. Jezik nije prepreka - govorimo engleski, njemački i sve regionalne jezike."
+          - question: "Što ako želim prekinuti suradnju?"
+            answer: "Nema dugotrajnih ugovora koji vas vežu. Za SEO usluge, minimalni period je 3 mjeseca (jer SEO zahtijeva vrijeme). Nakon toga, možete prekinuti suradnju s 30 dana najave."
+
+    - type: "call_to_action_banner"
+      id: "faq-cta-hr"
+      content:
+        variant: "centered"
+        title: "Imate dodatna pitanja? Kontaktirajte nas za besplatnu konzultaciju."
+        button:
+          type: "primary"
+          text: "Kontaktirajte nas"
+          url: "/kontakt/"
+
+en:
+  slug: "faq"
+  seo:
+    title: "Frequently Asked Questions (FAQ) - TEJL Digital | SEO & Web Design"
+    meta_description: "Answers to the most common questions about SEO optimization, web design, and digital marketing. Everything you need to know before working with us."
+    og_image: "/images/og-faq.jpg"
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "FAQ"
+
+    - type: "page_header"
+      id: "faq-header-en"
+      content:
+        title: "Frequently Asked Questions"
+        subtitle: "Everything you need to know"
+        description: "Answers to our clients' most common questions about SEO, web design, and digital marketing."
+
+    - type: "faq"
+      id: "faq-seo-en"
+      content:
+        variant: "accordion"
+        title: "About SEO Optimization"
+        questions:
+          - question: "How long does SEO take to show results?"
+            answer: "SEO is a long-term strategy. We usually see initial improvements after 3-6 months, while significant results come after 6-12 months of continuous work. Each project is different - industry competitiveness, website condition, and budget affect the speed of results."
+          - question: "What's the difference between on-page and off-page SEO?"
+            answer: "On-page SEO refers to optimizing elements on your website (content, meta tags, structure). Off-page SEO includes activities outside your website, primarily building quality backlinks. Both are crucial for success."
+          - question: "Why do I need SEO if I have paid ads?"
+            answer: "Paid ads stop bringing traffic as soon as you stop paying. SEO builds long-term organic visibility that brings free traffic. The best results are achieved by combining both strategies."
+          - question: "Can I do SEO myself?"
+            answer: "You can implement basic SEO practices yourself, but professional SEO requires deep technical knowledge, access to tools, and continuous tracking of algorithm changes. For serious results, we recommend expert help."
+
+    - type: "faq"
+      id: "faq-webdev-en"
+      content:
+        variant: "accordion"
+        title: "About Web Design and Development"
+        questions:
+          - question: "What technologies do you use for website development?"
+            answer: "We use modern technologies such as Astro, React, Next.js, and Tailwind CSS. For e-commerce projects, we work with WooCommerce and Shopify. Technology choice depends on project requirements - we always recommend what's best for your case."
+          - question: "How long does website development take?"
+            answer: "A landing page can be ready in 2-3 weeks. A business website with multiple pages usually takes 4-8 weeks. E-commerce projects require 8-12 weeks. Exact timeline depends on complexity and speed of feedback."
+          - question: "Does the price include hosting and domain?"
+            answer: "Hosting and domain are not included in the development price, but we can organize them for you. Annual hosting costs range from €100-300 depending on needs, while a .hr domain costs about €15 per year."
+          - question: "Can I edit content myself after development?"
+            answer: "Yes! All our websites come with a CMS system that allows easy content editing without technical knowledge. We also provide training for using the system."
+
+    - type: "faq"
+      id: "faq-collab-en"
+      content:
+        variant: "accordion"
+        title: "About Collaboration"
+        questions:
+          - question: "What does the collaboration process look like?"
+            answer: "1) Free consultation to understand your goals. 2) Creating a customized quote. 3) Signing a contract and starting work. 4) Regular communication and reporting. 5) Continuous optimization and support."
+          - question: "Do you work with clients outside Croatia?"
+            answer: "Yes! We work with clients from across the region - Slovenia, Serbia, Bosnia and Herzegovina. Communication takes place via video calls, email, and chat tools. Language is not a barrier - we speak English, German, and all regional languages."
+          - question: "What if I want to end the collaboration?"
+            answer: "There are no long-term contracts binding you. For SEO services, the minimum period is 3 months (because SEO takes time). After that, you can end collaboration with 30 days notice."
+
+    - type: "call_to_action_banner"
+      id: "faq-cta-en"
+      content:
+        variant: "centered"
+        title: "Have more questions? Contact us for a free consultation."
+        button:
+          type: "primary"
+          text: "Contact us"
+          url: "/en/contact/"

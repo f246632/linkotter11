@@ -1,0 +1,263 @@
+# Courses page demonstrating Course schema
+page_id: "courses"
+
+hr:
+  slug: "tecajevi"
+  seo:
+    title: "Online Tečajevi - TEJL Digital | Naučite digitalni marketing"
+    meta_description: "Upisujte profesionalne online tečajeve iz SEO-a, web razvoja i digitalnog marketinga. Certifikati uključeni."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "Tečajevi"
+
+    - type: "page_header"
+      id: "courses-header-hr"
+      content:
+        title: "Online Tečajevi"
+        subtitle: "Steknite vještine za digitalni uspjeh"
+        description: "Profesionalni tečajevi kreirani od strane industriijskih stručnjaka"
+
+    - type: "course_listing"
+      id: "courses-list-hr"
+      content:
+        title: "Naši tečajevi"
+        subtitle: "Odaberite tečaj koji odgovara vašim ciljevima"
+        show_filters: true
+        courses:
+          - name: "SEO Masterclass: Od početnika do stručnjaka"
+            slug: "seo-masterclass"
+            description: "Kompletan tečaj koji pokriva sve aspekte SEO-a - od osnova do naprednih tehnika. Naučite kako rangirati web stranicu na vrh Google-a."
+            provider: "TEJL Digital Academy"
+            image_src: "/images/courses/seo-masterclass.jpg"
+            image_alt: "SEO Masterclass tečaj"
+            instructor:
+              name: "Ivan Kovačević"
+              image: "/images/team/ivan.jpg"
+              bio: "10+ godina iskustva u SEO-u. Bivši Google Search Quality evaluator."
+              job_title: "SEO Director"
+            price: 297.00
+            currency: "EUR"
+            is_free: false
+            skill_level: "All Levels"
+            duration: "PT20H"
+            language: "hr"
+            course_format: "online"
+            has_certificate: true
+            enrollment_count: 1250
+            aggregate_rating: 4.9
+            review_count: 342
+            learning_outcomes:
+              - "Razumijevanje kako Google indeksira i rangira stranice"
+              - "Provođenje tehničkog SEO audita"
+              - "Keyword research i content strategija"
+              - "Link building i off-page SEO"
+              - "Mjerenje i izvještavanje o rezultatima"
+            prerequisites:
+              - "Osnovno poznavanje interneta"
+              - "Pristup računalu"
+            modules:
+              - title: "Uvod u SEO"
+                description: "Osnove pretraživača i kako SEO funkcionira"
+                duration: "PT2H"
+                is_free_preview: true
+              - title: "Tehnički SEO"
+                description: "Optimizacija tehničkih aspekata web stranice"
+                duration: "PT4H"
+              - title: "On-Page SEO"
+                description: "Optimizacija sadržaja i strukture stranice"
+                duration: "PT4H"
+              - title: "Link Building"
+                description: "Strategije za izgradnju kvalitetnih backlink-ova"
+                duration: "PT5H"
+              - title: "SEO Analytics"
+                description: "Mjerenje, praćenje i izvještavanje"
+                duration: "PT5H"
+
+          - name: "Web Development s Astro"
+            slug: "astro-web-development"
+            description: "Naučite graditi brze, moderne web stranice koristeći Astro framework. Praktični projekti i deployment."
+            provider: "TEJL Digital Academy"
+            image_src: "/images/courses/astro-course.jpg"
+            image_alt: "Astro Web Development tečaj"
+            instructor:
+              name: "Ana Marić"
+              image: "/images/team/ana.jpg"
+              bio: "Full-stack developer s iskustvom u Astro, React i Vue."
+              job_title: "Lead Developer"
+            price: 197.00
+            currency: "EUR"
+            skill_level: "Intermediate"
+            duration: "PT15H"
+            language: "hr"
+            course_format: "online"
+            has_certificate: true
+            enrollment_count: 678
+            aggregate_rating: 4.8
+            review_count: 189
+            learning_outcomes:
+              - "Postavljanje Astro projekta od nule"
+              - "Korištenje komponenti i layouta"
+              - "Integracija s CMS sustavima"
+              - "Deployment na Vercel, Netlify i Cloudflare"
+            modules:
+              - title: "Uvod u Astro"
+                description: "Zašto Astro i kako početi"
+                duration: "PT1H30M"
+                is_free_preview: true
+              - title: "Komponente i Props"
+                description: "Kreiranje reusable komponenti"
+                duration: "PT3H"
+              - title: "Content Collections"
+                description: "Upravljanje sadržajem u Astro"
+                duration: "PT3H"
+
+          - name: "Besplatni Mini-Tečaj: Google Analytics 4"
+            slug: "google-analytics-intro"
+            description: "Uvod u Google Analytics 4 za početnike. Naučite pratiti posjete i konverzije na vašoj web stranici."
+            provider: "TEJL Digital Academy"
+            image_src: "/images/courses/ga4-intro.jpg"
+            image_alt: "Google Analytics 4 tečaj"
+            price: 0
+            is_free: true
+            skill_level: "Beginner"
+            duration: "PT2H"
+            language: "hr"
+            course_format: "online"
+            has_certificate: false
+            enrollment_count: 3500
+            aggregate_rating: 4.6
+            review_count: 890
+            learning_outcomes:
+              - "Postavljanje GA4 na web stranicu"
+              - "Razumijevanje ključnih metrika"
+              - "Kreiranje jednostavnih izvještaja"
+
+    - type: "testimonial_slider"
+      id: "courses-testimonials-hr"
+      content:
+        title: "Što kažu naši polaznici"
+        testimonials:
+          - quote: "SEO Masterclass mi je potpuno promijenio pristup optimizaciji. Sada dobivam 3x više organskog prometa!"
+            author_name: "Petar Horvat"
+            author_title: "Vlasnik e-commerce trgovine"
+          - quote: "Astro tečaj je odličan. Naučio sam napraviti brzu i modernu web stranicu za samo 2 tjedna."
+            author_name: "Maja Novak"
+            author_title: "Freelance dizajnerica"
+
+    - type: "call_to_action_banner"
+      id: "courses-cta-hr"
+      content:
+        title: "Spremni za učenje? Upišite se danas i započnite svoju transformaciju!"
+        button:
+          type: "primary"
+          text: "Pregledaj sve tečajeve"
+          url: "/tecajevi/"
+
+en:
+  slug: "courses"
+  seo:
+    title: "Online Courses - TEJL Digital | Learn Digital Marketing"
+    meta_description: "Enroll in professional online courses in SEO, web development, and digital marketing. Certificates included."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "Courses"
+
+    - type: "page_header"
+      id: "courses-header-en"
+      content:
+        title: "Online Courses"
+        subtitle: "Gain skills for digital success"
+        description: "Professional courses created by industry experts"
+
+    - type: "course_listing"
+      id: "courses-list-en"
+      content:
+        title: "Our Courses"
+        subtitle: "Choose the course that fits your goals"
+        show_filters: true
+        courses:
+          - name: "SEO Masterclass: From Beginner to Expert"
+            slug: "seo-masterclass"
+            description: "Complete course covering all aspects of SEO - from basics to advanced techniques. Learn how to rank your website at the top of Google."
+            provider: "TEJL Digital Academy"
+            image_src: "/images/courses/seo-masterclass.jpg"
+            image_alt: "SEO Masterclass course"
+            instructor:
+              name: "Ivan Kovačević"
+              image: "/images/team/ivan.jpg"
+              bio: "10+ years of SEO experience. Former Google Search Quality evaluator."
+              job_title: "SEO Director"
+            price: 297.00
+            currency: "EUR"
+            skill_level: "All Levels"
+            duration: "PT20H"
+            language: "en"
+            course_format: "online"
+            has_certificate: true
+            enrollment_count: 1250
+            aggregate_rating: 4.9
+            review_count: 342
+            learning_outcomes:
+              - "Understand how Google indexes and ranks pages"
+              - "Conduct technical SEO audits"
+              - "Keyword research and content strategy"
+              - "Link building and off-page SEO"
+              - "Measuring and reporting results"
+            modules:
+              - title: "Introduction to SEO"
+                description: "Search engine basics and how SEO works"
+                duration: "PT2H"
+                is_free_preview: true
+              - title: "Technical SEO"
+                description: "Optimizing technical aspects of your website"
+                duration: "PT4H"
+
+          - name: "Free Mini-Course: Google Analytics 4"
+            slug: "google-analytics-intro"
+            description: "Introduction to Google Analytics 4 for beginners. Learn to track visits and conversions on your website."
+            provider: "TEJL Digital Academy"
+            image_src: "/images/courses/ga4-intro.jpg"
+            image_alt: "Google Analytics 4 course"
+            price: 0
+            is_free: true
+            skill_level: "Beginner"
+            duration: "PT2H"
+            language: "en"
+            course_format: "online"
+            has_certificate: false
+            enrollment_count: 3500
+            aggregate_rating: 4.6
+            review_count: 890
+
+    - type: "testimonial_slider"
+      id: "courses-testimonials-en"
+      content:
+        title: "What our students say"
+        testimonials:
+          - quote: "The SEO Masterclass completely changed my approach to optimization. Now I get 3x more organic traffic!"
+            author_name: "Peter H."
+            author_title: "E-commerce store owner"
+          - quote: "The Astro course is excellent. I learned to build a fast and modern website in just 2 weeks."
+            author_name: "Maya N."
+            author_title: "Freelance designer"
+
+    - type: "call_to_action_banner"
+      id: "courses-cta-en"
+      content:
+        title: "Ready to learn? Enroll today and start your transformation!"
+        button:
+          type: "primary"
+          text: "Browse All Courses"
+          url: "/en/courses/"

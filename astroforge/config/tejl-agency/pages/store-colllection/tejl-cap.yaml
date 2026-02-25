@@ -1,0 +1,304 @@
+# Product: TEJL Digital Cap - RICH PRODUCT PAGE
+product_id: tejl-cap
+category_id: merch
+date_published: "2025-09-01"
+
+sku: "TEJL-MERCH-003"
+brand: "TEJL Digital"
+product_type: physical
+
+# Physical product attributes
+material: "100% pamuk twill"
+weight: "80g"
+
+hr:
+  slug: tejl-cap
+  title: "TEJL Digital Kapa"
+  excerpt: "Kvalitetna kapa s vezenim TEJL Digital logom. Podesiva veličina za savršen fit."
+
+  description: |
+    Premium kvaliteta kape s vezenim TEJL Digital logom.
+
+    **Karakteristike:**
+    - 100% pamuk twill
+    - Profesionalno vezeni logo
+    - Podesiva veličina
+    - Zakrivljena obojana štitnika
+
+  content: |
+    ## Digitalni Stil Za Svaki Dan
+
+    Naša TEJL Digital kapa savršeno kombinira udobnost, stil i pripadnost
+    digitalnoj zajednici. Idealna za sunčane dane ili kao modni dodatak.
+
+    ### Zašto Je Posebna
+
+    **Premium Materijal**
+    - 100% pamuk twill za prozračnost
+    - Mekana unutrašnjost koja ne iritira kožu
+    - Izdržljiva konstrukcija za dugotrajno korištenje
+
+    **Vezeni Logo**
+    Za razliku od printanih logoa koji se mogu oljuštiti, naš vezeni TEJL logo:
+    - Ostaje savršen godinama
+    - Ne blijedi na suncu
+    - Profesionalno izvezeno u Hrvatskoj
+
+    **Univerzalan Fit**
+    - Podesiva metalna kopča na stražnjoj strani
+    - Odgovara većini veličina glave (54-62 cm)
+    - Zakrivljeni štitnik za zaštitu od sunca
+
+    ### Stilski Savjeti
+
+    Nosite TEJL kapu:
+    - Na konferencijama i meetupima
+    - Tijekom rada na terenu
+    - Na svakodnevnim aktivnostima
+    - Kao dio casual poslovnog stila
+
+    ## Upute za Njegu
+
+    - Ručno pranje preporučeno
+    - Ne koristiti izbjeljivač
+    - Sušiti na ravnoj površini
+    - Ne glačati preko loga
+
+  featured_image: /images/products/tejl-cap.jpg
+  featured_image_alt: "TEJL Digital Kapa"
+
+  price: 25.00
+  currency: "EUR"
+  availability: InStock
+
+  # Variants
+  variants:
+    - name: "Boja"
+      options:
+        - "Crna"
+        - "Navy plava"
+        - "Tamno siva"
+
+  gallery:
+    - image: /images/products/cap-black.jpg
+      alt: "Crna kapa"
+    - image: /images/products/cap-navy.jpg
+      alt: "Navy plava kapa"
+    - image: /images/products/cap-grey.jpg
+      alt: "Tamno siva kapa"
+    - image: /images/products/cap-detail.jpg
+      alt: "Detalj vezenog loga"
+    - image: /images/products/cap-back.jpg
+      alt: "Stražnja strana s podesivom kopčom"
+
+  # Shipping
+  shipping_info: "Besplatna dostava iznad 100 EUR"
+  shipping_weight: "0.2 kg"
+  shipping_dimensions: "20x15x10 cm"
+
+  features:
+    - title: "100% Pamuk"
+      description: "Prozračan twill materijal"
+      icon: "leaf"
+    - title: "Vezeni Logo"
+      description: "Profesionalna izrada"
+      icon: "award"
+    - title: "Podesiva"
+      description: "Metalna kopča"
+      icon: "settings"
+    - title: "UV Zaštita"
+      description: "Zakrivljeni štitnik"
+      icon: "sun"
+
+  aggregate_rating:
+    rating_value: 4.8
+    review_count: 67
+    best_rating: 5
+
+  reviews:
+    - author: "Luka M."
+      role: "Backend Developer"
+      rating: 5
+      text: "Nosim je svaki dan na posao. Odlična kvaliteta i super izgleda!"
+      date: "2025-11-10"
+    - author: "Ivana P."
+      role: "Project Manager"
+      rating: 5
+      text: "Kupila sam navy plavu i oduševljena sam. Vez je savršen."
+      date: "2025-10-25"
+    - author: "Damir K."
+      role: "DevOps Engineer"
+      rating: 4
+      text: "Super kapa, jedino bih volio i svijetle boje. Ali kvaliteta je top."
+      date: "2025-10-15"
+
+  faq:
+    - question: "Koja je veličina?"
+      answer: "Kapa ima podesivi remen na stražnjoj strani koji odgovara većini veličina glave (54-62 cm)."
+    - question: "Kako oprati?"
+      answer: "Preporučujemo ručno pranje u hladnoj vodi. Ne koristiti izbjeljivač."
+    - question: "Hoće li logo izblijediti na suncu?"
+      answer: "Ne, vezeni logo je otporan na UV zrake i neće izblijediti."
+
+  related_products:
+    - tejl-hoodie
+    - tejl-mug
+    - social-media-graphics-pack
+
+  cta:
+    title: "Dodaj stil svom danu"
+    button_text: "Naruči za 25 €"
+    button_url: "#buy"
+
+  seo_title: "TEJL Digital Kapa - Premium Merch | TEJL Digital"
+  seo_description: "Kvalitetna kapa s vezenim TEJL Digital logom. 100% pamuk, podesiva veličina. Samo 25€."
+
+  tags:
+    - merch
+    - kapa
+    - odjeća
+
+en:
+  slug: tejl-cap
+  title: "TEJL Digital Cap"
+  excerpt: "Quality cap with embroidered TEJL Digital logo. Adjustable size for perfect fit."
+
+  description: |
+    Premium quality cap with embroidered TEJL Digital logo.
+
+    **Features:**
+    - 100% cotton twill
+    - Professionally embroidered logo
+    - Adjustable size
+    - Curved pre-curved visor
+
+  content: |
+    ## Digital Style For Every Day
+
+    Our TEJL Digital cap perfectly combines comfort, style, and belonging
+    to the digital community. Ideal for sunny days or as a fashion accessory.
+
+    ### Why It's Special
+
+    **Premium Material**
+    - 100% cotton twill for breathability
+    - Soft interior that doesn't irritate skin
+    - Durable construction for long-lasting use
+
+    **Embroidered Logo**
+    Unlike printed logos that can peel, our embroidered TEJL logo:
+    - Remains perfect for years
+    - Doesn't fade in the sun
+    - Professionally embroidered in Croatia
+
+    **Universal Fit**
+    - Adjustable metal buckle on the back
+    - Fits most head sizes (54-62 cm)
+    - Curved visor for sun protection
+
+    ### Style Tips
+
+    Wear your TEJL cap:
+    - At conferences and meetups
+    - During outdoor work
+    - In daily activities
+    - As part of casual business style
+
+    ## Care Instructions
+
+    - Hand wash recommended
+    - Do not bleach
+    - Dry on flat surface
+    - Do not iron over logo
+
+  featured_image: /images/products/tejl-cap.jpg
+  featured_image_alt: "TEJL Digital Cap"
+
+  price: 25.00
+  currency: "EUR"
+  availability: InStock
+
+  variants:
+    - name: "Color"
+      options:
+        - "Black"
+        - "Navy Blue"
+        - "Dark Grey"
+
+  gallery:
+    - image: /images/products/cap-black.jpg
+      alt: "Black cap"
+    - image: /images/products/cap-navy.jpg
+      alt: "Navy blue cap"
+    - image: /images/products/cap-grey.jpg
+      alt: "Dark grey cap"
+    - image: /images/products/cap-detail.jpg
+      alt: "Embroidered logo detail"
+    - image: /images/products/cap-back.jpg
+      alt: "Back side with adjustable buckle"
+
+  shipping_info: "Free shipping over 100 EUR"
+  shipping_weight: "0.2 kg"
+  shipping_dimensions: "20x15x10 cm"
+
+  features:
+    - title: "100% Cotton"
+      description: "Breathable twill material"
+      icon: "leaf"
+    - title: "Embroidered Logo"
+      description: "Professional craftsmanship"
+      icon: "award"
+    - title: "Adjustable"
+      description: "Metal buckle closure"
+      icon: "settings"
+    - title: "UV Protection"
+      description: "Curved visor"
+      icon: "sun"
+
+  aggregate_rating:
+    rating_value: 4.8
+    review_count: 67
+    best_rating: 5
+
+  reviews:
+    - author: "Luke M."
+      role: "Backend Developer"
+      rating: 5
+      text: "I wear it every day to work. Excellent quality and looks great!"
+      date: "2025-11-10"
+    - author: "Ivana P."
+      role: "Project Manager"
+      rating: 5
+      text: "Bought the navy blue one and I'm thrilled. The embroidery is perfect."
+      date: "2025-10-25"
+    - author: "Damian K."
+      role: "DevOps Engineer"
+      rating: 4
+      text: "Great cap, I'd just like lighter colors too. But quality is top."
+      date: "2025-10-15"
+
+  faq:
+    - question: "What size is it?"
+      answer: "The cap has an adjustable strap on the back that fits most head sizes (54-62 cm)."
+    - question: "How to wash?"
+      answer: "We recommend hand washing in cold water. Do not use bleach."
+    - question: "Will the logo fade in the sun?"
+      answer: "No, the embroidered logo is UV resistant and won't fade."
+
+  related_products:
+    - tejl-hoodie
+    - tejl-mug
+    - social-media-graphics-pack
+
+  cta:
+    title: "Add style to your day"
+    button_text: "Order for €25"
+    button_url: "#buy"
+
+  seo_title: "TEJL Digital Cap - Premium Merch | TEJL Digital"
+  seo_description: "Quality cap with embroidered TEJL Digital logo. 100% cotton, adjustable size. Only €25."
+
+  tags:
+    - merch
+    - cap
+    - clothing

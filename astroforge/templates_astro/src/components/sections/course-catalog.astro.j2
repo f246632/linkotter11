@@ -1,0 +1,190 @@
+---
+import { Clock, Users, Award, BookOpen, Play, Star } from '@lucide/astro';
+
+const { id, title, subtitle, courses, variant, show_filters } = Astro.props;
+
+// Duration formatting helper
+function formatDuration(hours: number): string {
+  if (hours < 1) {
+    return `${Math.round(hours * 60)} min`;
+  }
+  return `${hours} hours`;
+}
+
+// Currency formatting helper
+function formatPrice(amount: number, currency: string = 'EUR'): string {
+  if (amount === 0) return 'Free';
+  return new Intl.NumberFormat('hr-HR', {
+    style: 'currency',
+    currency: currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+---
+<section id={id} class="course-catalog-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    {title && <h2 class="section-title">{title}</h2>}
+    {subtitle && <p class="section-subtitle">{subtitle}</p>}
+
+    {show_filters && (
+      <div class="course-filters">
+        <select class="filter-select" id={`${id}-level-filter`}>
+          <option value="">All Levels</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+        <select class="filter-select" id={`${id}-category-filter`}>
+          <option value="">All Categories</option>
+        </select>
+        <select class="filter-select" id={`${id}-format-filter`}>
+          <option value="">All Formats</option>
+          <option value="self-paced">Self-paced</option>
+          <option value="live">Live</option>
+          <option value="hybrid">Hybrid</option>
+        </select>
+      </div>
+    )}
+
+    <div class="course-grid">
+      {courses && courses.map((course: any) => (
+        <article
+          class={`course-card ${course.is_featured ? 'course-featured' : ''}`}
+          itemscope
+          itemtype="https://schema.org/Course"
+        >
+          <div class="course-image-wrapper">
+            <a href={course.url} class="course-image-link">
+              <img
+                src={course.image}
+                alt={course.name}
+                class="course-image"
+                loading="lazy"
+                itemprop="image"
+              />
+            </a>
+            {course.is_bestseller && (
+              <span class="course-badge course-badge-bestseller">Bestseller</span>
+            )}
+            {course.is_new && (
+              <span class="course-badge course-badge-new">New</span>
+            )}
+            <div class="course-preview-overlay">
+              <button class="btn-preview" aria-label="Preview course">
+                <Play size={24} />
+              </button>
+            </div>
+          </div>
+
+          <div class="course-content">
+            {course.category && (
+              <span class="course-category">{course.category}</span>
+            )}
+
+            <h3 class="course-name">
+              <a href={course.url} itemprop="name">{course.name}</a>
+            </h3>
+
+            {course.description && (
+              <p class="course-description" itemprop="description">{course.description}</p>
+            )}
+
+            {course.instructor && (
+              <div class="course-instructor" itemprop="provider" itemscope itemtype="https://schema.org/Person">
+                {course.instructor.image && (
+                  <img
+                    src={course.instructor.image}
+                    alt={course.instructor.name}
+                    class="instructor-avatar"
+                  />
+                )}
+                <span itemprop="name">{course.instructor.name}</span>
+              </div>
+            )}
+
+            <div class="course-meta">
+              {course.duration && (
+                <div class="meta-item">
+                  <Clock size={14} />
+                  <span>{formatDuration(course.duration)}</span>
+                </div>
+              )}
+              {course.level && (
+                <div class="meta-item">
+                  <BookOpen size={14} />
+                  <span>{course.level}</span>
+                </div>
+              )}
+              {course.students && (
+                <div class="meta-item">
+                  <Users size={14} />
+                  <span>{course.students.toLocaleString()} students</span>
+                </div>
+              )}
+              {course.certificate && (
+                <div class="meta-item">
+                  <Award size={14} />
+                  <span>Certificate</span>
+                </div>
+              )}
+            </div>
+
+            {course.rating && (
+              <div class="course-rating" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+                <span class="rating-value" itemprop="ratingValue">{course.rating.value.toFixed(1)}</span>
+                <div class="rating-stars">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      size={14}
+                      class={star <= Math.round(course.rating.value) ? 'star-filled' : 'star-empty'}
+                    />
+                  ))}
+                </div>
+                <span class="rating-count">
+                  (<span itemprop="reviewCount">{course.rating.count.toLocaleString()}</span>)
+                </span>
+              </div>
+            )}
+
+            <div class="course-footer">
+              <div class="course-price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                <meta itemprop="price" content={course.sale_price?.toString() || course.price?.toString() || '0'} />
+                <meta itemprop="priceCurrency" content={course.currency || 'EUR'} />
+                {course.sale_price ? (
+                  <>
+                    <span class="price-sale">
+                      {formatPrice(course.sale_price, course.currency)}
+                    </span>
+                    <span class="price-original">
+                      {formatPrice(course.price, course.currency)}
+                    </span>
+                  </>
+                ) : (
+                  <span class="price-regular">
+                    {formatPrice(course.price || 0, course.currency)}
+                  </span>
+                )}
+              </div>
+
+              <a href={course.url} class="btn btn-primary btn-enroll">
+                {course.price === 0 ? 'Start Free' : 'Enroll Now'}
+              </a>
+            </div>
+
+            {course.skills && course.skills.length > 0 && (
+              <div class="course-skills">
+                {course.skills.slice(0, 3).map((skill: string) => (
+                  <span class="skill-tag">{skill}</span>
+                ))}
+                {course.skills.length > 3 && (
+                  <span class="skill-more">+{course.skills.length - 3} more</span>
+                )}
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

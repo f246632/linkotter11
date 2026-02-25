@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTROFORGE Config Canvas</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔭 ASTROFORGE Config Canvas</h1>
+            <p>Visual YAML Config Viewer</p>
+        </header>
+
+        <main>
+            <div class="editor-container">
+                <!-- Left: YAML Input -->
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <h2>YAML Config</h2>
+                        <button id="load-tejl-btn" class="btn-secondary">Load TEJL Example</button>
+                    </div>
+
+                    <!-- AI Config Generator -->
+                    <div class="ai-generator">
+                        <div class="ai-header">
+                            <span class="ai-icon">🤖</span>
+                            <span class="ai-title">AI Config Generator</span>
+                        </div>
+                        <textarea
+                            id="ai-prompt"
+                            placeholder="Describe your website... (e.g., 'Create a config for a Croatian bakery in Zagreb with Croatian and English languages')"
+                            rows="3"
+                        ></textarea>
+                        <div class="ai-options">
+                            <div class="option-group">
+                                <label>Schema Strictness:</label>
+                                <div class="btn-group">
+                                    <button class="btn-option" data-strictness="1">1 - Basic</button>
+                                    <button class="btn-option active" data-strictness="2">2 - Standard</button>
+                                    <button class="btn-option" data-strictness="3">3 - Strict</button>
+                                </div>
+                            </div>
+                            <div class="option-group">
+                                <label>Demo Mode:</label>
+                                <div class="btn-group">
+                                    <button class="btn-option" data-demo="false">Production</button>
+                                    <button class="btn-option active" data-demo="true">Demo</button>
+                                </div>
+                            </div>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #888; margin-top: 10px; text-align: center;">
+                            💡 Specify languages in your prompt (e.g., "in Croatian and English")
+                        </p>
+                        <button id="generate-btn" class="btn-ai">✨ Generate Config with AI</button>
+                    </div>
+
+                    <div class="divider">or paste manually:</div>
+
+                    <textarea
+                        id="yaml-input"
+                        placeholder="Paste your YAML config here..."
+                        spellcheck="false"
+                    ></textarea>
+                    <button id="visualize-btn" class="btn-primary">Visualize Config</button>
+                </div>
+
+                <!-- Right: Canvas Visualization -->
+                <div class="canvas-panel">
+                    <div class="panel-header">
+                        <h2>Visual Structure</h2>
+                        <div>
+                            <span id="status-indicator" class="status-indicator" style="display: none;"></span>
+                            <span id="section-count" class="badge">0 sections</span>
+                        </div>
+                    </div>
+                    <div class="canvas-container" id="canvas-container">
+                        <div class="canvas-viewport" id="canvas-viewport">
+                            <div class="canvas-content" id="canvas-content">
+                                <div class="empty-state">
+                                    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="10" y="10" width="80" height="20" rx="4" fill="#E8E8E8"/>
+                                        <rect x="10" y="35" width="80" height="20" rx="4" fill="#E8E8E8"/>
+                                        <rect x="10" y="60" width="80" height="20" rx="4" fill="#E8E8E8"/>
+                                    </svg>
+                                    <p>Enter YAML config on the left and click "Visualize Config"</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="canvas-controls">
+                            <button class="canvas-control-btn" id="zoom-in" title="Zoom In (Ctrl + Scroll)">+</button>
+                            <div class="zoom-indicator" id="zoom-indicator">100%</div>
+                            <button class="canvas-control-btn" id="zoom-out" title="Zoom Out (Ctrl + Scroll)">−</button>
+                            <button class="canvas-control-btn" id="reset-view" title="Reset View">⟲</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>ASTROFORGE MCP Config Creator MVP</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+# Tools page demonstrating SoftwareApplication schema
+page_id: "tools"
+
+hr:
+  slug: "alati"
+  seo:
+    title: "Besplatni SEO Alati - TEJL Digital | Online alati za analizu"
+    meta_description: "Koristite naše besplatne online SEO alate za analizu web stranica, provjeru brzine i optimizaciju."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-hr"
+      content:
+        items:
+          - label: "Početna"
+            url: "/"
+          - label: "Alati"
+
+    - type: "page_header"
+      id: "tools-header-hr"
+      content:
+        title: "Besplatni SEO Alati"
+        subtitle: "Online alati za digitalnu analizu"
+        description: "Profesionalni alati dostupni svima - potpuno besplatno"
+
+    - type: "software_showcase"
+      id: "tools-list-hr"
+      content:
+        title: "Naši alati"
+        subtitle: "Poboljšajte svoje web stranice uz naše alate"
+        applications:
+          - name: "TEJL SEO Analyzer"
+            slug: "seo-analyzer"
+            description: "Besplatni online alat za brzu SEO analizu vaše web stranice. Provjerava meta tagove, strukturu, brzinu i mobilnu optimizaciju."
+            image_src: "/images/tools/seo-analyzer.jpg"
+            image_alt: "TEJL SEO Analyzer sučelje"
+            application_category: "WebApplication"
+            operating_system:
+              - "Windows"
+              - "macOS"
+              - "Linux"
+              - "ChromeOS"
+            is_free: true
+            software_version: "2.5.0"
+            aggregate_rating: 4.7
+            review_count: 892
+
+          - name: "Page Speed Checker"
+            slug: "page-speed-checker"
+            description: "Izmjerite brzinu učitavanja vaše web stranice i dobijte praktične preporuke za optimizaciju."
+            image_src: "/images/tools/speed-checker.jpg"
+            image_alt: "Page Speed Checker"
+            application_category: "WebApplication"
+            operating_system:
+              - "Windows"
+              - "macOS"
+              - "iOS"
+              - "Android"
+            is_free: true
+            software_version: "1.8.2"
+            aggregate_rating: 4.5
+            review_count: 567
+
+          - name: "TEJL Schema Generator"
+            slug: "schema-generator"
+            description: "Generirajte JSON-LD strukturirane podatke za vaše web stranice. Podržava Article, Product, FAQ i druge tipove."
+            image_src: "/images/tools/schema-generator.jpg"
+            image_alt: "TEJL Schema Generator"
+            application_category: "DeveloperApplication"
+            operating_system:
+              - "Windows"
+              - "macOS"
+              - "Linux"
+            is_free: true
+            software_version: "3.1.0"
+            memory_requirements: "2 GB RAM"
+            storage_requirements: "100 MB"
+            aggregate_rating: 4.9
+            review_count: 234
+
+          - name: "TEJL Desktop SEO Suite"
+            slug: "desktop-seo-suite"
+            description: "Profesionalni desktop softver za naprednu SEO analizu. Uključuje site crawler, rank tracker i backlink analyzer."
+            image_src: "/images/tools/desktop-suite.jpg"
+            image_alt: "TEJL Desktop SEO Suite"
+            application_category: "BusinessApplication"
+            operating_system:
+              - "Windows"
+              - "macOS"
+            price: 29.00
+            currency: "EUR"
+            is_free: false
+            download_url: "#"
+            file_size: "85 MB"
+            software_version: "4.2.1"
+            memory_requirements: "8 GB RAM"
+            storage_requirements: "500 MB"
+            aggregate_rating: 4.8
+            review_count: 156
+
+    - type: "faq"
+      id: "tools-faq-hr"
+      content:
+        title: "Česta pitanja o alatima"
+        questions:
+          - question: "Jesu li ovi alati stvarno besplatni?"
+            answer: "Da! Naši online alati su potpuno besplatni za korištenje. Desktop verzija ima besplatnu trial verziju od 14 dana."
+          - question: "Trebam li kreirati račun?"
+            answer: "Za osnovne funkcije nije potreban račun. Za napredne značajke i pohranu rezultata, besplatna registracija je potrebna."
+          - question: "Kako često se alati ažuriraju?"
+            answer: "Redovito ažuriramo naše alate kako bi pratili najnovije SEO trendove i Google algoritme."
+
+    - type: "call_to_action_banner"
+      id: "tools-cta-hr"
+      content:
+        title: "Trebate profesionalnu SEO analizu? Kontaktirajte nas!"
+        button:
+          type: "primary"
+          text: "Zatražite besplatni audit"
+          url: "/kontakt/"
+
+en:
+  slug: "tools"
+  seo:
+    title: "Free SEO Tools - TEJL Digital | Online Analysis Tools"
+    meta_description: "Use our free online SEO tools for website analysis, speed checking, and optimization."
+
+  sections:
+    - type: "breadcrumbs"
+      id: "breadcrumbs-en"
+      content:
+        items:
+          - label: "Home"
+            url: "/en/"
+          - label: "Tools"
+
+    - type: "page_header"
+      id: "tools-header-en"
+      content:
+        title: "Free SEO Tools"
+        subtitle: "Online tools for digital analysis"
+        description: "Professional tools available to everyone - completely free"
+
+    - type: "software_showcase"
+      id: "tools-list-en"
+      content:
+        title: "Our Tools"
+        subtitle: "Improve your websites with our tools"
+        applications:
+          - name: "TEJL SEO Analyzer"
+            slug: "seo-analyzer"
+            description: "Free online tool for quick SEO analysis of your website. Checks meta tags, structure, speed, and mobile optimization."
+            image_src: "/images/tools/seo-analyzer.jpg"
+            image_alt: "TEJL SEO Analyzer interface"
+            application_category: "WebApplication"
+            operating_system:
+              - "Windows"
+              - "macOS"
+              - "Linux"
+            is_free: true
+            software_version: "2.5.0"
+            aggregate_rating: 4.7
+            review_count: 892
+
+          - name: "TEJL Schema Generator"
+            slug: "schema-generator"
+            description: "Generate JSON-LD structured data for your web pages. Supports Article, Product, FAQ, and other types."
+            image_src: "/images/tools/schema-generator.jpg"
+            image_alt: "TEJL Schema Generator"
+            application_category: "DeveloperApplication"
+            operating_system:
+              - "Windows"
+              - "macOS"
+              - "Linux"
+            is_free: true
+            software_version: "3.1.0"
+            aggregate_rating: 4.9
+            review_count: 234
+
+    - type: "faq"
+      id: "tools-faq-en"
+      content:
+        title: "Frequently Asked Questions About Tools"
+        questions:
+          - question: "Are these tools really free?"
+            answer: "Yes! Our online tools are completely free to use. The desktop version has a free 14-day trial."
+          - question: "Do I need to create an account?"
+            answer: "Basic features don't require an account. For advanced features and result storage, free registration is required."
+          - question: "How often are the tools updated?"
+            answer: "We regularly update our tools to keep up with the latest SEO trends and Google algorithms."
+
+    - type: "call_to_action_banner"
+      id: "tools-cta-en"
+      content:
+        title: "Need a professional SEO analysis? Contact us!"
+        button:
+          type: "primary"
+          text: "Request Free Audit"
+          url: "/en/contact/"

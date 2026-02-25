@@ -1,0 +1,76 @@
+---
+const {
+  id,
+  title,
+  subtitle,
+  items = [],
+  show_excerpt = true,
+  show_image = true,
+  show_date = true,
+  show_tags = false,
+  variant
+} = Astro.props;
+
+function formatDate(dateStr: string): string {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  });
+}
+---
+<section id={id} class="related-content-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    {(title || subtitle) && (
+      <div class="related-content-header">
+        {title && <h2 class="related-content-title">{title}</h2>}
+        {subtitle && <p class="related-content-subtitle">{subtitle}</p>}
+      </div>
+    )}
+
+    <div class="related-content-grid">
+      {items && items.map((item: any) => (
+        <a href={item.url} class="related-content-card" data-collection={item.collection}>
+          {show_image && item.image && (
+            <div class="related-content-image">
+              <img
+                src={item.image}
+                alt={item.title}
+                loading="lazy"
+              />
+            </div>
+          )}
+
+          <div class="related-content-body">
+            {item.schema_type && (
+              <span class="related-content-type">{item.schema_type}</span>
+            )}
+
+            <h3 class="related-content-item-title">{item.title}</h3>
+
+            {show_excerpt && item.excerpt && (
+              <p class="related-content-excerpt">{item.excerpt}</p>
+            )}
+
+            <div class="related-content-meta">
+              {show_date && item.date && (
+                <time class="related-content-date" datetime={item.date}>
+                  {formatDate(item.date)}
+                </time>
+              )}
+            </div>
+
+            {show_tags && item.tags && item.tags.length > 0 && (
+              <div class="related-content-tags">
+                {item.tags.slice(0, 3).map((tag: string) => (
+                  <span class="related-content-tag">{tag}</span>
+                ))}
+              </div>
+            )}
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,117 @@
+---
+// templates_astro/src/components/sections/blog-pagination.astro.j2
+// Static pagination component for blog listings
+
+export interface Props {
+  current_page: number;
+  total_pages: number;
+  base_url: string;
+  lang: string;
+}
+
+const { current_page, total_pages, base_url, lang } = Astro.props;
+
+// Generate page numbers to show
+function getPageNumbers(): (number | string)[] {
+  const pages: (number | string)[] = [];
+  const maxVisible = 5;
+
+  if (total_pages <= maxVisible + 2) {
+    // Show all pages
+    for (let i = 1; i <= total_pages; i++) {
+      pages.push(i);
+    }
+  } else {
+    // Always show first page
+    pages.push(1);
+
+    // Calculate start and end of visible range
+    let start = Math.max(2, current_page - 1);
+    let end = Math.min(total_pages - 1, current_page + 1);
+
+    // Adjust if at edges
+    if (current_page <= 3) {
+      end = Math.min(maxVisible, total_pages - 1);
+    }
+    if (current_page >= total_pages - 2) {
+      start = Math.max(2, total_pages - maxVisible + 1);
+    }
+
+    // Add ellipsis if needed
+    if (start > 2) {
+      pages.push('...');
+    }
+
+    // Add middle pages
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+
+    // Add ellipsis if needed
+    if (end < total_pages - 1) {
+      pages.push('...');
+    }
+
+    // Always show last page
+    pages.push(total_pages);
+  }
+
+  return pages;
+}
+
+function getPageUrl(page: number): string {
+  if (page === 1) {
+    return base_url;
+  }
+  return `${base_url}page/${page}/`;
+}
+
+const pageNumbers = getPageNumbers();
+const prevPage = current_page > 1 ? current_page - 1 : null;
+const nextPage = current_page < total_pages ? current_page + 1 : null;
+
+// Translations
+const prevText = lang === 'hr' ? '← Prethodna' : '← Previous';
+const nextText = lang === 'hr' ? 'Sljedeća →' : 'Next →';
+---
+
+{total_pages > 1 && (
+  <nav class="blog-pagination" aria-label="Blog pagination">
+    {/* Previous Button */}
+    {prevPage ? (
+      <a href={getPageUrl(prevPage)} class="pagination-link pagination-prev">
+        {prevText}
+      </a>
+    ) : (
+      <span class="pagination-link pagination-prev pagination-disabled" aria-disabled="true">
+        {prevText}
+      </span>
+    )}
+
+    {/* Page Numbers */}
+    {pageNumbers.map((page) => (
+      page === '...' ? (
+        <span class="pagination-ellipsis">...</span>
+      ) : page === current_page ? (
+        <span class="pagination-current" aria-current="page">
+          {page}
+        </span>
+      ) : (
+        <a href={getPageUrl(page as number)} class="pagination-link">
+          {page}
+        </a>
+      )
+    ))}
+
+    {/* Next Button */}
+    {nextPage ? (
+      <a href={getPageUrl(nextPage)} class="pagination-link pagination-next">
+        {nextText}
+      </a>
+    ) : (
+      <span class="pagination-link pagination-next pagination-disabled" aria-disabled="true">
+        {nextText}
+      </span>
+    )}
+  </nav>
+)}

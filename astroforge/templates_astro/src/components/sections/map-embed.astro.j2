@@ -1,0 +1,12 @@
+---
+const { id, map_description, variant } = Astro.props;
+---
+<section id={id} class="map-section" data-variant={variant || "default"}>
+  <div class="map-container">
+    <div class="map-visual-placeholder">
+        <span class="map-pin-icon">📍</span>
+        <p class="map-label">{map_description || "Map Location"}</p>
+    </div>
+  </div>
+</section>
+

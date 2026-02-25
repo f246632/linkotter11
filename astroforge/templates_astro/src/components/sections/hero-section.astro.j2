@@ -1,0 +1,19 @@
+---
+const { id, headline, subheadline, buttons, variant } = Astro.props;
+import Button from '@/components/ui/button.astro';
+---
+<section id={id} class="hero-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    <h1 class="hero-headline">{headline}</h1>
+    {subheadline && <p class="hero-subheadline">{subheadline}</p>}
+    
+    {buttons && buttons.length > 0 && (
+      <div class="hero-btn-group">
+        {buttons.map((btn: any) => (
+          <Button href={btn.url} label={btn.text} variant={btn.type} />
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+

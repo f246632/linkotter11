@@ -1,0 +1,228 @@
+---
+import { ShoppingCart, Star, Heart, Package, Download, Truck, Check } from '@lucide/astro';
+
+const { id, title, subtitle, products, variant, show_filters, filter_by } = Astro.props;
+
+// Currency formatting helper
+function formatPrice(amount: number, currency: string = 'EUR'): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
+// Availability mapping for Schema.org
+const availabilityMap: Record<string, string> = {
+  'InStock': 'https://schema.org/InStock',
+  'OutOfStock': 'https://schema.org/OutOfStock',
+  'PreOrder': 'https://schema.org/PreOrder',
+  'BackOrder': 'https://schema.org/BackOrder',
+};
+
+// Product type icon
+function getProductTypeIcon(type: string) {
+  switch (type) {
+    case 'digital': return Download;
+    case 'physical': return Truck;
+    default: return Package;
+  }
+}
+
+// Get product URL - use explicit url if provided, otherwise # placeholder
+function getProductUrl(product: any): string {
+  if (product.url) return product.url;
+  return "#";
+}
+---
+<section id={id} class="product-showcase-section" data-variant={variant || "grid"}>
+  <div class="container-global">
+    {title && <h2 class="section-title">{title}</h2>}
+    {subtitle && <p class="section-subtitle">{subtitle}</p>}
+
+    {show_filters && filter_by && filter_by.length > 0 && (
+      <div class="product-filters">
+        {filter_by.includes('category') && (
+          <select class="filter-select" id={`${id}-category-filter`}>
+            <option value="">All Categories</option>
+          </select>
+        )}
+        {filter_by.includes('price') && (
+          <select class="filter-select" id={`${id}-price-filter`}>
+            <option value="">All Prices</option>
+            <option value="0-50">Under $50</option>
+            <option value="50-100">$50 - $100</option>
+            <option value="100+">$100+</option>
+          </select>
+        )}
+        {filter_by.includes('brand') && (
+          <select class="filter-select" id={`${id}-brand-filter`}>
+            <option value="">All Brands</option>
+          </select>
+        )}
+      </div>
+    )}
+
+    <div class="product-grid" itemscope itemtype="https://schema.org/ItemList">
+      <meta itemprop="numberOfItems" content={products?.length?.toString() || '0'} />
+      {products && products.map((product: any, index: number) => {
+        const TypeIcon = getProductTypeIcon(product.product_type);
+        return (
+          <article
+            class={`product-card product-type-${product.product_type || 'physical'}`}
+            itemscope
+            itemtype="https://schema.org/Product"
+            itemprop="itemListElement"
+          >
+            <meta itemprop="position" content={(index + 1).toString()} />
+
+            <div class="product-image-wrapper">
+              <a href={getProductUrl(product)} class="product-image-link">
+                <img
+                  src={product.image_src}
+                  alt={product.image_alt || product.name}
+                  class="product-image"
+                  loading="lazy"
+                  itemprop="image"
+                />
+              </a>
+
+              {product.offer?.availability === 'PreOrder' && (
+                <span class="product-badge product-badge-preorder">Pre-Order</span>
+              )}
+              {product.offer?.availability === 'OutOfStock' && (
+                <span class="product-badge product-badge-out">Sold Out</span>
+              )}
+
+              <button class="product-wishlist" aria-label="Add to wishlist">
+                <Heart size={20} />
+              </button>
+
+              <span class="product-type-indicator" title={product.product_type}>
+                <TypeIcon size={16} />
+              </span>
+            </div>
+
+            <div class="product-content">
+              {product.brand && (
+                <span class="product-brand" itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+                  <span itemprop="name">{product.brand}</span>
+                </span>
+              )}
+
+              {product.sku && (
+                <meta itemprop="sku" content={product.sku} />
+              )}
+
+              <h3 class="product-name">
+                <a href={getProductUrl(product)} itemprop="name">{product.name}</a>
+              </h3>
+
+              <p class="product-description" itemprop="description">{product.description}</p>
+
+              {product.category && (
+                <meta itemprop="category" content={product.category} />
+              )}
+
+              {/* Aggregate Rating */}
+              {product.aggregate_rating && product.review_count && (
+                <div class="product-rating" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+                  <div class="rating-stars">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star
+                        size={14}
+                        class={star <= Math.round(product.aggregate_rating) ? 'star-filled' : 'star-empty'}
+                      />
+                    ))}
+                  </div>
+                  <span class="rating-value" itemprop="ratingValue">{product.aggregate_rating.toFixed(1)}</span>
+                  <span class="rating-count">
+                    (<span itemprop="reviewCount">{product.review_count}</span> reviews)
+                  </span>
+                  <meta itemprop="bestRating" content="5" />
+                  <meta itemprop="worstRating" content="1" />
+                </div>
+              )}
+
+              {/* Product Offer (Price) */}
+              <div class="product-offer" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                <meta itemprop="price" content={product.offer?.price?.toString() || '0'} />
+                <meta itemprop="priceCurrency" content={product.offer?.currency || 'EUR'} />
+                <link itemprop="availability" href={availabilityMap[product.offer?.availability] || 'https://schema.org/InStock'} />
+
+                {product.offer?.price_valid_until && (
+                  <meta itemprop="priceValidUntil" content={product.offer.price_valid_until} />
+                )}
+
+                {product.offer?.seller && (
+                  <span itemprop="seller" itemscope itemtype="https://schema.org/Organization">
+                    <meta itemprop="name" content={product.offer.seller} />
+                  </span>
+                )}
+
+                <span class="price-current">
+                  {formatPrice(product.offer?.price || 0, product.offer?.currency || 'EUR')}
+                </span>
+              </div>
+
+              {/* Digital Product Info */}
+              {product.product_type === 'digital' && (
+                <div class="product-digital-info">
+                  {product.file_format && (
+                    <span class="digital-format">
+                      <Download size={14} />
+                      {product.file_format}
+                    </span>
+                  )}
+                  {product.file_size && (
+                    <span class="digital-size">{product.file_size}</span>
+                  )}
+                </div>
+              )}
+
+              {/* Physical Product Info */}
+              {product.product_type === 'physical' && (
+                <div class="product-physical-info">
+                  {product.weight && (
+                    <span class="physical-weight">{product.weight}</span>
+                  )}
+                </div>
+              )}
+
+              {/* Reviews Preview */}
+              {product.reviews && product.reviews.length > 0 && (
+                <div class="product-reviews-preview">
+                  <div class="review-item" itemprop="review" itemscope itemtype="https://schema.org/Review">
+                    <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+                      <span itemprop="name">{product.reviews[0].author}</span>
+                    </span>
+                    <div itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
+                      <meta itemprop="ratingValue" content={product.reviews[0].rating.toString()} />
+                      <meta itemprop="bestRating" content="5" />
+                    </div>
+                    <p itemprop="reviewBody">"{product.reviews[0].review_body}"</p>
+                  </div>
+                </div>
+              )}
+
+              <div class="product-actions">
+                <button
+                  class="btn btn-primary btn-add-to-cart"
+                  disabled={product.offer?.availability === 'OutOfStock'}
+                >
+                  <ShoppingCart size={16} />
+                  <span>
+                    {product.offer?.availability === 'PreOrder' ? 'Pre-Order' :
+                     product.offer?.availability === 'OutOfStock' ? 'Sold Out' :
+                     product.product_type === 'digital' ? 'Buy & Download' : 'Add to Cart'}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

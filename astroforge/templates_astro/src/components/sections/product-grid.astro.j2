@@ -1,0 +1,129 @@
+---
+import { ShoppingCart, Star, Heart } from '@lucide/astro';
+
+const { id, title, subtitle, products, variant, show_filters } = Astro.props;
+
+// Currency formatting helper
+function formatPrice(amount: number, currency: string = 'EUR'): string {
+  return new Intl.NumberFormat('hr-HR', {
+    style: 'currency',
+    currency: currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
+// Calculate discount percentage
+function getDiscountPercent(original: number, sale: number): number {
+  return Math.round(((original - sale) / original) * 100);
+}
+---
+<section id={id} class="product-grid-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    {title && <h2 class="section-title">{title}</h2>}
+    {subtitle && <p class="section-subtitle">{subtitle}</p>}
+
+    {show_filters && (
+      <div class="product-filters">
+        <select class="filter-select" id={`${id}-category-filter`}>
+          <option value="">All Categories</option>
+        </select>
+        <select class="filter-select" id={`${id}-sort-filter`}>
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+    )}
+
+    <div class="product-grid">
+      {products && products.map((product: any) => (
+        <article
+          class={`product-card ${product.is_featured ? 'product-featured' : ''}`}
+          itemscope
+          itemtype="https://schema.org/Product"
+        >
+          <div class="product-image-wrapper">
+            <a href={product.url} class="product-image-link">
+              <img
+                src={product.image}
+                alt={product.name}
+                class="product-image"
+                loading="lazy"
+                itemprop="image"
+              />
+            </a>
+            {product.sale_price && (
+              <span class="product-badge product-badge-sale">
+                -{getDiscountPercent(product.price, product.sale_price)}%
+              </span>
+            )}
+            {product.is_new && (
+              <span class="product-badge product-badge-new">New</span>
+            )}
+            <button class="product-wishlist" aria-label="Add to wishlist">
+              <Heart size={20} />
+            </button>
+          </div>
+
+          <div class="product-content">
+            {product.brand && (
+              <span class="product-brand" itemprop="brand">{product.brand}</span>
+            )}
+
+            <h3 class="product-name">
+              <a href={product.url} itemprop="name">{product.name}</a>
+            </h3>
+
+            {product.rating && (
+              <div class="product-rating" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+                <div class="rating-stars">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      size={14}
+                      class={star <= Math.round(product.rating?.value ?? 0) ? 'star-filled' : 'star-empty'}
+                    />
+                  ))}
+                </div>
+                <span class="rating-count">
+                  (<span itemprop="reviewCount">{product.rating.count}</span>)
+                </span>
+                <meta itemprop="ratingValue" content={(product.rating?.value ?? '').toString()} />
+              </div>
+            )}
+
+            <div class="product-price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+              <meta itemprop="price" content={product.sale_price?.toString() || product.price.toString()} />
+              <meta itemprop="priceCurrency" content={product.currency || 'EUR'} />
+              {product.sale_price ? (
+                <>
+                  <span class="price-sale">
+                    {formatPrice(product.sale_price, product.currency)}
+                  </span>
+                  <span class="price-original">
+                    {formatPrice(product.price, product.currency)}
+                  </span>
+                </>
+              ) : (
+                <span class="price-regular">
+                  {formatPrice(product.price, product.currency)}
+                </span>
+              )}
+              <link itemprop="availability" href={product.in_stock !== false ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'} />
+            </div>
+
+            {product.in_stock === false && (
+              <span class="product-stock-status out-of-stock">Out of Stock</span>
+            )}
+
+            <button class="btn btn-primary btn-add-to-cart" disabled={product.in_stock === false}>
+              <ShoppingCart size={16} />
+              <span>Add to Cart</span>
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

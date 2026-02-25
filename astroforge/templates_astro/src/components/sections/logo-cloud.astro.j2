@@ -1,0 +1,89 @@
+---
+const { id, title, subtitle, logos = [], variant } = Astro.props;
+const isScroll = variant === 'scroll';
+---
+<section id={id} class="logo-cloud-section" data-variant={variant || "grid"}>
+  <div class="container-global">
+    {(title || subtitle) && (
+      <div class="logo-cloud-header">
+        {title && <h2 class="logo-cloud-title">{title}</h2>}
+        {subtitle && <p class="logo-cloud-subtitle">{subtitle}</p>}
+      </div>
+    )}
+
+    {isScroll ? (
+      <div class="logo-scroll-container">
+        <div class="logo-scroll-track">
+          {logos && logos.map((logo: any) => (
+            logo.url ? (
+              <a href={logo.url} class="logo-item" target="_blank" rel="noopener noreferrer">
+                <img
+                  src={logo.src}
+                  alt={logo.alt || logo.name}
+                  class="logo-image"
+                  loading="lazy"
+                />
+              </a>
+            ) : (
+              <div class="logo-item">
+                <img
+                  src={logo.src}
+                  alt={logo.alt || logo.name}
+                  class="logo-image"
+                  loading="lazy"
+                />
+              </div>
+            )
+          ))}
+          {/* Duplicate logos for seamless infinite scroll */}
+          {logos && logos.map((logo: any) => (
+            logo.url ? (
+              <a href={logo.url} class="logo-item" target="_blank" rel="noopener noreferrer" aria-hidden="true">
+                <img
+                  src={logo.src}
+                  alt={logo.alt || logo.name}
+                  class="logo-image"
+                  loading="lazy"
+                />
+              </a>
+            ) : (
+              <div class="logo-item" aria-hidden="true">
+                <img
+                  src={logo.src}
+                  alt={logo.alt || logo.name}
+                  class="logo-image"
+                  loading="lazy"
+                />
+              </div>
+            )
+          ))}
+        </div>
+      </div>
+    ) : (
+      <div class="logo-cloud-grid">
+        {logos && logos.map((logo: any) => (
+          logo.url ? (
+            <a href={logo.url} class="logo-item" target="_blank" rel="noopener noreferrer">
+              <img
+                src={logo.src}
+                alt={logo.alt || logo.name}
+                class="logo-image"
+                loading="lazy"
+              />
+            </a>
+          ) : (
+            <div class="logo-item">
+              <img
+                src={logo.src}
+                alt={logo.alt || logo.name}
+                class="logo-image"
+                loading="lazy"
+              />
+            </div>
+          )
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+

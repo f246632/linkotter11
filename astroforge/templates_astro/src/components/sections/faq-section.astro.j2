@@ -1,0 +1,39 @@
+---
+import { ChevronDown } from '@lucide/astro';
+import { parseMarkdown } from '../../utils/markdown';
+
+const { id, title, subtitle, questions, auto_expand_all, variant } = Astro.props;
+---
+<section id={id} class="faq-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    {(title || subtitle) && (
+      <div class="faq-header">
+        {title && <h2 class="faq-title">{title}</h2>}
+        {subtitle && <p class="faq-subtitle">{subtitle}</p>}
+      </div>
+    )}
+
+    <div class="faq-layout">
+      {questions && questions.map((item: any, index: number) => {
+        const answerHtml = parseMarkdown(item.answer);
+        return (
+          <details
+            class="faq-item"
+            open={auto_expand_all || item.is_open || item.expand}
+          >
+            <summary class="faq-question">
+              <span class="faq-question-text">{item.question}</span>
+              <span class="faq-icon">
+                <ChevronDown size={20} />
+              </span>
+            </summary>
+            <div class="faq-answer-wrapper">
+              <div class="faq-answer" set:html={answerHtml} />
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,68 @@
+# Portfolio: Gusto Bistro
+portfolio_id: gusto-bistro
+category_id: web
+completion_date: "2025-11-01"
+
+hr:
+  slug: gusto-bistro
+  title: "Gusto Bistro - Web stranica i digitalni meni"
+  short_description: "Elegantna web stranica za restoran s interaktivnim digitalnim menijem."
+  client: "Gusto Bistro"
+  industry: "Ugostiteljstvo"
+  featured_image: /images/portfolio/gusto-bistro-hero.jpg
+  featured_image_alt: "Gusto Bistro web stranica"
+  services:
+    - "Web dizajn"
+    - "Web razvoj"
+    - "Lokalni SEO"
+  technologies:
+    - "Astro"
+    - "Schema.org Menu"
+  results:
+    - metric: "Povećanje rezervacija"
+      value: "60%"
+    - metric: "Google pozicija"
+      value: "#1"
+  content: |
+    ## O projektu
+
+    Gusto Bistro je moderni restoran u centru Zagreba koji je tražio web prisutnost.
+
+    ## Rješenje
+
+    Kreirali smo elegantnu web stranicu s interaktivnim digitalnim menijem i online rezervacijama.
+  live_url: "https://gusto-bistro.tejl.hr"
+  seo_title: "Gusto Bistro - Case Study | TEJL Digital"
+  seo_description: "Pogledajte kako smo kreirali web stranicu za Gusto Bistro."
+
+en:
+  slug: gusto-bistro
+  title: "Gusto Bistro - Website and Digital Menu"
+  short_description: "Elegant restaurant website with an interactive digital menu."
+  client: "Gusto Bistro"
+  industry: "Hospitality"
+  featured_image: /images/portfolio/gusto-bistro-hero.jpg
+  featured_image_alt: "Gusto Bistro website"
+  services:
+    - "Web design"
+    - "Web development"
+    - "Local SEO"
+  technologies:
+    - "Astro"
+    - "Schema.org Menu"
+  results:
+    - metric: "Reservation increase"
+      value: "60%"
+    - metric: "Google position"
+      value: "#1"
+  content: |
+    ## About the project
+
+    Gusto Bistro is a modern restaurant in downtown Zagreb that was looking for a web presence.
+
+    ## Solution
+
+    We created an elegant website with an interactive digital menu and online reservations.
+  live_url: "https://gusto-bistro.tejl.hr"
+  seo_title: "Gusto Bistro - Case Study | TEJL Digital"
+  seo_description: "See how we created the website for Gusto Bistro."

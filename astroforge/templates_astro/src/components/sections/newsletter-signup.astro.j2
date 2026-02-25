@@ -1,0 +1,101 @@
+---
+import { parseInlineMarkdown } from '../../utils/markdown';
+
+const {
+  id,
+  title,
+  subtitle,
+  placeholder,
+  button_text,
+  form_action,
+  privacy_text,
+  success_message,
+  variant
+} = Astro.props;
+
+const privacyHtml = parseInlineMarkdown(privacy_text);
+---
+<section id={id} class="newsletter-signup-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    <div class="newsletter-inner">
+      {(title || subtitle) && (
+        <div class="newsletter-header">
+          {title && <h2 class="newsletter-title">{title}</h2>}
+          {subtitle && <p class="newsletter-subtitle">{subtitle}</p>}
+        </div>
+      )}
+
+      <form
+        class="newsletter-form"
+        action={form_action || "#"}
+        method="POST"
+        data-success-message={success_message}
+      >
+        <div class="newsletter-input-group">
+          <input
+            type="email"
+            name="email"
+            placeholder={placeholder || "Enter your email"}
+            class="newsletter-input"
+            required
+            aria-label="Email address"
+          />
+          <button type="submit" class="newsletter-btn btn btn-primary">
+            {button_text || "Subscribe"}
+          </button>
+        </div>
+
+        {privacyHtml && (
+          <p class="newsletter-privacy" set:html={privacyHtml} />
+        )}
+
+        {/* Success/Error Messages */}
+        <div class="newsletter-messages" aria-live="polite">
+          <p class="newsletter-success" hidden>{success_message || "Thanks for subscribing!"}</p>
+          <p class="newsletter-error" hidden>Something went wrong. Please try again.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.newsletter-form').forEach(form => {
+    const successMsg = form.querySelector('.newsletter-success');
+    const errorMsg = form.querySelector('.newsletter-error');
+    const inputGroup = form.querySelector('.newsletter-input-group');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form as HTMLFormElement);
+      const action = (form as HTMLFormElement).action;
+
+      // Hide messages
+      successMsg?.setAttribute('hidden', '');
+      errorMsg?.setAttribute('hidden', '');
+
+      // If no real action, just show success (demo mode)
+      if (action === '#' || !action) {
+        inputGroup?.setAttribute('hidden', '');
+        successMsg?.removeAttribute('hidden');
+        return;
+      }
+
+      try {
+        const response = await fetch(action, {
+          method: 'POST',
+          body: formData
+        });
+
+        if (response.ok) {
+          inputGroup?.setAttribute('hidden', '');
+          successMsg?.removeAttribute('hidden');
+        } else {
+          errorMsg?.removeAttribute('hidden');
+        }
+      } catch (error) {
+        errorMsg?.removeAttribute('hidden');
+      }
+    });
+  });
+</script>

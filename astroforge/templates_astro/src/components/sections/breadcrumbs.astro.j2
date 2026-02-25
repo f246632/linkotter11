@@ -1,0 +1,57 @@
+---
+// templates_astro/src/components/sections/breadcrumbs.astro.j2
+// Breadcrumb navigation component with Schema.org BreadcrumbList support
+// Supports both legacy props (items with label) and new props (breadcrumbs with name)
+
+interface BreadcrumbItem {
+  name?: string;
+  label?: string;
+  url: string | null;
+}
+
+interface Props {
+  id?: string;
+  variant?: string;
+  items?: BreadcrumbItem[];
+  breadcrumbs?: BreadcrumbItem[];
+  jsonLd?: string | null;
+}
+
+const { id, variant, items, breadcrumbs, jsonLd } = Astro.props;
+
+// Support both legacy (items) and new (breadcrumbs) prop names
+const crumbs = breadcrumbs || items || [];
+---
+<nav id={id} class="breadcrumbs-section" data-variant={variant || "default"} aria-label="Breadcrumb">
+  <div class="container-global">
+    <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+      {crumbs.map((item: BreadcrumbItem, index: number) => {
+        const itemName = item.name || item.label;
+        return (
+          <li
+            class="breadcrumb-item"
+            itemprop="itemListElement"
+            itemscope
+            itemtype="https://schema.org/ListItem"
+          >
+            {item.url && index < crumbs.length - 1 ? (
+              <>
+                <a href={item.url} class="breadcrumb-link" itemprop="item">
+                  <span itemprop="name">{itemName}</span>
+                </a>
+                <span class="breadcrumb-separator" aria-hidden="true">/</span>
+              </>
+            ) : (
+              <span class="breadcrumb-current" aria-current="page" itemprop="name">{itemName}</span>
+            )}
+            <meta itemprop="position" content={String(index + 1)} />
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</nav>
+
+{jsonLd && (
+  <script type="application/ld+json" set:html={jsonLd} />
+)}

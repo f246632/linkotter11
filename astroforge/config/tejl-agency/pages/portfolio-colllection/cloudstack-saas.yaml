@@ -1,0 +1,112 @@
+# Portfolio: CloudStack SaaS
+portfolio_id: cloudstack-saas
+category_id: web
+completion_date: "2025-10-01"
+
+hr:
+  slug: cloudstack-saas
+  title: "CloudStack - SaaS Landing Page i Marketing Stranica"
+  short_description: "Konverzijski optimizirana landing stranica za SaaS startup s pricing tableom i feature sekcijama."
+  client: "CloudStack d.o.o."
+  industry: "SaaS / Tehnologija"
+  featured_image: /images/portfolio/cloudstack-hero.jpg
+  featured_image_alt: "CloudStack SaaS web stranica"
+  services:
+    - "Web dizajn"
+    - "Web razvoj"
+    - "Conversion Rate Optimization"
+    - "A/B testiranje"
+  technologies:
+    - "Astro"
+    - "React"
+    - "Tailwind CSS"
+    - "Stripe integracija"
+  results:
+    - metric: "Konverzijska stopa"
+      value: "4.2%"
+    - metric: "Vrijeme na stranici"
+      value: "+125%"
+    - metric: "Bounce rate smanjenje"
+      value: "40%"
+  content: |
+    ## O projektu
+
+    CloudStack je hrvatski SaaS startup koji nudi cloud infrastrukturno rješenje. Trebali su marketing stranicu koja jasno komunicira vrijednost proizvoda i konvertira posjetitelje u korisnike.
+
+    ## Izazov
+
+    Postojeća stranica imala je visok bounce rate (75%) i nisku konverziju (0.8%). Poruka nije bila jasna, a cijena skrivena.
+
+    ## Rješenje
+
+    Dizajnirali smo novu stranicu s fokusom na:
+    - Jasan value proposition iznad folda
+    - Transparentan pricing s usporednom tablicom
+    - Socijalni dokazi (testimonijali, logotipi klijenata)
+    - Optimizirane CTA-ove
+
+    ## Rezultati
+
+    Nakon 2 mjeseca A/B testiranja:
+    - Konverzija porasla s 0.8% na 4.2%
+    - Bounce rate pao s 75% na 45%
+    - Prosječno vrijeme na stranici poraslo za 125%
+
+    Stranica sada generira konzistentan priljev kvalificiranih leadova.
+  live_url: "https://cloudstack.tejl.hr"
+  seo_title: "CloudStack SaaS - Case Study Konverzijske Optimizacije | TEJL"
+  seo_description: "Kako smo povećali konverziju SaaS landing page s 0.8% na 4.2% kroz redizajn i A/B testiranje."
+
+en:
+  slug: cloudstack-saas
+  title: "CloudStack - SaaS Landing Page and Marketing Website"
+  short_description: "Conversion-optimized landing page for SaaS startup with pricing table and feature sections."
+  client: "CloudStack d.o.o."
+  industry: "SaaS / Technology"
+  featured_image: /images/portfolio/cloudstack-hero.jpg
+  featured_image_alt: "CloudStack SaaS website"
+  services:
+    - "Web design"
+    - "Web development"
+    - "Conversion Rate Optimization"
+    - "A/B testing"
+  technologies:
+    - "Astro"
+    - "React"
+    - "Tailwind CSS"
+    - "Stripe integration"
+  results:
+    - metric: "Conversion rate"
+      value: "4.2%"
+    - metric: "Time on page"
+      value: "+125%"
+    - metric: "Bounce rate reduction"
+      value: "40%"
+  content: |
+    ## About the Project
+
+    CloudStack is a Croatian SaaS startup offering cloud infrastructure solutions. They needed a marketing page that clearly communicates product value and converts visitors into users.
+
+    ## Challenge
+
+    The existing page had a high bounce rate (75%) and low conversion (0.8%). The message wasn't clear, and pricing was hidden.
+
+    ## Solution
+
+    We designed a new page focusing on:
+    - Clear value proposition above the fold
+    - Transparent pricing with comparison table
+    - Social proof (testimonials, client logos)
+    - Optimized CTAs
+
+    ## Results
+
+    After 2 months of A/B testing:
+    - Conversion increased from 0.8% to 4.2%
+    - Bounce rate dropped from 75% to 45%
+    - Average time on page increased by 125%
+
+    The page now generates a consistent flow of qualified leads.
+  live_url: "https://cloudstack.tejl.hr"
+  seo_title: "CloudStack SaaS - Conversion Optimization Case Study | TEJL"
+  seo_description: "How we increased SaaS landing page conversion from 0.8% to 4.2% through redesign and A/B testing."

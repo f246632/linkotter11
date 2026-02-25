@@ -1,0 +1,247 @@
+---
+// templates_astro/src/components/header.astro.j2
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Button from '@/components/ui/button.astro';
+import LanguageSwitcher from '@/components/ui/language-switcher.astro';
+
+export interface Props {
+    isConversionPage?: boolean;
+    currentPageId?: string;
+    // Current URL path for hiding current page from nav
+    currentPath?: string;
+    // SEO: Pre-computed alternate URLs for blog posts (language switcher needs these)
+    alternateUrls?: Array<{lang: string; href: string; path: string}>;
+}
+const { isConversionPage = false, currentPageId, currentPath, alternateUrls = [] } = Astro.props;
+
+const siteConfig = {{ site_config | tojson | safe }} as any;
+const projectName = "{{ project_name }}";
+const currentAstroLocale = Astro.currentLocale || siteConfig.languages[0].code;
+
+// Configuration for navbar overflow
+const MAX_VISIBLE_LINKS = 5; // Show max 5 links before overflow dropdown
+
+function getSlug(pId: string) {
+    return siteConfig.page_slugs?.[currentAstroLocale]?.[pId] || pId.replace('_','-');
+}
+
+// Normalize path for comparison (remove trailing slashes, lowercase)
+function normalizePath(path: string): string {
+    return path.replace(/\/+$/, '').toLowerCase() || '/';
+}
+
+let effectivePrimaryCta = null;
+let effectiveSecondaryCta = null;
+
+if (!isConversionPage) {
+    // ... (Logika za CTA ostaje ista) ...
+    const globalPrimaryCtaConfig = siteConfig.navbar_ctas?.primary;
+    const globalSecondaryCtaConfig = siteConfig.navbar_ctas?.secondary;
+    let primaryOverride = null;
+    let secondaryOverride = null;
+
+    if (currentPageId && siteConfig.global_nav_links && siteConfig.global_nav_links[currentAstroLocale]) {
+        const navItemForCurrentPage = siteConfig.global_nav_links[currentAstroLocale][currentPageId];
+        if (navItemForCurrentPage && typeof navItemForCurrentPage === 'object' && navItemForCurrentPage.cta_overrides) {
+            primaryOverride = navItemForCurrentPage.cta_overrides.primary;
+            secondaryOverride = navItemForCurrentPage.cta_overrides.secondary;
+        }
+    }
+
+    const buildCta = (config: any, variant: 'primary' | 'secondary') => {
+        if (config === "disabled") return null;
+        if (!config) return null;
+
+        const text = typeof config.default_text === 'string'
+            ? config.default_text
+            : (config.default_text[currentAstroLocale] || config.default_text[siteConfig.languages[0].code]);
+
+        const href = config.type === 'page_id'
+            ? getRelativeLocaleUrl(currentAstroLocale, `/${getSlug(config.value)}/`)
+            : config.value;
+
+        return {
+            label: text,
+            href: href,
+            isExternal: config.type === 'external',
+            rel: config.rel,
+            target: config.target,
+            variant: variant
+        };
+    };
+
+    if (primaryOverride) {
+        effectivePrimaryCta = buildCta(primaryOverride, 'primary');
+    } else if (globalPrimaryCtaConfig) {
+        effectivePrimaryCta = buildCta(globalPrimaryCtaConfig, 'primary');
+    }
+
+    if (secondaryOverride) {
+        effectiveSecondaryCta = buildCta(secondaryOverride, 'secondary');
+    } else if (globalSecondaryCtaConfig) {
+        effectiveSecondaryCta = buildCta(globalSecondaryCtaConfig, 'secondary');
+    }
+}
+
+const navLinksData = (siteConfig.global_nav_links && siteConfig.global_nav_links[currentAstroLocale]) ||
+                     (siteConfig.global_nav_links && siteConfig.global_nav_links[siteConfig.languages[0].code]) ||
+                     {};
+
+// Get current page path for comparison
+const currentPagePath = normalizePath(currentPath || Astro.url.pathname);
+
+const allNavLinks = Object.entries(navLinksData).map(([navKey, navEntry]: [string, any]) => {
+    const pageId = typeof navEntry === 'string' ? navKey : navEntry.page_id;
+    const text = typeof navEntry === 'string' ? navEntry : navEntry.text;
+    const slug = getSlug(pageId);
+    const href = getRelativeLocaleUrl(currentAstroLocale, navKey === 'home' ? '/' : `/${slug}/`);
+
+    return {
+        text: text,
+        href: href,
+        pageId: pageId,
+        isCurrentPage: normalizePath(href) === currentPagePath
+    };
+});
+
+// Filter out current page from navigation
+const navLinks = allNavLinks.filter(link => !link.isCurrentPage);
+
+// Split into visible and overflow links
+const visibleLinks = navLinks.slice(0, MAX_VISIBLE_LINKS);
+const overflowLinks = navLinks.slice(MAX_VISIBLE_LINKS);
+const hasOverflow = overflowLinks.length > 0;
+
+// Get translated "More" text
+const moreText = currentAstroLocale === 'hr' ? 'Više' :
+                 currentAstroLocale === 'de' ? 'Mehr' :
+                 currentAstroLocale === 'sl' ? 'Več' : 'More';
+---
+
+<!--
+  We use data-mode to allow CSS to handle visual changes for conversion pages
+  (e.g., opacity, hiding elements) instead of hardcoded utility classes.
+-->
+<header class="navbar-fixed" data-mode={isConversionPage ? "conversion" : "standard"}>
+    <div class="navbar-container">
+        <a href={getRelativeLocaleUrl(currentAstroLocale, "/")} class="navbar-logo">
+            {projectName}
+        </a>
+
+        <div class="navbar-actions">
+             <LanguageSwitcher
+                siteConfig={siteConfig}
+                currentAstroLocale={currentAstroLocale}
+                currentPageId={currentPageId}
+                isConversionPage={isConversionPage}
+                alternateUrls={alternateUrls}
+            />
+
+            {(effectivePrimaryCta || effectiveSecondaryCta) && (
+                <div class="navbar-cta-group">
+                    {effectiveSecondaryCta && <Button {...effectiveSecondaryCta} />}
+                    {effectivePrimaryCta && <Button {...effectivePrimaryCta} />}
+                </div>
+            )}
+        </div>
+
+        {navLinks.length > 0 && (
+            <nav aria-label="Main navigation" class="navbar-menu">
+                <ul class="navbar-menu-list">
+                    {visibleLinks.map(link => (
+                        <li>
+                            <a href={link.href} class="nav-link">
+                                {link.text}
+                            </a>
+                        </li>
+                    ))}
+
+                    {hasOverflow && (
+                        <li class="nav-dropdown">
+                            <button
+                                class="nav-link nav-dropdown-trigger"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                type="button"
+                            >
+                                {moreText}
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-dropdown-icon">
+                                    <path d="m6 9 6 6 6-6"/>
+                                </svg>
+                            </button>
+                            <ul class="nav-dropdown-menu" role="menu">
+                                {overflowLinks.map(link => (
+                                    <li role="menuitem">
+                                        <a href={link.href} class="nav-dropdown-link">
+                                            {link.text}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </li>
+                    )}
+                </ul>
+            </nav>
+        )}
+
+        <!-- Mobile hamburger menu button -->
+        <button class="navbar-mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </div>
+</header>
+
+<script>
+// Navbar dropdown and mobile menu functionality
+(function() {
+    // Dropdown toggle
+    const dropdownTriggers = document.querySelectorAll('.nav-dropdown-trigger');
+
+    dropdownTriggers.forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const expanded = trigger.getAttribute('aria-expanded') === 'true';
+            trigger.setAttribute('aria-expanded', (!expanded).toString());
+            trigger.closest('.nav-dropdown')?.classList.toggle('is-open');
+        });
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', () => {
+        dropdownTriggers.forEach(trigger => {
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.closest('.nav-dropdown')?.classList.remove('is-open');
+        });
+    });
+
+    // Mobile menu toggle
+    const mobileToggle = document.querySelector('.navbar-mobile-toggle');
+    const navMenu = document.querySelector('.navbar-menu');
+
+    if (mobileToggle && navMenu) {
+        mobileToggle.addEventListener('click', () => {
+            const expanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+            mobileToggle.setAttribute('aria-expanded', (!expanded).toString());
+            navMenu.classList.toggle('is-mobile-open');
+            document.body.classList.toggle('nav-open');
+        });
+    }
+
+    // Close mobile menu on escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            dropdownTriggers.forEach(trigger => {
+                trigger.setAttribute('aria-expanded', 'false');
+                trigger.closest('.nav-dropdown')?.classList.remove('is-open');
+            });
+            if (mobileToggle && navMenu) {
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                navMenu.classList.remove('is-mobile-open');
+                document.body.classList.remove('nav-open');
+            }
+        }
+    });
+})();
+</script>

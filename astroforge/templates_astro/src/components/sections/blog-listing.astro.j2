@@ -1,0 +1,153 @@
+---
+const { id, title, subtitle, posts, show_pagination, posts_per_page, variant } = Astro.props;
+
+function formatDate(dateStr: string): string {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+}
+
+function getPostUrl(post: any): string | null {
+  if (post.url) return post.url;
+  if (post.slug) return `/blog/${post.slug}/`;
+  return null;
+}
+
+function getCategoryUrl(category: string, post: any): string | null {
+  // Use category_url from post data if available
+  if (post.category_url) return post.category_url;
+  // Fall back to null to indicate no link available
+  return null;
+}
+
+function getAuthorUrl(author: any): string | null {
+  if (author.url) return author.url;
+  if (author.slug) return `/author/${author.slug}/`;
+  return null;
+}
+---
+<section id={id} class="blog-listing-section" data-variant={variant || "default"}>
+  <div class="container-global">
+    {(title || subtitle) && (
+      <div class="blog-listing-header">
+        {title && <h2 class="blog-listing-title">{title}</h2>}
+        {subtitle && <p class="blog-listing-subtitle">{subtitle}</p>}
+      </div>
+    )}
+
+    <div class="blog-listing-grid">
+      {posts && posts.map((post: any, index: number) => {
+        const postUrl = getPostUrl(post);
+        return (
+          <article
+            class={`blog-card ${index === 0 && variant === 'featured' ? 'blog-card-featured' : ''}`}
+            data-post={post.slug}
+          >
+            {post.featured_image_src && (
+              <div class="blog-card-image">
+                {postUrl ? (
+                  <a href={postUrl} class="blog-image-link">
+                    <img
+                      src={post.featured_image_src}
+                      alt={post.featured_image_alt || post.title}
+                      loading="lazy"
+                    />
+                  </a>
+                ) : (
+                  <img
+                    src={post.featured_image_src}
+                    alt={post.featured_image_alt || post.title}
+                    loading="lazy"
+                  />
+                )}
+              </div>
+            )}
+
+            <div class="blog-card-content">
+              {post.categories && post.categories.length > 0 && (
+                <div class="blog-card-categories">
+                  {post.categories.map((cat: string) => {
+                    const categoryUrl = getCategoryUrl(cat, post);
+                    return categoryUrl ? (
+                      <a href={categoryUrl} class="blog-category">{cat}</a>
+                    ) : (
+                      <span class="blog-category">{cat}</span>
+                    );
+                  })}
+                </div>
+              )}
+
+              <h3 class="blog-card-title">
+                {postUrl ? (
+                  <a href={postUrl}>{post.title}</a>
+                ) : (
+                  <span>{post.title}</span>
+                )}
+              </h3>
+
+              <p class="blog-card-excerpt">{post.excerpt}</p>
+
+              {postUrl && (
+                <a href={postUrl} class="blog-read-more">Read Article →</a>
+              )}
+
+              <div class="blog-card-meta">
+                {post.author && (
+                  <div class="blog-author">
+                    {(() => {
+                      const authorUrl = getAuthorUrl(post.author);
+                      return authorUrl ? (
+                        <a href={authorUrl} class="blog-author-link">
+                          {post.author.image && (
+                            <img
+                              src={post.author.image}
+                              alt={post.author.name}
+                              class="blog-author-avatar"
+                            />
+                          )}
+                          <span class="blog-author-name">{post.author.name}</span>
+                        </a>
+                      ) : (
+                        <>
+                          {post.author.image && (
+                            <img
+                              src={post.author.image}
+                              alt={post.author.name}
+                              class="blog-author-avatar"
+                            />
+                          )}
+                          <span class="blog-author-name">{post.author.name}</span>
+                        </>
+                      );
+                    })()}
+                  </div>
+                )}
+
+                <div class="blog-meta-details">
+                  <time class="blog-date" datetime={post.date_published}>
+                    {formatDate(post.date_published)}
+                  </time>
+                  {post.reading_time && (
+                    <span class="blog-reading-time">{post.reading_time} min read</span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    {show_pagination && (
+      <nav class="blog-pagination" aria-label="Blog pagination">
+        <button class="pagination-btn pagination-prev" disabled>← Previous</button>
+        <span class="pagination-info">Page 1</span>
+        <button class="pagination-btn pagination-next">Next →</button>
+      </nav>
+    )}
+  </div>
+</section>
+
